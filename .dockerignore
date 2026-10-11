@@ -1,0 +1,15 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!index.html
+!tsconfig.json
+!vite.config.ts
+!vitest.config.ts
+!playwright.config.ts
+!src/**
+!server/**
+!scripts/**
+!public/**
+public/characters/*generation.json
+**/.DS_Store

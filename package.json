@@ -1,0 +1,53 @@
+{
+  "name": "ideal-life-workshop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "models:export": "tsx scripts/export-cottage-furniture.ts",
+    "dev": "concurrently \"vite --host 127.0.0.1 --port 4173 --strictPort\" \"tsx watch server/index.ts\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test tests/e2e/iteration-*.spec.ts tests/e2e/account-ui.spec.ts tests/e2e/i18n-ui.spec.ts tests/e2e/wall-station-placement.spec.ts",
+    "build": "tsc --noEmit && vite build && node scripts/build-server.mjs",
+    "start": "node server-dist/index.mjs",
+    "test:e2e:room": "playwright test tests/e2e/iteration-space.spec.ts tests/e2e/iteration-ui.spec.ts",
+    "test:e2e:legacy": "playwright test tests/e2e/room-home.spec.ts tests/e2e/vision-panel.spec.ts tests/e2e/entry-transition.spec.ts tests/e2e/room-floors-wallet.spec.ts tests/e2e/furniture-drag.spec.ts tests/e2e/player-controls.spec.ts tests/e2e/cottage-furniture.spec.ts tests/e2e/house-planner.spec.ts tests/e2e/house-architecture.spec.ts",
+    "test:e2e:iteration": "playwright test tests/e2e/iteration-*.spec.ts",
+    "dev:qa": "cross-env LIFE_API_PORT=4282 concurrently \"vite --host 127.0.0.1 --port 4281 --strictPort\" \"cross-env PORT=4282 LIFE_DISABLE_AI=1 LIFE_OPERATION_DIR=artifacts/qa-operations tsx server/index.ts\"",
+    "build:server": "node scripts/build-server.mjs",
+    "test:production": "node scripts/check-production.mjs"
+  },
+  "dependencies": {
+    "dexie": "^4.4.6",
+    "dexie-react-hooks": "^4.4.0",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "jszip": "^3.10.2",
+    "openai": "^7.28.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "esbuild": "^0.25.12",
+    "fake-indexeddb": "^6.2.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

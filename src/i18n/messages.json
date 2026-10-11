@@ -1,0 +1,6398 @@
+{
+  "任务返回的身份不匹配。": [
+    "The identity returned by the task does not match.",
+    "タスクによって返された ID が一致しません。"
+  ],
+  "这次处理未完成。": [
+    "The processing is not complete this time.",
+    "今回は処理が完了していません。"
+  ],
+  "服务端没有可恢复的结果，草稿仍保留。": [
+    "There are no recoverable results on the server side and the draft remains.",
+    "サーバー側に回復可能な結果はなく、下書きが残ります。"
+  ],
+  "连接中断，原请求状态尚未确认。": [
+    "The connection was interrupted and the status of the original request has not been confirmed.",
+    "接続が中断され、元のリクエストのステータスが確認されていません。"
+  ],
+  "愿景": [
+    "Vision",
+    "ビジョン"
+  ],
+  "手记": [
+    "Journal",
+    "日記"
+  ],
+  "行动更正": [
+    "Action correction",
+    "アクション修正"
+  ],
+  "未来图片": [
+    "Future pictures",
+    "未来の写真"
+  ],
+  "目标": [
+    "Target",
+    "ターゲット"
+  ],
+  "房间": [
+    "Room",
+    "部屋"
+  ],
+  "等待保存": [
+    "Waiting to save",
+    "保存を待っています"
+  ],
+  "待确认": [
+    "To be confirmed",
+    "要確認"
+  ],
+  "待查询": [
+    "To be queried",
+    "質問される"
+  ],
+  "处理中": [
+    "Processing",
+    "処理中"
+  ],
+  "{p0} · {p1}": [
+    "{p0} · {p1}",
+    "{p0} · {p1}"
+  ],
+  "不再显示{p0}": [
+    "Don't show {p0} again",
+    "{p0} を再度表示しないでください"
+  ],
+  "知道了": [
+    "Got it",
+    "分かりました"
+  ],
+  "与目标有关的事，按重要度和投入给分，每项最多 50 点。吃饭 +3、睡眠 +4、自我照顾 +3；日常照顾每天最多 10 点，全部记录每天最多 160 点。同一天的同一件事只算一次。": [
+    "Things related to the goal are scored according to importance and input, with a maximum of 50 points for each item. Eat +3, sleep +4, self-care +3; daily care can be maxed out at 10 points per day, and all records can be maxed out at 160 points per day. The same thing on the same day only counts once.",
+    "目標に関連する事項は、重要性とインプットに応じて採点され、各項目は最大 50 点となります。食事+3、睡眠+4、セルフケア+3。デイリーケアは 1 日あたり 10 ポイント、すべての記録は 1 日あたり 160 ポイントまで最大化できます。同じ日の同じことは1回と数えます。"
+  ],
+  "搬家礼有 300 点。床 100、书桌 70、椅子 35、灯 45、绿植 20，共 270 点。基础家具价格固定，其他家具随长期目标的重要度调整。": [
+    "The moving gift is worth 300 points. Bed 100, desk 70, chair 35, lamp 45, green plant 20, total 270 points. The price of basic furniture is fixed, and other furniture is adjusted according to the importance of long-term goals.",
+    "引越しプレゼントは300ポイント相当です。ベッド100、机70、椅子35、ランプ45、緑の植物20、合計270点。基本的な家具の価格は固定されており、その他の家具は長期的な目標の重要性に応じて調整されます。"
+  ],
+  "返回上一级": [
+    "Go back",
+    "前に戻る"
+  ],
+  "关闭{p0}": [
+    "Close {p0}",
+    "{p0}を閉じる"
+  ],
+  "← 返回": [
+    "← Return",
+    "← 戻る"
+  ],
+  "独立陶瓷柱盆，含洗脸盆与水龙头。": [
+    "Independent ceramic pedestal basin, including washbasin and faucet.",
+    "洗面器と蛇口を含む独立した陶器製台座洗面器。"
+  ],
+  "洗手盆": [
+    "Wash basin",
+    "洗面台"
+  ],
+  "洗脸盆": [
+    "Washbasin",
+    "洗面台"
+  ],
+  "柱盆": [
+    "Pedestal",
+    "台座"
+  ],
+  "水龙头": [
+    "Faucet",
+    "蛇口"
+  ],
+  "洗漱台": [
+    "Sink",
+    "シンク"
+  ],
+  "落地浴室柜，含洗脸盆、台面和水龙头。": [
+    "Floor-standing bathroom cabinet, including washbasin, countertop and faucet.",
+    "洗面台、カウンタートップ、蛇口を含む床置き型バスルームキャビネット。"
+  ],
+  "台面": [
+    "Countertop",
+    "カウンタートップ"
+  ],
+  "浴室柜": [
+    "Bathroom cabinet",
+    "浴室キャビネット"
+  ],
+  "悬空浴室柜，含洗脸盆、台面和水龙头，建议靠墙摆放。": [
+    "The suspended bathroom cabinet includes a washbasin, countertop and faucet. It is recommended to place it against the wall.",
+    "吊り下げられたバスルームキャビネットには洗面台、カウンタートップ、蛇口が含まれています。壁に寄せて設置することをお勧めします。"
+  ],
+  "壁挂": [
+    "Wall-mounted",
+    "壁掛け"
+  ],
+  "带水箱的陶瓷坐便器。": [
+    "Ceramic toilet with water tank.",
+    "陶器製の水タンク付きトイレです。"
+  ],
+  "坐便器": [
+    "Toilet",
+    "トイレ"
+  ],
+  "卫生间": [
+    "Bathroom",
+    "浴室"
+  ],
+  "低矮陶瓷蹲便器，搭配独立冲水箱。": [
+    "Low-profile ceramic squat toilet with independent flushing tank.",
+    "独立した洗浄タンクを備えた薄型セラミックスクワットトイレ。"
+  ],
+  "蹲坑": [
+    "Squatting",
+    "しゃがむ"
+  ],
+  "带卷纸的黄铜纸架，建议靠墙摆放。": [
+    "Brass paper holder with rolled paper, recommended to be placed against the wall.",
+    "ロール紙が入った真鍮製のペーパーホルダー。壁に立てかけるのがおすすめ。"
+  ],
+  "卫生纸": [
+    "Toilet paper",
+    "トイレットペーパー"
+  ],
+  "厕纸": [
+    "Toilet paper",
+    "トイレットペーパー"
+  ],
+  "纸巾架": [
+    "Paper towel holder",
+    "ペーパータオルホルダー"
+  ],
+  "带脚踏板的浴室小垃圾桶。": [
+    "Bathroom small trash can with foot pedal.",
+    "フットペダル付きのバスルーム用小型ゴミ箱。"
+  ],
+  "清洁马桶刷与配套收纳座。": [
+    "Cleaning toilet brush and matching storage seat.",
+    "掃除用トイレブラシとそれに合わせた収納シート。"
+  ],
+  "壁龛造型收纳格，建议靠墙摆放。": [
+    "The alcove-shaped storage compartment is recommended to be placed against the wall.",
+    "アルコーブ型の収納部は壁に寄せて設置するのがおすすめです。"
+  ],
+  "置物格": [
+    "Storage compartment",
+    "収納コンパートメント"
+  ],
+  "收纳": [
+    "Storage",
+    "収納"
+  ],
+  "适合放在洗手台或马桶旁的小型收纳柜。": [
+    "A small storage cabinet suitable for placing next to the sink or toilet.",
+    "洗面台やトイレの横に置くのに適した小型の収納キャビネットです。"
+  ],
+  "边柜": [
+    "Side cabinet",
+    "サイドキャビネット"
+  ],
+  "小柜": [
+    "Small cabinet",
+    "小さなキャビネット"
+  ],
+  "小型收纳柜": [
+    "Small storage cabinet",
+    "小さな収納キャビネット"
+  ],
+  "可收纳浴巾与洗护用品的浴室高柜。": [
+    "High bathroom cabinet for storing bath towels and toiletries.",
+    "バスタオルやバスアメニティを収納できるハイバスルームキャビネット。"
+  ],
+  "壁挂式浴室吊柜，建议靠墙摆放。": [
+    "Wall-mounted bathroom cabinets are recommended to be placed against the wall.",
+    "壁に取り付けられたバスルームキャビネットは、壁に沿って配置することをお勧めします。"
+  ],
+  "收纳柜": [
+    "Storage cabinet",
+    "保管キャビネット"
+  ],
+  "放置毛巾和洗护用品的开放层板，建议靠墙摆放。": [
+    "Open shelves for towels and toiletries are recommended to be placed against the wall.",
+    "タオルやバスアメニティ用のオープン棚は壁に沿って配置することをお勧めします。"
+  ],
+  "置物架": [
+    "Storage rack",
+    "収納ラック"
+  ],
+  "搁板": [
+    "Shelf",
+    "棚"
+  ],
+  "收集待洗衣物的藤编脏衣篮。": [
+    "Rattan dirty laundry basket for collecting laundry.",
+    "洗濯物を集めるための籐の汚れたランドリーバスケット。"
+  ],
+  "洗衣篮": [
+    "Laundry basket",
+    "ランドリーバスケット"
+  ],
+  "衣物篮": [
+    "Clothes basket",
+    "洋服かご"
+  ],
+  "前开门滚筒洗衣机，适合浴室洗衣区。": [
+    "Front-loading front-loading washing machine, suitable for bathroom laundry area.",
+    "浴室のランドリースペースに適したドラム式洗濯機。"
+  ],
+  "洗衣机": [
+    "Washing machine",
+    "洗濯機"
+  ],
+  "前开门": [
+    "Open front door",
+    "正面のドアを開ける"
+  ],
+  "洗衣房": [
+    "Laundry room",
+    "ランドリールーム"
+  ],
+  "洗衣区": [
+    "Laundry area",
+    "ランドリーエリア"
+  ],
+  "上开盖波轮洗衣机，适合小型洗衣区。": [
+    "Top-opening pulsator washing machine, suitable for small laundry areas.",
+    "狭いランドリーエリアに適した上開きパルセーター洗濯機。"
+  ],
+  "上开盖": [
+    "Open lid",
+    "蓋を開ける"
+  ],
+  "独立滚筒烘干机，可与洗衣机并排摆放。": [
+    "A separate tumble dryer that can be placed side by side with the washing machine.",
+    "洗濯機と並べて設置できる独立型乾燥機。"
+  ],
+  "干衣机": [
+    "Clothes dryer",
+    "衣類乾燥機"
+  ],
+  "下层洗衣机与上层烘干机组成的洗烘叠放组合。": [
+    "A stacked washing and drying combination consisting of a lower washing machine and an upper dryer.",
+    "下部の洗濯機と上部の乾燥機で構成される積み重ねられた洗濯と乾燥の組み合わせ。"
+  ],
+  "烘干机": [
+    "Dryer",
+    "乾燥機"
+  ],
+  "洗烘叠放组合": [
+    "Washing and drying stack combination",
+    "洗濯乾燥スタックの組み合わせ"
+  ],
+  "洗烘套装": [
+    "Washing and drying set",
+    "洗濯乾燥セット"
+  ],
+  "黄铜圆框浴室镜，建议靠墙摆放。": [
+    "Brass round frame bathroom mirror, recommended to be placed against the wall.",
+    "真鍮製のラウンドフレームのバスルームミラー。壁に立てかけるのがおすすめです。"
+  ],
+  "镜子": [
+    "Mirror",
+    "鏡"
+  ],
+  "洗漱镜": [
+    "Wash mirror",
+    "洗面鏡"
+  ],
+  "搭配浴巾的双层落地毛巾架。": [
+    "Double floor-to-ceiling towel rack with matching bath towels.",
+    "床から天井まで届くダブルのタオル掛け。お揃いのバスタオルも付いています。"
+  ],
+  "浴巾架": [
+    "Towel rack",
+    "タオル掛け"
+  ],
+  "包含顶喷和手持喷头的淋浴花洒，建议靠墙摆放。": [
+    "Showers that include overhead spray and hand-held spray heads are recommended to be placed against the wall.",
+    "オーバーヘッド スプレーおよびハンドヘルド スプレー ヘッドを備えたシャワーは、壁に向かって配置することをお勧めします。"
+  ],
+  "淋浴器": [
+    "Shower",
+    "シャワー"
+  ],
+  "淋浴喷头": [
+    "Shower head",
+    "シャワーヘッド"
+  ],
+  "带龙头的独立式浴缸。": [
+    "Freestanding bathtub with faucet.",
+    "蛇口付き自立式バスタブ。"
+  ],
+  "泡澡": [
+    "Take a bath",
+    "お風呂に入る"
+  ],
+  "浴室与洗衣": [
+    "Bath & laundry",
+    "浴室とランドリー"
+  ],
+  "陶瓷独立柱式洗脸盆": [
+    "Ceramic independent column washbasin",
+    "セラミック独立柱洗面器"
+  ],
+  "橡木落地台面洗手盆柜": [
+    "Oak floor-standing vanity cabinet",
+    "オーク材床置き化粧台キャビネット"
+  ],
+  "青绿悬空台面洗手盆柜": [
+    "Green suspended countertop wash basin cabinet",
+    "緑色の吊り下げ式カウンタートップ洗面台キャビネット"
+  ],
+  "陶瓷坐式马桶": [
+    "Ceramic seated toilet",
+    "陶器製の腰掛けトイレ"
+  ],
+  "陶瓷蹲便器": [
+    "Ceramic squat toilet",
+    "陶器製スクワットトイレ"
+  ],
+  "黄铜卷纸架": [
+    "Brass paper roll holder",
+    "真鍮製ペーパーロールホルダー"
+  ],
+  "脚踏浴室垃圾桶": [
+    "Pedal bathroom trash can",
+    "ペダル式トイレ用ゴミ箱"
+  ],
+  "马桶刷与收纳座": [
+    "Toilet brush and storage seat",
+    "トイレブラシと収納シート"
+  ],
+  "瓷砖壁龛收纳格": [
+    "Ceramic tile alcove storage compartment",
+    "セラミックタイル床の間収納コンパートメント"
+  ],
+  "浴室窄缝收纳柜": [
+    "Bathroom narrow slit storage cabinet",
+    "バスルームの狭いスリット収納キャビネット"
+  ],
+  "橡木浴室高柜": [
+    "Oak bathroom high cabinet",
+    "オーク材のバスルーム用ハイキャビネット"
+  ],
+  "青绿浴室吊柜": [
+    "Green bathroom wall cabinet",
+    "緑のバスルームの壁キャビネット"
+  ],
+  "原木浴室开放层板": [
+    "Log bathroom open laminate",
+    "ログバスルームオープンラミネート"
+  ],
+  "藤编脏衣篮": [
+    "Rattan dirty laundry basket",
+    "籐の汚れたランドリーバスケット"
+  ],
+  "奶白滚筒洗衣机": [
+    "Milk white drum washing machine",
+    "乳白色のドラム式洗濯機"
+  ],
+  "青绿波轮洗衣机": [
+    "Green pulsator washing machine",
+    "グリーンパルセーター洗濯機"
+  ],
+  "奶油滚筒烘干机": [
+    "Cream tumble dryer",
+    "クリームタンブラー乾燥機"
+  ],
+  "洗衣机烘干机叠放组合": [
+    "Washing machine dryer stacking combination",
+    "洗濯機乾燥機スタッキングコンビネーション"
+  ],
+  "黄铜圆框浴室镜": [
+    "Brass round frame bathroom mirror",
+    "真鍮製ラウンドフレームバスルームミラー"
+  ],
+  "双层浴室毛巾架": [
+    "Double layer bathroom towel rack",
+    "二層バスタオル掛け"
+  ],
+  "复古淋浴花洒": [
+    "Retro shower head",
+    "レトロなシャワーヘッド"
+  ],
+  "奶油独立浴缸": [
+    "Cream freestanding bathtub",
+    "クリーム色の自立型バスタブ"
+  ],
+  "舒展沙发": [
+    "Stretch sofa",
+    "ストレッチソファ"
+  ],
+  "专注书桌": [
+    "Focus on desk",
+    "机に集中する"
+  ],
+  "好眠小床": [
+    "Good sleep crib",
+    "快眠ベビーベッド"
+  ],
+  "成长书架": [
+    "Growing bookshelf",
+    "成長する本棚"
+  ],
+  "靠背木椅": [
+    "Wooden chair with backrest",
+    "背もたれ付きの木製椅子"
+  ],
+  "圆角餐桌": [
+    "Round corner dining table",
+    "ラウンドコーナーダイニングテーブル"
+  ],
+  "夜读落地灯": [
+    "Night reading floor lamp",
+    "夜の読書フロアランプ"
+  ],
+  "收纳矮柜": [
+    "Storage cabinet",
+    "保管キャビネット"
+  ],
+  "慢长蕨叶": [
+    "Slow growing fern leaves",
+    "成長の遅いシダの葉"
+  ],
+  "晴天仙人掌": [
+    "Sunny cactus",
+    "日当たりの良いサボテン"
+  ],
+  "龟背绿植": [
+    "Turtle green plant",
+    "亀の緑の植物"
+  ],
+  "窗边花盆": [
+    "Window flower pot",
+    "窓用植木鉢"
+  ],
+  "柔光时钟": [
+    "Soft light clock",
+    "柔らかな光の時計"
+  ],
+  "午后地毯": [
+    "Afternoon rug",
+    "アフタヌーンラグ"
+  ],
+  "远方画框": [
+    "Distant picture frame",
+    "遠くの額縁"
+  ],
+  "暖心坐垫": [
+    "Warm cushion",
+    "あったかクッション"
+  ],
+  "晴空墙纸": [
+    "Clear sky wallpaper",
+    "澄んだ空の壁紙"
+  ],
+  "木纹墙纸": [
+    "Wood grain wallpaper",
+    "木目調の壁紙"
+  ],
+  "橡木地板": [
+    "Oak floor",
+    "オーク材の床"
+  ],
+  "浅石地板": [
+    "Light stone floor",
+    "軽い石の床"
+  ],
+  "苔绿格纹单人床": [
+    "Moss green plaid single bed",
+    "モスグリーンチェック柄シングルベッド"
+  ],
+  "卧室": [
+    "Bedroom",
+    "寝室"
+  ],
+  "蔷薇心意小床": [
+    "Rose Heart Little Bed",
+    "ローズハートリトルベッド"
+  ],
+  "星夜蓝被小床": [
+    "Starry night blue quilt crib",
+    "星月夜のブルーキルトベビーベッド"
+  ],
+  "森林双人床": [
+    "Forest double bed",
+    "フォレスト ダブルベッド"
+  ],
+  "奶油花纹双人床": [
+    "Cream pattern double bed",
+    "クリーム柄ダブルベッド"
+  ],
+  "木质上下铺": [
+    "Wooden bunk bed",
+    "木製二段ベッド"
+  ],
+  "和风榻榻米": [
+    "Japanese style tatami",
+    "和室の畳"
+  ],
+  "橡木床头柜": [
+    "Oak bedside table",
+    "オーク材のベッドサイドテーブル"
+  ],
+  "绿植床头柜": [
+    "Green plant bedside table",
+    "緑の植物のベッドサイドテーブル"
+  ],
+  "圆镜梳妆台": [
+    "Round mirror dressing table",
+    "丸い鏡のドレッシングテーブル"
+  ],
+  "绿垫条背木椅": [
+    "Green cushioned wooden chair with slat back",
+    "スラットバック付きの緑色のクッション付き木製椅子"
+  ],
+  "桌椅与沙发": [
+    "Chairs & sofas",
+    "椅子とソファ"
+  ],
+  "靛蓝软垫木椅": [
+    "Indigo Upholstered Wooden Chair",
+    "藍布張り木製椅子"
+  ],
+  "森林阅读扶手椅": [
+    "Forest Reading Armchair",
+    "フォレスト リーディング アームチェア"
+  ],
+  "蓝绒阅读扶手椅": [
+    "Blue Velvet Reading Armchair",
+    "ブルーベルベット読書アームチェア"
+  ],
+  "砖红皮革扶手椅": [
+    "Brick red leather armchair",
+    "レンガレッドの革製アームチェア"
+  ],
+  "奶油软包扶手椅": [
+    "Cream upholstered armchair",
+    "クリーム色の布張りアームチェア"
+  ],
+  "藤编圆背椅": [
+    "Rattan round back chair",
+    "籐ラウンドバックチェア"
+  ],
+  "墨绿转椅": [
+    "Dark green swivel chair",
+    "ダークグリーンの回転椅子"
+  ],
+  "原木圆凳": [
+    "Log round stool",
+    "丸太丸太スツール"
+  ],
+  "绿绒圆凳": [
+    "Green velvet round stool",
+    "グリーンベルベットのラウンドスツール"
+  ],
+  "砖红圆凳": [
+    "Brick red round stool",
+    "レンガ色の丸いスツール"
+  ],
+  "绿垫吧台高凳": [
+    "Green cushion bar stool",
+    "グリーンのクッションバースツール"
+  ],
+  "红垫吧台高凳": [
+    "Red cushion bar stool",
+    "赤いクッションバースツール"
+  ],
+  "林间躺椅": [
+    "Woodland lounge chair",
+    "ウッドランドラウンジチェア"
+  ],
+  "蓝白条纹躺椅": [
+    "Blue and white striped lounge chair",
+    "青と白のストライプのラウンジチェア"
+  ],
+  "帆布折叠椅": [
+    "Canvas folding chair",
+    "キャンバス製折りたたみ椅子"
+  ],
+  "蓝绒圆坐墩": [
+    "Blue velvet round pouf",
+    "ブルーベルベットの丸いプーフ"
+  ],
+  "藤编坐墩": [
+    "Rattan pouf",
+    "籐プーフ"
+  ],
+  "苔绿双人沙发": [
+    "Moss Green Double Sofa",
+    "モスグリーン ダブルソファ"
+  ],
+  "深蓝双人沙发": [
+    "Dark blue double sofa",
+    "ダークブルーのダブルソファ"
+  ],
+  "焦糖皮革沙发": [
+    "Caramel leather sofa",
+    "キャラメルレザーソファ"
+  ],
+  "奶油三人沙发": [
+    "Cream three seater sofa",
+    "クリーム色の3人掛けソファ"
+  ],
+  "砖红三人沙发": [
+    "Brick red three-seat sofa",
+    "レンガレッドの3人掛けソファ"
+  ],
+  "森林转角沙发": [
+    "Forest corner sofa",
+    "フォレストコーナーソファ"
+  ],
+  "绿垫长木椅": [
+    "Green padded wooden chair",
+    "緑色のパッド入り木製椅子"
+  ],
+  "复古餐厅卡座": [
+    "Retro restaurant booth",
+    "レトロなレストランブース"
+  ],
+  "橡木矮茶几": [
+    "Oak low coffee table",
+    "オーク材のローコーヒーテーブル"
+  ],
+  "桌台与工作台": [
+    "Tables & desks",
+    "テーブルとデスク"
+  ],
+  "圆形小茶桌": [
+    "Round small tea table",
+    "丸い小さなティーテーブル"
+  ],
+  "原木长餐桌": [
+    "Long log dining table",
+    "ロングログダイニングテーブル"
+  ],
+  "蓝格桌布餐桌": [
+    "Blue checkered tablecloth dining table",
+    "青い市松模様のテーブルクロスのダイニング テーブル"
+  ],
+  "手记抽屉书桌": [
+    "Journal desk with drawers",
+    "引き出し付きの日記机"
+  ],
+  "居家电脑桌": [
+    "Home computer desk",
+    "自宅のパソコンデスク"
+  ],
+  "蓝图工作台": [
+    "Blueprint workbench",
+    "青写真ワークベンチ"
+  ],
+  "缝纫工作台": [
+    "Sewing workbench",
+    "縫製作業台"
+  ],
+  "木作工具台": [
+    "Woodworking tool table",
+    "木工ツールテーブル"
+  ],
+  "双门橡木矮柜": [
+    "Double door oak low cabinet",
+    "観音開きのオーク材ローキャビネット"
+  ],
+  "九格抽屉柜": [
+    "Nine-compartment chest of drawers",
+    "9コンパートメントのチェスト"
+  ],
+  "五斗高柜": [
+    "High chest of drawers",
+    "高い引き出しチェスト"
+  ],
+  "双门衣橱": [
+    "Double door wardrobe",
+    "観音開きのワードローブ"
+  ],
+  "开放挂衣柜": [
+    "Open hanging wardrobe",
+    "オープン吊り下げワードローブ"
+  ],
+  "满满橡木书柜": [
+    "Full of oak bookcases",
+    "オーク材の本棚がいっぱい"
+  ],
+  "窗下矮书柜": [
+    "Low bookcase under window",
+    "窓の下の低い本棚"
+  ],
+  "玻璃餐具柜": [
+    "Glass sideboard",
+    "ガラスサイドボード"
+  ],
+  "铁木置物架": [
+    "Ironwood storage rack",
+    "アイアンウッド収納ラック"
+  ],
+  "瓶罐储物架": [
+    "Bottle storage rack",
+    "ボトル収納ラック"
+  ],
+  "交叉格酒架": [
+    "Cross wine rack",
+    "クロスワインラック"
+  ],
+  "黄铜扣木箱": [
+    "Brass buckle wooden box",
+    "真鍮バックル木箱"
+  ],
+  "枝桠衣帽架": [
+    "Branch coat rack",
+    "ブランチコートラック"
+  ],
+  "全身木框镜": [
+    "Full length wooden frame mirror",
+    "木製フレームの全身鏡"
+  ],
+  "三折和纸屏风": [
+    "Tri-fold Japanese paper screen",
+    "三つ折り和紙スクリーン"
+  ],
+  "苔绿三折屏风": [
+    "Moss green three-fold screen",
+    "モスグリーン三曲屏風"
+  ],
+  "橡木料理台": [
+    "Oak cooking table",
+    "オーク材の調理台"
+  ],
+  "厨房与店铺": [
+    "Kitchen & café",
+    "キッチンとカフェ"
+  ],
+  "奶油水槽柜": [
+    "Cream sink cabinet",
+    "クリーム色のシンクキャビネット"
+  ],
+  "四眼炉灶烤箱": [
+    "Four burner stovetop oven",
+    "4 バーナーコンロオーブン"
+  ],
+  "奶白双门冰箱": [
+    "Milk white double door refrigerator",
+    "乳白色の両開き冷蔵庫"
+  ],
+  "玻璃饮料冷柜": [
+    "Glass beverage cooler",
+    "ガラス製のドリンククーラー"
+  ],
+  "甜点玻璃展柜": [
+    "Dessert glass display cabinet",
+    "デザートガラスのディスプレイキャビネット"
+  ],
+  "食材冷藏展柜": [
+    "Food refrigerated display cabinet",
+    "食品冷蔵陳列キャビネット"
+  ],
+  "咖啡机吧台": [
+    "Coffee machine bar",
+    "コーヒーマシンバー"
+  ],
+  "木质收银柜台": [
+    "Wooden cashier counter",
+    "木製レジカウンター"
+  ],
+  "瓶装饮品吧台": [
+    "Bottled drinks bar",
+    "ボトルドリンクバー"
+  ],
+  "三层餐车": [
+    "Three-tier dining car",
+    "三段食堂車"
+  ],
+  "石砌暖炉": [
+    "Stone fireplace",
+    "石造りの暖炉"
+  ],
+  "砖砌烘焙炉": [
+    "Brick baking oven",
+    "レンガ焼きオーブン"
+  ],
+  "复古街机": [
+    "Retro arcade",
+    "レトロなアーケード"
+  ],
+  "陶盆散尾葵": [
+    "Ceramic pot of Sanwei sunflower",
+    "三味ひまわりの陶器鉢"
+  ],
+  "绿植与装饰": [
+    "Plants & decor",
+    "植物と飾り"
+  ],
+  "方盆青竹": [
+    "Square pot of green bamboo",
+    "青竹角鉢"
+  ],
+  "木架圆叶绿植": [
+    "Round leaf green plants on wooden frame",
+    "木枠に丸い葉の緑の植物"
+  ],
+  "紫花陶盆": [
+    "Purple flower pottery",
+    "紫の花の陶器"
+  ],
+  "暖橙花盆": [
+    "Warm orange flower pot",
+    "温かみのあるオレンジ色の植木鉢"
+  ],
+  "木箱混色花圃": [
+    "Wooden box mixed color flowerbed",
+    "木箱混色花壇"
+  ],
+  "长箱绿篱": [
+    "Long box hedge",
+    "長いボックスヘッジ"
+  ],
+  "小小松盆景": [
+    "Little pine bonsai",
+    "小さな松の盆栽"
+  ],
+  "绿色银行台灯": [
+    "Green bank desk lamp",
+    "緑の銀行デスクランプ"
+  ],
+  "和纸球灯": [
+    "Japanese paper ball lamp",
+    "和紙ボールランプ"
+  ],
+  "木框暖光灯笼": [
+    "Wooden frame warm light lantern",
+    "木製フレームの温かみのある光ランタン"
+  ],
+  "森林花纹地毯": [
+    "Forest pattern carpet",
+    "森模様のカーペット"
+  ],
+  "复古红纹地毯": [
+    "Retro red pattern carpet",
+    "レトロな赤い模様のカーペット"
+  ],
+  "靛蓝花纹地毯": [
+    "Indigo Pattern Carpet",
+    "藍柄カーペット"
+  ],
+  "黄麻编织圆毯": [
+    "Jute woven round rug",
+    "ジュート織りの円形ラグ"
+  ],
+  "复古圆木时钟": [
+    "Retro log clock",
+    "レトロな丸太時計"
+  ],
+  "山野风景木框画": [
+    "Mountain landscape wood frame painting",
+    "山の風景木枠画"
+  ],
+  "青花小瓷瓶": [
+    "Small blue and white porcelain vase",
+    "小さな青と白の磁器の花瓶"
+  ],
+  "青釉花瓶": [
+    "Celadon vase",
+    "青磁の花瓶"
+  ],
+  "热带鱼水族箱": [
+    "Tropical fish aquarium",
+    "熱帯魚の水族館"
+  ],
+  "庭院石水钵": [
+    "Courtyard stone water bowl",
+    "中庭の石の水鉢"
+  ],
+  "藤编收纳篮": [
+    "Rattan storage basket",
+    "籐製収納バスケット"
+  ],
+  "任务积分需要是 0 到 100 的整数。": [
+    "Task points need to be an integer from 0 to 100.",
+    "タスク ポイントは 0 ～ 100 の整数である必要があります。"
+  ],
+  "当前章节找不到这项行动。": [
+    "This action cannot be found in the current chapter.",
+    "このアクションは現在の章には見つかりません。"
+  ],
+  "这项行动已经完成。": [
+    "This operation has been completed.",
+    "この操作は完了しました。"
+  ],
+  "积分记录不完整。": [
+    "Points record is incomplete.",
+    "ポイント記録が不完全です。"
+  ],
+  "找不到这件物品。": [
+    "This item cannot be found.",
+    "このアイテムは見つかりません。"
+  ],
+  "本地记录尚未初始化。": [
+    "The local record has not been initialized.",
+    "ローカル レコードが初期化されていません。"
+  ],
+  "购买来源已变化，请重新打开商店。": [
+    "The purchasing source has changed, please reopen the store.",
+    "購入元が変更になりましたので、ストアを再開してください。"
+  ],
+  "操作标识已用于其他操作。": [
+    "The operation ID is already used in another operation.",
+    "オペレーション ID はすでに別のオペレーションで使用されています。"
+  ],
+  "购买记录与库存不一致。": [
+    "Purchase records are inconsistent with inventory.",
+    "購入記録が在庫と一致しない。"
+  ],
+  "家具价格已变化，请刷新后购买。": [
+    "Furniture prices have changed, please refresh before purchasing.",
+    "家具の価格が変更されました。ご購入前に更新してください。"
+  ],
+  "可用积分不足，暂时不能购买。": [
+    "Insufficient points are available and purchases are temporarily unavailable.",
+    "ポイントが不足しているため、一時的に購入できません。"
+  ],
+  "布置清单与当前持有物品不一致，请重新打开房间。": [
+    "The layout list is inconsistent with the currently held items, please reopen the room.",
+    "レイアウトリストが現在保有しているアイテムと矛盾しています。ルームを再度開いてください。"
+  ],
+  "布置清单包含不属于当前章节的物品。": [
+    "The layout list contains items that do not belong to the current chapter.",
+    "レイアウト リストには、現在の章に属さない項目が含まれています。"
+  ],
+  "物品目录不完整。": [
+    "The item catalog is incomplete.",
+    "アイテムカタログは不完全です。"
+  ],
+  "一间房只能使用一种已购买墙纸。": [
+    "Only one purchased wallpaper can be used in a room.",
+    "購入した壁紙は1部屋に1枚のみ使用できます。"
+  ],
+  "一间房只能使用一种已购买地板。": [
+    "Only one type of purchased flooring can be used in a room.",
+    "購入した床材は 1 つの部屋で 1 種類のみ使用できます。"
+  ],
+  "墙纸和地板只能用于对应位置。": [
+    "Wallpaper and flooring may only be used where appropriate.",
+    "壁紙と床材は適切な場合にのみ使用できます。"
+  ],
+  "家具只能旋转 0、90、180 或 270 度。": [
+    "Furniture can only be rotated 0, 90, 180 or 270 degrees.",
+    "家具は 0、90、180、または 270 度のみ回転できます。"
+  ],
+  "物品所在楼层无效。": [
+    "The floor where the item is located is invalid.",
+    "アイテムが配置されているフロアが無効です。"
+  ],
+  "物品超出了房间边界。": [
+    "The item exceeds the room boundaries.",
+    "アイテムが部屋の境界を越えています。"
+  ],
+  "这个位置已有其他物品。": [
+    "There is already another item at this location.",
+    "この場所にはすでに別のアイテムがあります。"
+  ],
+  "未知的物品位置。": [
+    "Unknown item location.",
+    "アイテムの場所が不明です。"
+  ],
+  "房屋宽度和进深须为 6～30 米（每次 0.5 米），楼层为 1～3 层。": [
+    "The width and depth of the house must be 6 to 30 meters (0.5 meters each time), and the floors must be 1 to 3 floors.",
+    "住宅の幅と奥行きは6～30メートル（各0.5メートル）、階数は1～3階建て。"
+  ],
+  "墙体清单无效，最多可放置 100 段且不能有重复编号。": [
+    "The wall list is invalid, a maximum of 100 segments can be placed and no duplicate numbers are allowed.",
+    "壁リストは無効です。最大 100 個のセグメントを配置でき、重複する番号は許可されません。"
+  ],
+  "墙体须在房屋内沿网格横向或纵向绘制，长度至少 0.5 米，楼层必须存在。": [
+    "Walls must be drawn horizontally or vertically in the house along a grid with a length of at least 0.5 meters, floors must be present.",
+    "壁は少なくとも0.5メートルの長さのグリッドに沿って家の中に水平または垂直に描く必要があり、床が存在する必要があります。"
+  ],
+  "门宽须为 0.6～3 米，按 0.1 米调整。": [
+    "The door width must be 0.6~3 meters, adjusted by 0.1 meters.",
+    "ドアの幅は0.6〜3メートルで、0.1メートルごとに調整する必要があります。"
+  ],
+  "墙体长度至少需要容纳门洞宽度和两端各 0.25 米端墙。": [
+    "The wall length needs to accommodate at least the width of the door opening and 0.25m of end wall at each end.",
+    "壁の長さは、少なくともドア開口部の幅と両端の端壁の 0.25 メートルを収容する必要があります。"
+  ],
+  "门的位置须按 0.1 米调整，并在墙体两端各保留至少 0.25 米的墙面。": [
+    "The position of the door must be adjusted by 0.1 meters, and at least 0.25 meters of wall space should be reserved at both ends of the wall.",
+    "ドアの位置は 0.1 メートル単位で調整する必要があり、壁の両端に少なくとも 0.25 メートルの壁スペースを確保する必要があります。"
+  ],
+  "墙体占用了楼梯或平台，请保留上下楼通道。": [
+    "The wall occupies the stairs or platform, so please keep the passage up and down the stairs.",
+    "壁は階段またはホームを占有していますので、階段の上り下りの通路を確保してください。"
+  ],
+  "两段墙体重叠，请调整端点。": [
+    "The two sections of wall overlap, please adjust the end points.",
+    "壁の 2 つのセクションが重なっているため、端点を調整してください。"
+  ],
+  "墙体挡住了另一段墙的门洞，请保留通行空间。": [
+    "The wall blocks the door opening of another section of wall, please leave space for passage.",
+    "壁が別の壁のドアの開口部を妨げています。通行のためのスペースを残してください。"
+  ],
+  "基础家具清单不完整，请保留全部 7 件功能家具。": [
+    "The basic furniture list is incomplete, please keep all 7 pieces of functional furniture.",
+    "基本的な家具のリストは不完全です。機能的な家具は 7 つすべて保管してください。"
+  ],
+  "功能家具状态无效。": [
+    "Functional furniture status is invalid.",
+    "機能的な家具のステータスが無効です。"
+  ],
+  "基础家具的位置、楼层或旋转角度无效，请按 0.5 米网格摆放。": [
+    "The position, floor or rotation angle of basic furniture is invalid. Please place it according to a 0.5 meter grid.",
+    "基本家具の位置、床、回転角度が無効です。 0.5メートルのグリッドに従って配置してください。"
+  ],
+  "现有家具的位置或楼层无效。": [
+    "Existing furniture has an invalid location or floor.",
+    "既存の家具の位置または床が無効です。"
+  ],
+  "{p0} 超出了房间边界，请先移到房屋内。": [
+    "{p0} has exceeded the room boundary, please move inside the house first.",
+    "{p0} は部屋の境界を越えています。まず家の中に移動してください。"
+  ],
+  "{p0} 占用了楼梯或平台，请保留上下楼通道。": [
+    "{p0} If stairs or platforms are occupied, please reserve access to go up and downstairs.",
+    "{p0} 階段やホームが占有されている場合は、階上と階へのアクセスを予約してください。"
+  ],
+  "{p0} 与墙体或门洞冲突，请保留通行空间。": [
+    "{p0} If it conflicts with the wall or door opening, please reserve space for passage.",
+    "{p0} 壁やドアの開口部と衝突する場合は、通行のためのスペースを確保してください。"
+  ],
+  "{p0} 的位置已有其他物品（{p1}）。": [
+    "There is already another item ({p1}) at the location {p0}.",
+    "場所 {p0} にはすでに別のアイテム ({p1}) があります。"
+  ],
+  "楼梯设置格式无效。": [
+    "The stair setting format is invalid.",
+    "階段の設定形式が無効です。"
+  ],
+  "楼梯宽度须为 0.9～2.5 米（每次 0.1 米），进深为 3～7 米（每次 0.5 米），旋转和材质须为可用选项。": [
+    "Stairs must be 0.9 to 2.5 meters wide (0.1 meter increments), 3 to 7 meters deep (0.5m increments), and rotation and material must be available options.",
+    "階段の幅は 0.9 ～ 2.5 メートル (0.1 メートル単位)、深さは 3 ～ 7 メートル (0.5 メートル単位) で、回転と材質のオプションが利用可能である必要があります。"
+  ],
+  "楼梯或上下端平台超出了房间边界，请留出每端 0.65 米的平台。": [
+    "Stairs or upper and lower landings extend beyond the boundaries of the room, please allow 0.65 meters of landing at each end.",
+    "階段または上下の踊り場が部屋の境界を越えて伸びている場合は、両端の踊り場を 0.65 メートル確保してください。"
+  ],
+  "窗户清单格式无效。": [
+    "The window list format is invalid.",
+    "ウィンドウリストの形式が不正です。"
+  ],
+  "窗户清单无效，最多可添加 120 扇且编号不能重复。": [
+    "The window list is invalid, a maximum of 120 windows can be added and the numbers cannot be repeated.",
+    "ウィンドウ リストが無効です。追加できるウィンドウは最大 120 個で、番号を繰り返すことはできません。"
+  ],
+  "窗户尺寸、楼层或开关无效：宽 0.5～4 米、高 0.5～2.4 米、窗台 0.2～1.8 米，顶部不得超过 2.8 米，按 0.1 米调整。": [
+    "The window size, floor or switch is invalid: width 0.5~4 meters, height 0.5~2.4 meters, window sill 0.2~1.8 meters, the top must not exceed 2.8 meters, adjust by 0.1 meters.",
+    "窓のサイズ、床またはスイッチが無効です: 幅 0.5 ～ 4 メートル、高さ 0.5 ～ 2.4 メートル、窓枠 0.2 ～ 1.8 メートル、上部は 2.8 メートルを超えてはなりません。0.1 メートルずつ調整してください。"
+  ],
+  "窗户超出了外墙边界，请调整位置或宽度。": [
+    "The window exceeds the boundary of the exterior wall, please adjust the position or width.",
+    "窓が外壁の境界を越えていますので、位置や幅を調整してください。"
+  ],
+  "同一层外墙上的窗户重叠，请移开或调整尺寸。": [
+    "Windows on the same exterior wall overlap, please move or resize.",
+    "同じ外壁の窓が重なっているため、移動またはサイズ変更してください。"
+  ],
+  "四季日照设置格式无效。": [
+    "The four-season sunshine setting format is invalid.",
+    "四季日照設定形式が無効です。"
+  ],
+  "请选择可用季节，日照时间须在 0～23.99 点之间。": [
+    "Please select an available season, and the sunshine time must be between 0 and 23.99 o'clock.",
+    "利用可能な季節を選択してください。日照時間は0時から23時99分の間である必要があります。"
+  ],
+  "当前房间已改变，请重新打开。": [
+    "The current room has been changed, please reopen it.",
+    "現在のルームは変更されました。再度開いてください。"
+  ],
+  "房间已在其他页面修改，请重新打开后再保存。": [
+    "The room has been modified on other pages, please reopen it and save it.",
+    "ルームは他のページで変更されています。再度開いて保存してください。"
+  ],
+  "窗户只能保存到已启用的楼层，请先开启对应楼层。": [
+    "Windows can only be saved to enabled floors. Please enable the corresponding floor first.",
+    "ウィンドウは有効なフロアにのみ保存できます。まず対応するフロアを有効にしてください。"
+  ],
+  "请先调整布置。": [
+    "Please adjust the layout first.",
+    "まずはレイアウトを調整してください。"
+  ],
+  "现有家具无法放进所选房间：{p0}": [
+    "Existing furniture cannot fit into the selected room: {p0}",
+    "既存の家具は選択した部屋に収まりません: {p0}"
+  ],
+  "物品件数无效。": [
+    "The item count is invalid.",
+    "項目数が無効です。"
+  ],
+  "当前章节已改变，未提交这次请求。": [
+    "The current chapter has changed and this request has not been submitted.",
+    "現在の章が変更されたため、このリクエストは送信されていません。"
+  ],
+  "该操作编号属于另一份请求。": [
+    "The operation number belongs to another request.",
+    "オペレーション番号は別のリクエストに属しています。"
+  ],
+  "这次 AI 操作已不属于当前章节。": [
+    "This AI operation no longer belongs to the current chapter.",
+    "この AI オペレーションは現在の章に属しなくなりました。"
+  ],
+  "任务状态已经改变，请读取现有结果。": [
+    "The task status has changed, please read the existing results.",
+    "タスクのステータスが変更されました。既存の結果を読んでください。"
+  ],
+  "{p0} 存在重复或无效 ID。": [
+    "{p0} has a duplicate or invalid ID.",
+    "{p0} の ID が重複しているか無効です。"
+  ],
+  "备份缺少当前数据集。": [
+    "The backup is missing the current data set.",
+    "バックアップには現在のデータ セットがありません。"
+  ],
+  "备份缺少 {p0} 数据。": [
+    "Backup is missing {p0} data.",
+    "バックアップに {p0} データがありません。"
+  ],
+  "{p0} 的数据集归属不一致。": [
+    "The dataset ownership of {p0} is inconsistent.",
+    "{p0} のデータセット所有権が矛盾しています。"
+  ],
+  "备份 {p0} 格式无效。": [
+    "Backup {p0} has an invalid format.",
+    "バックアップ {p0} の形式が無効です。"
+  ],
+  "零钱包的数据集归属不一致。": [
+    "The data set ownership of the coin wallet is inconsistent.",
+    "お財布のデータ セットの所有権が矛盾しています。"
+  ],
+  "零钱包账目格式无效。": [
+    "Invalid wallet entry format.",
+    "家計簿の記録形式が無効です。"
+  ],
+  "零钱包操作记录": [
+    "Wallet transaction log",
+    "お財布の操作履歴"
+  ],
+  "零钱包存钱目标无效。": [
+    "Invalid wallet savings goal.",
+    "貯金の目標が無効です。"
+  ],
+  "备份的当前章节不完整。": [
+    "The current chapter of the backup is incomplete.",
+    "バックアップの現在の章は不完全です。"
+  ],
+  "备份当前章节指向无效。": [
+    "Backing up the current chapter pointer is invalid.",
+    "現在のチャプタポインタのバックアップは無効です。"
+  ],
+  "备份积分记录不完整。": [
+    "The backup points record is incomplete.",
+    "バックアップ ポイントの記録が不完全です。"
+  ],
+  "积分账目包含无效金额。": [
+    "Points account contains invalid amount.",
+    "ポイント アカウントに無効な金額が含まれています。"
+  ],
+  "备份积分账目不一致。": [
+    "The backup points account is inconsistent.",
+    "バックアップ ポイント アカウントが矛盾しています。"
+  ],
+  "操作账目": [
+    "Transaction log",
+    "取引履歴"
+  ],
+  "任务去重记录": [
+    "Task deduplication record",
+    "タスク重複排除レコード"
+  ],
+  "{p0} 引用了不存在的章节。": [
+    "{p0} refers to a non-existent section.",
+    "{p0} は存在しないセクションを参照しています。"
+  ],
+  "章节与房间关系不完整。": [
+    "Chapter and room relationships are incomplete.",
+    "チャプターとルームの関係が不完全です。"
+  ],
+  "房间尺寸或楼层无效。": [
+    "Invalid room size or floor.",
+    "部屋のサイズまたはフロアが無効です。"
+  ],
+  "物品位置或楼层无效。": [
+    "Invalid item location or floor.",
+    "アイテムの場所またはフロアが無効です。"
+  ],
+  "房间快照规格无效。": [
+    "Room snapshot specification is invalid.",
+    "ルームスナップショットの指定が無効です。"
+  ],
+  "房屋墙体或基础家具清单格式无效。": [
+    "The house wall or foundation furniture list format is invalid.",
+    "家の壁または基礎家具のリスト形式が無効です。"
+  ],
+  "快照墙体或基础家具清单格式无效。": [
+    "Snapshot wall or base furniture list format is invalid.",
+    "スナップショットの壁またはベース家具リストの形式が無効です。"
+  ],
+  "行动引用了不存在的目标。": [
+    "Action references a target that does not exist.",
+    "アクションが存在しないターゲットを参照しています。"
+  ],
+  "完成记录关系不完整。": [
+    "Completion record relationship is incomplete.",
+    "完了記録関係が不完全です。"
+  ],
+  "积分账目引用不完整。": [
+    "Points account citation is incomplete.",
+    "ポイントアカウントの引用が不完全です。"
+  ],
+  "物品与购买记录不一致。": [
+    "Item does not match purchase history.",
+    "商品が購入履歴と一致しません。"
+  ],
+  "房间装饰引用不完整。": [
+    "Room decoration reference is incomplete.",
+    "部屋の装飾に関するリファレンスは不完全です。"
+  ],
+  "房间快照或图片引用不完整。": [
+    "Room snapshots or picture references are incomplete.",
+    "部屋のスナップショットや参照画像が不完全です。"
+  ],
+  "Future Home 图片引用不完整。": [
+    "Future Home Image citation is incomplete.",
+    "Future Home 画像の引用が不完全です。"
+  ],
+  "章节封面图片缺失。": [
+    "Chapter cover image is missing.",
+    "章の表紙画像がありません。"
+  ],
+  "章节过渡记录不完整。": [
+    "Chapter transitions are incompletely documented.",
+    "章の移行は不完全に文書化されています。"
+  ],
+  "房间分区或材质引用无效。": [
+    "Invalid room partition or material reference.",
+    "部屋のパーティションまたはマテリアル参照が無効です。"
+  ],
+  "暂存楼层结构无效。": [
+    "The temporary floor structure is invalid.",
+    "仮設床構造が無効です。"
+  ],
+  "暂存楼层重复。": [
+    "The temporary store floor is duplicated.",
+    "仮店舗フロアが複製されます。"
+  ],
+  "暂存结构的楼层归属不一致。": [
+    "The floor ownership of the staging structure is inconsistent.",
+    "ステージング構造のフロア所有権が一貫していません。"
+  ],
+  "布局快照引用不完整。": [
+    "Layout snapshot reference is incomplete.",
+    "レイアウト スナップショットのリファレンスが不完全です。"
+  ],
+  "房间照片与布局的关系不完整。": [
+    "The room photos are incomplete in relation to the layout.",
+    "部屋の写真はレイアウトの関係で不完全です。"
+  ],
+  "照片拍摄记录": [
+    "Photo shooting record",
+    "写真撮影記録"
+  ],
+  "手记更正与积分差额不一致。": [
+    "Journal corrections do not match the points adjustment.",
+    "日記の修正内容とポイントの差額が一致しません。"
+  ],
+  "手记更正操作": [
+    "Journal correction",
+    "日記の修正"
+  ],
+  "积分差额缺少更正记录。": [
+    "Points difference is missing correction record.",
+    "点差は修正記録がありません。"
+  ],
+  "AI 任务状态或来源无效。": [
+    "The AI task status or source is invalid.",
+    "AI タスクのステータスまたはソースが無効です。"
+  ],
+  "草稿引用不完整。": [
+    "Draft references are incomplete.",
+    "下書きの参照情報が不足しています。"
+  ],
+  "收藏或偏好格式无效。": [
+    "The collection or preference format is invalid.",
+    "コレクションまたは設定形式が無効です。"
+  ],
+  "收藏记录重复。": [
+    "The collection record is duplicated.",
+    "収集記録が重複しています。"
+  ],
+  "图片清单": [
+    "Picture list",
+    "画像一覧"
+  ],
+  "图片清单与数据不一致。": [
+    "The image list is inconsistent with the data.",
+    "画像リストはデータと一致しません。"
+  ],
+  "导出期间记录发生变化，请重新导出。": [
+    "The records changed during export, please export again.",
+    "エクスポート中にレコードが変更されました。再度エクスポートしてください。"
+  ],
+  "备份文件过大或为空。": [
+    "The backup file is too large or empty.",
+    "バックアップ ファイルが大きすぎるか空です。"
+  ],
+  "备份 ZIP 无法打开。": [
+    "Backup ZIP cannot be opened.",
+    "バックアップZIPを開けません。"
+  ],
+  "备份文件条目过多。": [
+    "The backup file has too many entries.",
+    "バックアップ ファイルのエントリが多すぎます。"
+  ],
+  "备份 ZIP 的大小信息无效。": [
+    "The size information for the backup ZIP is invalid.",
+    "バックアップ ZIP のサイズ情報が無効です。"
+  ],
+  "备份解压后的内容过大。": [
+    "The unzipped content of the backup is too large.",
+    "解凍したバックアップの内容が大きすぎます。"
+  ],
+  "备份缺少描述文件或数据。": [
+    "The backup is missing a profile or data.",
+    "バックアップにプロファイルまたはデータがありません。"
+  ],
+  "备份数据无法解析。": [
+    "The backup data cannot be parsed.",
+    "バックアップデータを解析できません。"
+  ],
+  "备份版本不支持。": [
+    "Backup version is not supported.",
+    "バックアップ版はサポートされていません。"
+  ],
+  "备份数据校验失败。": [
+    "Backup data verification failed.",
+    "バックアップデータの検証に失敗しました。"
+  ],
+  "备份数量摘要不一致。": [
+    "Backup quantity summary is inconsistent.",
+    "バックアップ量の概要が矛盾しています。"
+  ],
+  "图片格式或路径无效。": [
+    "The image format or path is invalid.",
+    "画像の形式またはパスが無効です。"
+  ],
+  "备份缺少必要图片。": [
+    "The backup is missing necessary images.",
+    "バックアップに必要なイメージがありません。"
+  ],
+  "备份图片校验失败。": [
+    "Backup image verification failed.",
+    "バックアップイメージの検証に失敗しました。"
+  ],
+  "备份图片无法解码。": [
+    "The backup image cannot be decoded.",
+    "バックアップイメージをデコードできません。"
+  ],
+  "历史行动": [
+    "Historical action",
+    "歴史的アクション"
+  ],
+  "房间照片": [
+    "Room photos",
+    "部屋の写真"
+  ],
+  "当前记录已改变，请重新确认恢复。": [
+    "The current record has been changed, please reconfirm the recovery.",
+    "現在の記録が変更されましたので、回復を再確認してください。"
+  ],
+  "浏览器剩余空间不足，当前记录没有被替换。": [
+    "There is insufficient space left in the browser and the current record has not been replaced.",
+    "ブラウザに十分なスペースが残っていないため、現在のレコードは置き換えられていません。"
+  ],
+  "恢复数据写入不完整。": [
+    "Recovery data writing is incomplete.",
+    "リカバリデータの書き込みが完了していません。"
+  ],
+  "恢复期间当前记录已改变，请重新确认。": [
+    "The current record has changed during recovery, please confirm again.",
+    "リカバリ中に現在のレコードが変更されました。もう一度確認してください。"
+  ],
+  "请写下新章节的名字。": [
+    "Please write the name of the new chapter.",
+    "新しい章の名前を書いてください。"
+  ],
+  "旧房间图片无效，请重试。": [
+    "The old room picture is invalid, please try again.",
+    "古い部屋の写真は無効です。もう一度お試しください。"
+  ],
+  "选择中有重复记录，请重新选择。": [
+    "There are duplicate records in the selection, please select again.",
+    "選択範囲に重複したレコードがあります。再度選択してください。"
+  ],
+  "当前章节已改变，请重新打开。": [
+    "The current chapter has been changed, please reopen it.",
+    "現在の章は変更されています。もう一度開いてください。"
+  ],
+  "房间已经修改，请重新确认新章节。": [
+    "The room has been modified, please reconfirm the new chapter.",
+    "部屋が変更されました。新しい章を再確認してください。"
+  ],
+  "未完成的 AI 请求已有变化，请重新核对确认页，再选择处理或放弃。": [
+    "The outstanding AI request has changed. Please recheck the confirmation page and choose to process or give up.",
+    "未処理の AI リクエストが変更されました。確認ページを再度ご確認いただき、処理するか諦めるかをお選びください。"
+  ],
+  "最多只能带入 {p0} 件物品。": [
+    "You can only bring in a maximum of {p0} items.",
+    "最大 {p0} 個のアイテムのみを持ち込むことができます。"
+  ],
+  "只能带入当前章节中未完成的目标。": [
+    "Only unfinished goals in the current chapter can be brought in.",
+    "現在の章の未完了の目標のみを持ち込むことができます。"
+  ],
+  "归档照片的楼层已改变，请重新拍摄。": [
+    "The floor where the photo was archived has changed, please take it again.",
+    "写真が保管されているフロアが変わりましたので、もう一度撮ってください。"
+  ],
+  "{p0} · 归档": [
+    "{p0} · Archive",
+    "{p0} · アーカイブ"
+  ],
+  "当前记录已更换，草稿没有覆盖新的记录。": [
+    "The current record has been replaced and the new record has not been overwritten by the draft.",
+    "現在のレコードは置き換えられており、新しいレコードは下書きによって上書きされていません。"
+  ],
+  "草稿已在另一处更新，请重新打开后继续。": [
+    "The draft has been updated elsewhere, please reopen it to continue.",
+    "下書きは別の場所で更新されています。続行するには再度開いてください。"
+  ],
+  "生成图片无效或超过本地保存上限。": [
+    "The generated image is invalid or exceeds the local storage limit.",
+    "生成されたイメージが無効であるか、ローカル ストレージの制限を超えています。"
+  ],
+  "生成图片不是有效的 PNG 文件。": [
+    "The generated image is not a valid PNG file.",
+    "生成された画像は有効な PNG ファイルではありません。"
+  ],
+  "浏览器剩余空间不足，请先导出备份并清理存储空间。": [
+    "There is insufficient space left in the browser. Please export the backup and clear the storage space first.",
+    "ブラウザに十分なスペースが残っていない。まずバックアップをエクスポートし、ストレージ領域を空にしてください。"
+  ],
+  "生成结果已不属于当前章节。": [
+    "The generated result no longer belongs to the current chapter.",
+    "生成された結果は現在の章に属しなくなりました。"
+  ],
+  "当前没有可以保存的生成结果。": [
+    "There are currently no build results to save.",
+    "現在、保存できるビルド結果はありません。"
+  ],
+  "生成结果的来源照片不完整。": [
+    "The source photo that generated the result is incomplete.",
+    "結果を生成したソース写真が不完全です。"
+  ],
+  "当前没有可以保存的图片结果。": [
+    "There are currently no image results to save.",
+    "現在、保存する画像結果はありません。"
+  ],
+  "反思文字请控制在 3000 字以内。": [
+    "Please limit your reflection text to 3,000 words or less.",
+    "感想文は 3,000 ワード以内に制限してください。"
+  ],
+  "当前章节找不到这份作品。": [
+    "This work cannot be found in the current chapter.",
+    "この作品は現在の章では見つかりません。"
+  ],
+  "记录已切换，请重新打开灵感小屋。": [
+    "The record has been switched, please reopen the inspiration cabin.",
+    "記録が切り替わりました。インスピレーションキャビンを再度開いてください。"
+  ],
+  "先留下一句想带走的灵感。": [
+    "First leave a sentence of inspiration that I want to take away.",
+    "まず、私が持ち帰りたいインスピレーションの一文を残します。"
+  ],
+  "行动描述需为 1–160 字。": [
+    "Action description needs to be 1–160 words.",
+    "アクションの説明は 1 ～ 160 単語にする必要があります。"
+  ],
+  "更正任务已改变，请重新打开记录。": [
+    "The correction task has changed, please reopen the record.",
+    "修正タスクが変更されました。レコードを再度開いてください。"
+  ],
+  "更正目标与原请求不一致，请重新打开记录。": [
+    "The correction target is inconsistent with the original request, please reopen the record.",
+    "修正ターゲットは元のリクエストと矛盾しています。レコードを再度開いてください。"
+  ],
+  "记录已在另一处更改，请读取最新版本再更正。": [
+    "The record has been changed elsewhere, please read the latest version before correcting it.",
+    "記録は他の場所で変更されています。修正する前に最新バージョンを読んでください。"
+  ],
+  "复评结果不完整。": [
+    "The re-evaluation results are incomplete.",
+    "再評価結果は不完全です。"
+  ],
+  "复评不能改变原目标。": [
+    "Re-evaluation cannot change the original goal.",
+    "再評価によって当初の目標を変更することはできません。"
+  ],
+  "这件事在同一天已有记录，不能重复计分。": [
+    "This event has already been recorded on the same day and cannot be scored twice.",
+    "このイベントは同日にすでに記録されており、重複して得点することはできません。"
+  ],
+  "积分或记录已更新，请查看新的差额后再确认。": [
+    "Points or records have been updated, please check the new difference before confirming.",
+    "ポイントまたは記録が更新されました。確認する前に新しい差分を確認してください。"
+  ],
+  "需要扣回 {p0} 点，当前只有 {p1} 点。原记录和积分均未改变。": [
+    "{p0} points need to be deducted, currently there are only {p1} points. The original records and points remain unchanged.",
+    "{p0} ポイントを差し引く必要があります。現在は {p1} ポイントのみです。元の記録とポイントは変更されません。"
+  ],
+  "记录已删除。": [
+    "The record has been deleted.",
+    "記録は削除されました。"
+  ],
+  "本次描述没有可计分的已完成行动。": [
+    "There are no completed actions worth scoring for this description.",
+    "この説明でスコアを付ける価値のある完了したアクションはありません。"
+  ],
+  "这条记录已不存在，请刷新列表。": [
+    "This record no longer exists, please refresh the list.",
+    "このレコードはもう存在しません。リストを更新してください。"
+  ],
+  "生活规划已不属于当前章节。": [
+    "Life planning no longer belongs to the current chapter.",
+    "人生設計は現在の章に属しなくなりました。"
+  ],
+  "规划尚未完成。": [
+    "Planning is not complete yet.",
+    "計画はまだ完了していません。"
+  ],
+  "愿景已在别处更新，请重新打开后再保存。": [
+    "The vision has been updated elsewhere, please reopen and save.",
+    "ビジョンは他の場所で更新されています。再度開いて保存してください。"
+  ],
+  "愿景目标与原目标的对应关系不完整。": [
+    "The correspondence between the vision goal and the original goal is incomplete.",
+    "ビジョンの目標と当初の目標の対応が不完全です。"
+  ],
+  "愿景目标的对应关系无效。": [
+    "The correspondence between vision and goal is invalid.",
+    "ビジョンと目標の対応関係は無効です。"
+  ],
+  "原目标已改变，请重新打开愿景后再保存。": [
+    "The original goal has been changed, please reopen the vision and save it again.",
+    "元の目標は変更されています。ビジョンを再度開き、再度保存してください。"
+  ],
+  "同一个原目标不能对应多项愿景。": [
+    "The same original goal cannot correspond to multiple visions.",
+    "同じ元の目標を複数のビジョンに対応させることはできません。"
+  ],
+  "每日记录已不属于当前章节。": [
+    "Daily records no longer belong to the current chapter.",
+    "日次記録は現在の章に属しなくなりました。"
+  ],
+  "记录尚未评估完成。": [
+    "The record has not yet been evaluated.",
+    "この記録はまだ評価されていません。"
+  ],
+  "记录日期无效。": [
+    "The record date is invalid.",
+    "記録日が無効です。"
+  ],
+  "候选条目已改变，请重新选择。": [
+    "The candidate entry has changed, please select again.",
+    "候補エントリが変更されました。再度選択してください。"
+  ],
+  "先保存一份有效愿景，再确认这些行动。": [
+    "Save a working vision before confirming these actions.",
+    "これらのアクションを確認する前に、作業ビジョンを保存してください。"
+  ],
+  "积分或记录已更新，请查看新预览后再确认。": [
+    "Points or records have been updated, please check the new preview before confirming.",
+    "ポイントまたは記録が更新されました。確認する前に新しいプレビューを確認してください。"
+  ],
+  "关联目标已改变，请返回输入重新整理。": [
+    "The associated target has changed, please return to input and reorganize.",
+    "関連するターゲットが変更されました。入力に戻って再編成してください。"
+  ],
+  "照顾自己的日常": [
+    "Take care of yourself daily",
+    "毎日自分の世話をしてください"
+  ],
+  "日常": [
+    "Daily",
+    "毎日"
+  ],
+  "请填写长期目标，并选择 1 或 2 年的期限。": [
+    "Please fill in your long-term goals and select a 1 or 2 year term.",
+    "長期的な目標を記入し、1 年または 2 年の期間を選択してください。"
+  ],
+  "生活规划返回格式无效，请重试。": [
+    "The life plan return format is invalid, please try again.",
+    "ライフプラン申告書の形式が無効です。もう一度やり直してください。"
+  ],
+  "每日评估返回格式无效，请重试。": [
+    "The daily assessment return format is invalid, please try again.",
+    "日次評価の返信形式が無効です。もう一度お試しください。"
+  ],
+  "每日评估关联或重要度无效，请重试。": [
+    "Invalid daily assessment relevance or importance, please try again.",
+    "日次評価の関連性または重要性が無効です。もう一度お試しください。"
+  ],
+  "房间已经改变，请重新拍照。": [
+    "The room has been changed, please take the photo again.",
+    "部屋が変わりましたので、もう一度写真を撮ってください。"
+  ],
+  "照片无效或过大，请重新拍照。": [
+    "The photo is invalid or too large, please take another photo.",
+    "写真が無効か大きすぎます。別の写真を撮ってください。"
+  ],
+  "{p0} 层 · {p1}": [
+    "{p0} layer · {p1}",
+    "{p0} レイヤー · {p1}"
+  ],
+  "拍摄时房间发生了变化，请重新拍照。": [
+    "The room changed during the shooting, please take the photo again.",
+    "撮影中に部屋が変わったので、もう一度写真を撮ってください。"
+  ],
+  "另一张照片已先完成，请保留当前预览或重新拍摄。": [
+    "Another photo has been completed first, please keep the current preview or take another photo.",
+    "別の写真が先に完成しました。現在のプレビューを維持するか、別の写真を撮ってください。"
+  ],
+  "请给照片起一个 1–60 字的名字。": [
+    "Please give the photo a name of 1–60 words.",
+    "写真に 1 ～ 60 文字の名前を付けてください。"
+  ],
+  "章节已经改变，不能把照片保存到新章节。": [
+    "The chapter has changed and photos cannot be saved to the new chapter.",
+    "チャプターが変更されたため、写真を新しいチャプターに保存できません。"
+  ],
+  "照片草稿已更换，请使用当前预览。": [
+    "The photo draft has been replaced, please use the current preview.",
+    "写真の下書きが差し替えられました。現在のプレビューを使用してください。"
+  ],
+  "预览已经更新，旧操作没有删除新照片。": [
+    "The preview has been updated and the new photos were not deleted by the old operation.",
+    "プレビューが更新され、新しい写真は古い操作によって削除されませんでした。"
+  ],
+  "请填写一个具体目标。": [
+    "Please fill in a specific goal.",
+    "具体的な目標をご記入ください。"
+  ],
+  "请填写一项可以执行的行动。": [
+    "Please fill in an action you can take.",
+    "あなたが実行できるアクションを記入してください。"
+  ],
+  "重要度、紧急度和难度需要选择 1 到 5。": [
+    "Importance, Urgency and Difficulty need to be selected from 1 to 5.",
+    "重要度、緊急度、難易度を 1 ～ 5 から選択します。"
+  ],
+  "行动积分需要是 0 到 100 的整数。": [
+    "Action Points need to be an integer between 0 and 100.",
+    "アクション ポイントは 0 ～ 100 の整数である必要があります。"
+  ],
+  "行动类型无效。": [
+    "Invalid action type.",
+    "無効なアクションタイプです。"
+  ],
+  "引导步骤无效。": [
+    "Boot step is invalid.",
+    "ブートステップが無効です。"
+  ],
+  "初始设定已经完成。": [
+    "Initial settings have been completed.",
+    "初期設定が完了しました。"
+  ],
+  "当前没有可确认的 AI 建议。": [
+    "There are currently no confirmed AI recommendations.",
+    "現在、確認された AI 推奨事項はありません。"
+  ],
+  "请确认全部目标建议。": [
+    "Please confirm all goal suggestions.",
+    "すべての目標の提案を確認してください。"
+  ],
+  "目标已改变，请重新分析。": [
+    "The target has changed, please reanalyze.",
+    "ターゲットが変更されました。再分析してください。"
+  ],
+  "建议行动或积分无效。": [
+    "Suggested actions or points are not valid.",
+    "提案されたアクションまたはポイントは無効です。"
+  ],
+  "餐饮": [
+    "Food & dining",
+    "食費"
+  ],
+  "交通": [
+    "Transportation",
+    "交通機関"
+  ],
+  "购物": [
+    "Shopping",
+    "ショッピング"
+  ],
+  "居住": [
+    "Live",
+    "生きる"
+  ],
+  "学习": [
+    "Learning",
+    "学び"
+  ],
+  "健康": [
+    "Health",
+    "健康"
+  ],
+  "娱乐": [
+    "Entertainment",
+    "エンターテイメント"
+  ],
+  "其他支出": [
+    "Other expenses",
+    "その他の費用"
+  ],
+  "工资": [
+    "Salary",
+    "給料"
+  ],
+  "兼职": [
+    "Part-time job",
+    "アルバイト"
+  ],
+  "礼物": [
+    "Gift",
+    "ギフト"
+  ],
+  "退款": [
+    "Refund",
+    "払い戻し"
+  ],
+  "期初余额": [
+    "Opening balance",
+    "期首残高"
+  ],
+  "其他收入": [
+    "Other income",
+    "その他の収入"
+  ],
+  "金额请填写数字，最多保留两位小数。": [
+    "Please fill in the amount with a maximum of two decimal places.",
+    "金額は小数点第2位まででご記入ください。"
+  ],
+  "金额需要在 0 到 99,999,999.99 元之间。": [
+    "The amount needs to be between 0 and 99,999,999.99 yuan.",
+    "金額は 0 ～ 99,999,999.99 元の範囲である必要があります。"
+  ],
+  "金额需要大于 0，且不超过 99,999,999.99 元。": [
+    "The amount needs to be greater than 0 and not exceed 99,999,999.99 yuan.",
+    "金額は 0 より大きく、99,999,999.99 元を超えてはなりません。"
+  ],
+  "请检查收支类型、分类、日期和备注（最多 160 字）。": [
+    "Please check the receipt type, classification, date and notes (maximum 160 words).",
+    "領収書の種類、区分、日付、備考（最大160文字）をご確認ください。"
+  ],
+  "钱包已切换，请重新打开零钱包。": [
+    "Your wallet changed. Please reopen it.",
+    "お財布が切り替わりました。開き直してください。"
+  ],
+  "操作标识已用于另一笔账目。": [
+    "This operation ID was already used for another entry.",
+    "この操作 ID は別の記録ですでに使用されています。"
+  ],
+  "账本累计金额超出范围。": [
+    "The accumulated amount of the ledger is out of range.",
+    "台帳の累計金額が範囲外です。"
+  ],
+  "这笔账目不属于当前钱包。": [
+    "This entry does not belong to the current wallet.",
+    "この記録は現在のお財布のものではありません。"
+  ],
+  "钱包已切换，请重新打开。": [
+    "The wallet has been switched, please reopen it.",
+    "ウォレットが切り替えられました。再度開いてください。"
+  ],
+  "这笔账目已不存在。": [
+    "This entry no longer exists.",
+    "この記録は見つかりません。"
+  ],
+  "这笔账目已在别处修改，请返回列表重新打开。": [
+    "This entry was changed elsewhere. Return to the list and reopen it.",
+    "この記録は別の場所で変更されました。一覧に戻って開き直してください。"
+  ],
+  "请检查收支类型、分类、日期和备注。": [
+    "Please check the receipt type, category, date and notes.",
+    "領収書の種類、区分、日付、注意事項をご確認ください。"
+  ],
+  "请填写 1 到 60 字的存钱愿望和有效金额。": [
+    "Please fill in 1 to 60 words of your wish to save money and the effective amount.",
+    "節約希望と効果金額を1～60文字でご記入ください。"
+  ],
+  "房间快照已不属于当前章节。": [
+    "The room snapshot no longer belongs to the current chapter.",
+    "部屋のスナップショットは現在のチャプターに属しなくなりました。"
+  ],
+  "房间图片不存在。": [
+    "The room picture does not exist.",
+    "部屋の写真は存在しません。"
+  ],
+  "AI 操作编号冲突。": [
+    "AI operation number conflict.",
+    "AI 操作番号が競合しています。"
+  ],
+  "房间分析失败。": [
+    "Room analysis failed.",
+    "部屋の分析に失敗しました。"
+  ],
+  "房间分析结果无效。": [
+    "Room analysis results are invalid.",
+    "部屋の分析結果が無効です。"
+  ],
+  "房间分析状态未知。": [
+    "Room analysis status is unknown.",
+    "部屋の分析状況は不明です。"
+  ],
+  "越界隔墙": [
+    "Crossing the border",
+    "国境を越える"
+  ],
+  "越界墙段": [
+    "Cross-border wall section",
+    "国境を越える壁セクション"
+  ],
+  "无法容纳的门洞": [
+    "Unable to accommodate doorway",
+    "出入り口に対応できない"
+  ],
+  "越界窗户": [
+    "Out of bounds window",
+    "立ち入り禁止の窓"
+  ],
+  "{p0} 在本层没有可用位置，请先整理空间。": [
+    "{p0} There is no available space on this floor, please organize the space first.",
+    "{p0} このフロアには空きスペースがありません。まずスペースを整理してください。"
+  ],
+  "布局无效。": [
+    "The layout is invalid.",
+    "レイアウトが無効です。"
+  ],
+  "房间已经修改，请重新打开后再完成。": [
+    "The room has been modified, please reopen it before completing it.",
+    "ルームが変更されました。完了する前に再度開いてください。"
+  ],
+  "房间已在其他页面修改，请重新查看后应用。": [
+    "The room has been modified on other pages, please check again before applying.",
+    "他のページでもお部屋を変更しておりますので、お申込み前に再度ご確認ください。"
+  ],
+  "物品已变化，请重新打开布置。": [
+    "The item has changed, please reopen the layout.",
+    "項目が変更されました。レイアウトを再度開いてください。"
+  ],
+  "房间使用了未持有的材质。": [
+    "The room uses an unowned material.",
+    "部屋には未所有のマテリアルが使用されています。"
+  ],
+  "请先选择合并房间使用的材质。": [
+    "Please first select the material used to merge the rooms.",
+    "まず、部屋を結合するために使用するマテリアルを選択してください。"
+  ],
+  "日常小屋": [
+    "Everyday home",
+    "いつもの部屋"
+  ],
+  "自由工作室": [
+    "Creative studio",
+    "自由なアトリエ"
+  ],
+  "梦想阁楼": [
+    "Dream loft",
+    "夢の屋根裏"
+  ],
+  "{p0} 层": [
+    "Floor {p0}",
+    "{p0} 階"
+  ],
+  "楼层名字格式无效。": [
+    "The floor name format is invalid.",
+    "フロア名の形式が無効です。"
+  ],
+  "每层的名字请填写 1～20 个字。": [
+    "Please fill in 1 to 20 characters for the name of each layer.",
+    "各レイヤーの名前を1～20文字で入力してください。"
+  ],
+  "还没有照片": [
+    "No photos yet",
+    "写真はまだありません"
+  ],
+  "正在打开生活档案…": [
+    "Opening life file...",
+    "ライフファイルを開いています..."
+  ],
+  "原篇章": [
+    "Original article",
+    "元の記事"
+  ],
+  "新篇章": [
+    "New chapter",
+    "新しい章"
+  ],
+  "{p0} → {p1}": [
+    "{p0} → {p1}",
+    "{p0} → {p1}"
+  ],
+  "物品": [
+    "Items",
+    "アイテム"
+  ],
+  "历史物品": [
+    "Historical items",
+    "歴史的なアイテム"
+  ],
+  "历史目标": [
+    "Historical goals",
+    "歴史的な目標"
+  ],
+  "当时的愿景": [
+    "Vision at that time",
+    "その時のビジョン"
+  ],
+  "篇章继承": [
+    "Chapter inheritance",
+    "章の継承"
+  ],
+  "{p0} · 只读回顾": [
+    "{p0} · Read-only review",
+    "{p0} · 読み取り専用のレビュー"
+  ],
+  "{p0} 年愿景": [
+    "{p0} year vision",
+    "{p0} 年のビジョン"
+  ],
+  "这一章没有保存愿景。": [
+    "This chapter does not preserve the vision.",
+    "この章ではビジョンが保存されません。"
+  ],
+  "{p0} → {p1}：{p2} 件物品、{p3} 个目标": [
+    "{p0} → {p1}: {p2} items, {p3} goals",
+    "{p0} → {p1}: {p2} 個のアイテム、{p3} 個のゴール"
+  ],
+  "这一章还没有继承记录。": [
+    "There are no inheritance records for this chapter yet.",
+    "この章にはまだ継承レコードがありません。"
+  ],
+  "上一页": [
+    "Previous page",
+    "前のページへ"
+  ],
+  "下一页": [
+    "Next page",
+    "次のページ"
+  ],
+  "未来的家 · 第 {p0} 版": [
+    "Future Home · Version {p0}",
+    "将来のホーム · バージョン {p0}"
+  ],
+  "上一张": [
+    "Previous picture",
+    "前の写真"
+  ],
+  "下一张": [
+    "Next",
+    "次へ"
+  ],
+  "留在这里的，都是你的日常。": [
+    "What stays here is your daily life.",
+    "ここに残るのはあなたの日常です。"
+  ],
+  "开启新篇章": [
+    "Start a new chapter",
+    "新しい章を始める"
+  ],
+  "{p0}的房间": [
+    "{p0}'s room",
+    "{p0}の部屋"
+  ],
+  "正在书写": [
+    "Writing",
+    "書く"
+  ],
+  "已归档": [
+    "Archived",
+    "アーカイブ済み"
+  ],
+  "这一章还没有保存照片。": [
+    "No photos have been saved for this chapter.",
+    "この章の写真は保存されていません。"
+  ],
+  "未来的家生成后会放在这里。": [
+    "The future home will be placed here after it is generated.",
+    "将来のホームは、生成後にここに配置されます。"
+  ],
+  "{p0} · 布局 {p1}": [
+    "{p0} · Layout {p1}",
+    "{p0} · レイアウト {p1}"
+  ],
+  "同一份布局的 {p0} 张照片，保留各自拍摄时的角度与光线。": [
+    "{p0} photos of the same layout, retaining the angles and lighting when they were taken.",
+    "同じレイアウトの {p0} 枚の写真。撮影時の角度と照明が維持されています。"
+  ],
+  "篇章内容": [
+    "Chapter content",
+    "章の内容"
+  ],
+  "回顾": [
+    "Review",
+    "レビュー"
+  ],
+  "未来的家": [
+    "Future home",
+    "未来の家"
+  ],
+  "这一章还在慢慢书写。": [
+    "This chapter is still being written slowly.",
+    "この章はまだゆっくりと書かれています。"
+  ],
+  "留住这一段生活。": [
+    "Keep this part of your life.",
+    "この部分をあなたの人生の中に留めてください。"
+  ],
+  "查看当时愿景": [
+    "Check out the vision at that time",
+    "その時のビジョンを見てみよう"
+  ],
+  "查看继承记录": [
+    "View inheritance records",
+    "相続記録の表示"
+  ],
+  " 本章积分": [
+    " Points for this chapter",
+    " この章のポイント"
+  ],
+  " 件已记下的小事": [
+    " A small thing that has been written down",
+    " 書き留められた小さなこと"
+  ],
+  " — 至今": [
+    " — to date",
+    " — 現在まで"
+  ],
+  "照片布局分组": [
+    "Photo layout grouping",
+    "写真レイアウトのグループ化"
+  ],
+  "布局 {p0}的最近照片": [
+    "Recent photos of layout {p0}",
+    "レイアウト {p0} の最近の写真"
+  ],
+  "布局 {p0}": [
+    "Layout {p0}",
+    "レイアウト {p0}"
+  ],
+  "{p0} 张照片 · 最近拍摄 {p1}": [
+    "{p0} Photos · Recently taken {p1}",
+    "{p0} 写真 · 最近撮影したもの {p1}"
+  ],
+  "新设定": [
+    "New settings",
+    "新しい設定"
+  ],
+  "确认": [
+    "Confirm",
+    "確認する"
+  ],
+  "正在打开新篇章…": [
+    "Opening a new chapter…",
+    "新しい章の幕開け…"
+  ],
+  "请写下新篇章的名称。": [
+    "Please write the name of the new chapter.",
+    "新しい章の名前を書いてください。"
+  ],
+  "房间已有修改，请检查当前摘要后再次确认。": [
+    "The room has been modified, please check the current summary and confirm again.",
+    "部屋が変更されました。現在の概要を確認し、再度確認してください。"
+  ],
+  "新篇章暂时无法建立。": [
+    "A new chapter cannot be created at the moment.",
+    "現時点では新しい章を作成できません。"
+  ],
+  "第 {p0} 步，共 5 步": [
+    "Step {p0} of 5",
+    "ステップ {p0}/5"
+  ],
+  "草稿自动保存": [
+    "Drafts automatically saved",
+    "下書きは自動的に保存されます"
+  ],
+  "为下一段生活留出位置": [
+    "Make room for the next part of your life",
+    "人生の次の部分のためのスペースを確保する"
+  ],
+  "旧房间和记录会归档。房型、楼层、积分和零钱继续保留。": [
+    "Your previous room and records will be archived. House layout, floors, points and wallet remain.",
+    "以前の部屋と記録はアーカイブされます。家の形、階数、ポイント、家計簿は引き継がれます。"
+  ],
+  " 件物品": [
+    " Items",
+    " アイテム"
+  ],
+  " 件可带入": [
+    " Items can be brought in",
+    " アイテムの持ち込み可能です"
+  ],
+  " 个进行中目标": [
+    " Ongoing goals",
+    " 継続的な目標"
+  ],
+  "新房间不放置旧家具，选中的物品会进入新背包。": [
+    "No old furniture will be placed in the new room, and the selected items will go into the new backpack.",
+    "新しい部屋には古い家具は配置されず、選択したアイテムは新しいバックパックに入ります。"
+  ],
+  "带走哪些物品？": [
+    "What items are taken with you?",
+    "どのようなアイテムが持ち込まれますか?"
+  ],
+  "本章不足 10 件，本次不带入物品。": [
+    "There are less than 10 items in this chapter, so no items will be brought in this time.",
+    "この章のアイテムは10個未満なので、今回はアイテムは持ち込まれません。"
+  ],
+  "物品总数的 10%，向下取整。{p0}": [
+    "10% of total item count, rounded down. {p0}",
+    "合計アイテム数の 10% (切り捨て)。 {p0}"
+  ],
+  "查找带入物品": [
+    "Find items to bring in",
+    "持ち込みアイテムを探す"
+  ],
+  "搜索物品": [
+    "Search for items",
+    "アイテムを検索する"
+  ],
+  "选择想继续的目标": [
+    "Choose the goal you want to continue with",
+    "継続したい目標を選択してください"
+  ],
+  "只带入选中目标和其中未完成的行动。": [
+    "Only the selected target and unfinished actions within it are brought in.",
+    "選択したターゲットとその中の未完了のアクションのみが取り込まれます。"
+  ],
+  "{p0} 件未完成行动": [
+    "{p0} uncompleted actions",
+    "{p0} 件の未完了のアクション"
+  ],
+  "当前没有需要继续的目标，可以进入下一步。": [
+    "There are currently no goals that need to be continued and you can proceed to the next step.",
+    "現在、継続する必要のある目標はなく、次のステップに進むことができます。"
+  ],
+  "篇章名称": [
+    "Chapter name",
+    "章名"
+  ],
+  "第{p0}章": [
+    "Chapter {p0}",
+    "章 {p0}"
+  ],
+  "生活方向（选填）": [
+    "Life direction (optional)",
+    "人生の方向性（任意）"
+  ],
+  "健康、学习、自由": [
+    "Health, learning, freedom",
+    "健康、学習、自由"
+  ],
+  "想写下的一句话（选填）": [
+    "A sentence I want to write down (optional)",
+    "書き留めておきたい一文（任意）"
+  ],
+  "保留": [
+    "Reserve",
+    "予約する"
+  ],
+  "房型与建筑设置、{p0} 可用积分、{p1} 累计积分、零钱账本": [
+    "House and building settings, {p0} available points, {p1} lifetime points and wallet entries",
+    "家と建物の設定、利用可能ポイント {p0}、累計ポイント {p1}、家計簿の記録"
+  ],
+  "带入": [
+    "Bring in",
+    "持ち込む"
+  ],
+  "{p0} 件物品、{p1} 个目标": [
+    "{p0} items, {p1} goals",
+    "{p0} 個のアイテム、{p1} 個のゴール"
+  ],
+  "归档": [
+    "Archive",
+    "アーカイブ"
+  ],
+  "旧篇章记录、房间与照片": [
+    "Old chapter records, rooms and photos",
+    "古い章の記録、部屋、写真"
+  ],
+  "将放弃 {p0} 个未完成请求": [
+    "{p0} outstanding requests will be abandoned",
+    "{p0} 件の未処理のリクエストは破棄されます"
+  ],
+  "愿景整理": [
+    "Vision arrangement",
+    "ビジョンの配置"
+  ],
+  "手记评估": [
+    "Journal assessment",
+    "日記の評価"
+  ],
+  "手记更正": [
+    "Journal correction",
+    "日記の修正"
+  ],
+  "目标建议": [
+    "Goal suggestions",
+    "目標の提案"
+  ],
+  "房间建议": [
+    "Room suggestions",
+    "お部屋のご提案"
+  ],
+  "待处理": [
+    "Pending",
+    "保留中"
+  ],
+  "待确认或保存": [
+    "To be confirmed or saved",
+    "確認または保存する"
+  ],
+  "状态待查询": [
+    "Status to be checked",
+    "確認すべきステータス"
+  ],
+  "未完成": [
+    "Not completed",
+    "未完了"
+  ],
+  "已保存": [
+    "Saved",
+    "保存されました"
+  ],
+  "已放弃": [
+    "Abandoned",
+    "放棄された"
+  ],
+  "返回处理": [
+    "Return to processing",
+    "処理に戻る"
+  ],
+  "确认后这些请求不再写入记录，稍后返回的结果也不会影响新篇章。已保存的记录保留在旧篇章。": [
+    "After confirmation, these requests will no longer be written to the record, and the results returned later will not affect the new chapter. Saved records remain in the old chapter.",
+    "確認後、これらのリクエストはレコードに書き込まれなくなり、後で返される結果は新しい章に影響しません。保存された記録は古い章に残ります。"
+  ],
+  "完成后直接进入新房间，带入物品放在家具库。": [
+    "After completion, enter the new room directly, bring the items and put them in the furniture warehouse.",
+    "完了後、直接新しい部屋に入り、アイテムを持って家具倉庫に置きます。"
+  ],
+  "上一步": [
+    "Previous step",
+    "前のステップ"
+  ],
+  "暂时返回": [
+    "Return temporarily",
+    "一時帰国"
+  ],
+  "正在归档…": [
+    "Archiving…",
+    "アーカイブ中…"
+  ],
+  "下一步": [
+    "Next step",
+    "次のステップ"
+  ],
+  "放弃这些任务并开启新篇章": [
+    "Abandon these tasks and start a new chapter",
+    "これらのタスクを放棄して、新しい章を開始してください"
+  ],
+  "确认开启新篇章": [
+    "Confirm to open a new chapter",
+    "新しい章を開くことを確認します"
+  ],
+  "正在打开未来的家…": [
+    "Opening the future home...",
+    "未来の家を開く..."
+  ],
+  "返回作品": [
+    "Return to work",
+    "仕事に戻る"
+  ],
+  "关于这幅画，想记下什么？": [
+    "What would you like to note about this painting?",
+    "この絵について注目したい点は何ですか?"
+  ],
+  "作品随手记": [
+    "Notes on this image",
+    "この作品のメモ"
+  ],
+  "喜欢的细节、向往的生活，都可以写在这里。": [
+    "You can write down your favorite details and the life you long for here.",
+    "お気に入りの詳細や憧れの生活をここに書き留めることができます。"
+  ],
+  "草稿随这份作品保留。": [
+    "The draft remains with this work.",
+    "この作品には草稿が残っています。"
+  ],
+  "暂时没有保存成功。": [
+    "The save has not been successful yet.",
+    "保存はまだ成功していません。"
+  ],
+  "保存随手记": [
+    "Save notes",
+    "メモを保存する"
+  ],
+  "自然温暖": [
+    "Natural warmth",
+    "自然な温もり"
+  ],
+  "适度未来": [
+    "Modest future",
+    "ささやかな未来"
+  ],
+  "请先在愿景板保存愿景与至少一个目标。": [
+    "Please save your vision and at least one goal on your vision board first.",
+    "まず、ビジョンと少なくとも 1 つの目標をビジョン ボードに保存してください。"
+  ],
+  "来源照片不完整，请重新拍摄。": [
+    "The source photo is incomplete, please take another photo.",
+    "ソース写真は不完全です。別の写真を撮ってください。"
+  ],
+  "生成没有完成，请检查连接。": [
+    "The build is not complete, please check the connection.",
+    "ビルドが完了していません。接続を確認してください。"
+  ],
+  "未来的家-第{p0}版.png": [
+    "Future Home-Version {p0}.png",
+    "将来のホームバージョン {p0}.png"
+  ],
+  "1 选择照片": [
+    "1 Select photo",
+    "1 写真を選択"
+  ],
+  "2 想象风格": [
+    "2 Imagination style",
+    "2 イマジネーションスタイル"
+  ],
+  "3 未来的家": [
+    "3 future home",
+    "3 未来の家"
+  ],
+  "从一个真实的空间出发": [
+    "Starting from a real space",
+    "現実空間からスタート"
+  ],
+  "可以选择当前房间，也可以重访旧章节。生成时使用现在的愿景。": [
+    "You can select the current room or revisit old chapters. Use the current vision when generating.",
+    "現在の部屋を選択するか、古い章に再度アクセスすることができます。生成時に現在のビジョンを使用します。"
+  ],
+  "去拍新照片": [
+    "Go take new photos",
+    "新しい写真を撮りに行ってください"
+  ],
+  "还没有房间照片。先留住一个喜欢的角度。": [
+    "No room photos yet. Keep an angle you like first.",
+    "まだ部屋の写真はありません。まずはお好みの角度をキープしてください。"
+  ],
+  "{p0} · {p1} 层": [
+    "{p0} · {p1} layer",
+    "{p0} · {p1} 層"
+  ],
+  "返回选择照片": [
+    "Return to select photos",
+    "写真の選択に戻る"
+  ],
+  "请选择来源照片": [
+    "Please select source photo",
+    "ソース写真を選択してください"
+  ],
+  "尚未保存愿景": [
+    "Vision not saved yet",
+    "ビジョンはまだ保存されていません"
+  ],
+  "这次使用当前愿景：{p0}": [
+    "This time using the current vision: {p0}",
+    "今回は現在のビジョンを使用します: {p0}"
+  ],
+  "喜欢什么感觉？": [
+    "How do you like it?",
+    "いかがでしょうか？"
+  ],
+  "明亮极简": [
+    "Bright and minimalist",
+    "明るくてミニマリスト"
+  ],
+  "复古舒适": [
+    "Retro and comfortable",
+    "レトロで快適"
+  ],
+  "未来都市": [
+    "Future city",
+    "未来都市"
+  ],
+  "想象到多远？": [
+    "How far can you imagine?",
+    "どこまで想像できますか？"
+  ],
+  "贴近现实": [
+    "Close to reality",
+    "現実に近い"
+  ],
+  "大胆想象": [
+    "Imagine boldly",
+    "大胆に想像してみよう"
+  ],
+  "AI 暂时不可用，你的选择已经保留。": [
+    "AI is temporarily unavailable, your choice has been reserved.",
+    "AI は一時的に利用できません。選択は保留されています。"
+  ],
+  "画出未来的家": [
+    "Draw your future home",
+    "将来の住まいを描く"
+  ],
+  "图片已经收到，正在保存。": [
+    "The picture has been received and is being saved.",
+    "画像を受信し、保存しています。"
+  ],
+  "这次生成的状态待确认，查询会沿用原请求。": [
+    "The status generated this time needs to be confirmed, and the query will continue to use the original request.",
+    "今回生成されたステータスは確認する必要があり、クエリは元のリクエストを引き続き使用します。"
+  ],
+  "正在画出未来的家，离开页面也会继续。": [
+    "The future home is being drawn and will continue even if you leave the page.",
+    "ページを離れても未来の住まいが描かれ続けます。"
+  ],
+  "暂时没能找回结果。": [
+    "No results could be retrieved yet.",
+    "まだ結果を取得できませんでした。"
+  ],
+  "重试保存": [
+    "Retry saving",
+    "保存を再試行してください"
+  ],
+  "查询结果": [
+    "Query results",
+    "クエリ結果"
+  ],
+  "上一次生成未完成：{p0}": [
+    "Last build not completed: {p0}",
+    "最後のビルドが完了していません: {p0}"
+  ],
+  "重新生成": [
+    "Regenerate",
+    "再生する"
+  ],
+  "未来": [
+    "Future",
+    "未来"
+  ],
+  "原照片": [
+    "Original photo",
+    "オリジナル写真"
+  ],
+  "选择未来作品": [
+    "Choose future works",
+    "今後の作品を選択してください"
+  ],
+  "第 {p0} 版 · {p1}": [
+    "Version {p0} · {p1}",
+    "バージョン {p0} · {p1}"
+  ],
+  "未来的家第 {p0} 版": [
+    "Future Home Version {p0}",
+    "将来のホーム バージョン {p0}"
+  ],
+  "本次使用的原照片": [
+    "The original photo used this time",
+    "今回使用したオリジナル写真"
+  ],
+  "历史来源照片": [
+    "Historical source photos",
+    "歴史的資料の写真"
+  ],
+  "下载图片": [
+    "Download pictures",
+    "写真をダウンロードする"
+  ],
+  "随手记": [
+    "Quick notes",
+    "ひとことメモ"
+  ],
+  "再画一张": [
+    "Draw another one",
+    "もう一つ描きます"
+  ],
+  "完成后，作品会自动保存在这里。": [
+    "Once completed, the work will be automatically saved here.",
+    "完了すると、作業はここに自動的に保存されます。"
+  ],
+  "让身体慢慢舒展的家": [
+    "A home where you can slowly relax your body",
+    "ゆっくりと体を休める家"
+  ],
+  "自然": [
+    "Natural",
+    "自然な"
+  ],
+  "有地方伸展，也有地方歇一歇。": [
+    "There is a place to stretch out and a place to take a breather.",
+    "足を伸ばせる場所、ほっと一息つける場所があります。"
+  ],
+  "这个空间把活动区域留在窗边，绿植和休息区围绕它展开。它表达的理想生活，是每天都有时间照顾身体，也允许自己安静休息。": [
+    "This space leaves the active area next to the window, with green plants and seating areas surrounding it. The ideal life it expresses is to have time to take care of your body every day and allow yourself to rest quietly.",
+    "このスペースでは、窓の隣にアクティブなエリアが残り、それを囲むように緑の植物と座席エリアが配置されます。それが表現する理想の生活は、毎日自分の体をいたわる時間を持ち、静かに休むことです。"
+  ],
+  "每天都能安静阅读的家": [
+    "A home where you can read quietly every day",
+    "毎日静かに読書ができる家"
+  ],
+  "温暖": [
+    "Warm",
+    "暖かい"
+  ],
+  "一盏灯，一本书，一个安静的角落。": [
+    "A lamp, a book, a quiet corner.",
+    "ランプ、本、静かな一角。"
+  ],
+  "书桌与书架是房间的中心，窗边仍留着放松的角落。这个选择让持续学习成为日常的一部分，同时保留呼吸和休息的空间。": [
+    "The desk and bookshelf are the center of the room, and there is still a relaxing corner by the window. This option makes continuous learning part of the daily routine while leaving room to breathe and rest.",
+    "部屋の中心には机と本棚があり、窓際にはくつろぎのコーナーがまだあります。このオプションにより、呼吸と休息の余地を残しながら、継続的な学習を日常の一部にすることができます。"
+  ],
+  "总有人愿意坐下来的家": [
+    "There is always a home where someone is willing to sit down",
+    "誰かが喜んで座ってくれる家が必ずある"
+  ],
+  "社交": [
+    "Relationships",
+    "人とのつながり"
+  ],
+  "和朋友吃饭聊天，也能自在独处。": [
+    "Eat and chat with friends, and also be able to be alone.",
+    "友達と一緒に食事をしたり、おしゃべりしたり、また一人になることもできます。"
+  ],
+  "宽大的餐桌和相向的座位，把相处放在空间中心。这个家想象的是一种愿意邀请朋友进来、也能自在独处的生活。": [
+    "The large dining table and seats facing each other place communication in the center of the space. This home imagines a life where you are willing to invite friends in but also be able to be alone.",
+    "大きなダイニングテーブルと向かい合った席が空間の中心にコミュニケーションを生みます。この家は、友人を招き入れながらも一人でも過ごせる暮らしをイメージしています。"
+  ],
+  "图片暂时无法显示": [
+    "The picture cannot be displayed temporarily",
+    "画像が一時的に表示できません"
+  ],
+  "灵感暂未保存。": [
+    "The inspiration has not been saved yet.",
+    "インスピレーションはまだ保存されていません。"
+  ],
+  "正在打开灵感草稿…": [
+    "Opening inspiration draft...",
+    "オープニングのインスピレーションの下書き..."
+  ],
+  "想带到愿景板的话": [
+    "If you want to bring it to the vision board",
+    "ビジョンボードに持ち込みたい場合"
+  ],
+  "先带入草稿，在愿景板确认后才改变已保存的愿景。": [
+    "Bring in a draft first, and then change the saved vision after the vision board confirms it.",
+    "まず下書きを持ち込んで、ビジョンボードが確認した後、保存されたビジョンを変更します。"
+  ],
+  "正在保存…": [
+    "Saving…",
+    "保存中…"
+  ],
+  "带入愿景草稿": [
+    "Bring in a draft vision",
+    "ビジョン草案を提出する"
+  ],
+  "全部": [
+    "All",
+    "すべて"
+  ],
+  "灵感草稿暂时无法读取，请重新打开。": [
+    "The inspiration draft cannot be read temporarily, please reopen it.",
+    "インスピレーションの下書きは一時的に読むことができません。再度開いてください。"
+  ],
+  "收藏未保存。": [
+    "Collection not saved.",
+    "コレクションは保存されていません。"
+  ],
+  "正在打开灵感小屋…": [
+    "Opening the inspiration cabin…",
+    "インスピレーションキャビンを開くと…"
+  ],
+  "带走一个灵感": [
+    "Take away an inspiration",
+    "インスピレーションを奪う"
+  ],
+  "示例作品 · {p0} · {p1}": [
+    "Sample works · {p0} · {p1}",
+    "サンプル作品 · {p0} · {p1}"
+  ],
+  "返回位置暂未保存，灵感仍在愿景草稿中。": [
+    "The return location has not been saved yet, the inspiration is still in the draft of the vision.",
+    "戻り場所はまだ保存されておらず、インスピレーションはまだビジョンの下書きにあります。"
+  ],
+  "未来想象": [
+    "Future imagination",
+    "未来の想像力"
+  ],
+  "空间示例": [
+    "Space example",
+    "スペース例"
+  ],
+  "这个家的故事": [
+    "The story of this home",
+    "この家の物語"
+  ],
+  "带走灵感": [
+    "Take away inspiration",
+    "インスピレーションを奪う"
+  ],
+  "已收藏": [
+    "Collected",
+    "集めた"
+  ],
+  "收藏": [
+    "Collection",
+    "コレクション"
+  ],
+  "三个示例小家，给自己的生活找点灵感。": [
+    "Three sample small homes to find some inspiration for your own life.",
+    "3 つの小さな家をサンプルにして、自分の生活のインスピレーションを見つけてください。"
+  ],
+  "已收藏 · {p0}": [
+    "Collected · {p0}",
+    "収集済み · {p0}"
+  ],
+  "筛选": [
+    "Filter",
+    "フィルター"
+  ],
+  "生活方向": [
+    "Life direction",
+    "人生の方向性"
+  ],
+  "空间风格": [
+    "Space style",
+    "スペーススタイル"
+  ],
+  "查看{p0}": [
+    "View{p0}",
+    "見る{p0}"
+  ],
+  "示例作品 · {p0}": [
+    "Sample works · {p0}",
+    "サンプル作品 · {p0}"
+  ],
+  "★ 已收藏": [
+    "★ Favorite",
+    "★お気に入り"
+  ],
+  "☆ 收藏": [
+    "☆ Collection",
+    "☆コレクション"
+  ],
+  "还没有符合条件的收藏。": [
+    "There are no matching collections yet.",
+    "一致するコレクションはまだありません。"
+  ],
+  "换个风格看看。": [
+    "Try a different style.",
+    "別のスタイルを試してください。"
+  ],
+  "查看全部示例": [
+    "View all examples",
+    "すべての例を表示"
+  ],
+  "布置工作台": [
+    "Lay out the workbench",
+    "作業台をレイアウトする"
+  ],
+  "保存中…": [
+    "Saving…",
+    "保存中…"
+  ],
+  "动作完成即保存": [
+    "Save when the action is completed",
+    "アクションが完了したら保存する"
+  ],
+  "撤销": [
+    "Cancel",
+    "キャンセル"
+  ],
+  "展开工具": [
+    "Expand tool",
+    "拡張ツール"
+  ],
+  "收起工具": [
+    "Put away tools",
+    "道具を片付ける"
+  ],
+  "完成布置": [
+    "Complete the layout",
+    "レイアウトを完成させる"
+  ],
+  "布置工具": [
+    "Layout tools",
+    "レイアウトツール"
+  ],
+  "家具": [
+    "Furniture",
+    "家具"
+  ],
+  "墙与门": [
+    "Wall and door",
+    "壁とドア"
+  ],
+  "墙地材质": [
+    "Wall and floor material",
+    "壁と床の材質"
+  ],
+  "窗户": [
+    "Windows",
+    "窓"
+  ],
+  "楼梯": [
+    "Stairs",
+    "階段"
+  ],
+  "房屋": [
+    "House",
+    "家"
+  ],
+  "季节灯光": [
+    "Seasonal lights",
+    "季節の光"
+  ],
+  "修改影响预览": [
+    "Modify impact preview",
+    "影響プレビューを変更する"
+  ],
+  "修改预览": [
+    "Edit preview",
+    "プレビューの編集"
+  ],
+  "回到家具库：{p0}": [
+    "Return to furniture library: {p0}",
+    "家具ライブラリに戻る: {p0}"
+  ],
+  "同层移动：{p0}": [
+    "Movement on the same layer: {p0}",
+    "同じレイヤー上の移動: {p0}"
+  ],
+  "移除：{p0}": [
+    "Remove: {p0}",
+    "削除: {p0}"
+  ],
+  "合并房间请选择统一材质": [
+    "Please choose a unified material when merging rooms.",
+    "部屋を結合する場合は統一感のある素材をお選びください。"
+  ],
+  "保留原房间 {p0} 材质": [
+    "Keep original room {p0} texture",
+    "元の部屋 {p0} テクスチャを維持する"
+  ],
+  "确认并应用": [
+    "Confirm and apply",
+    "確認して申し込む"
+  ],
+  "取消修改": [
+    "Cancel modification",
+    "変更をキャンセルする"
+  ],
+  "旋转 90°": [
+    "Rotate 90°",
+    "90°回転"
+  ],
+  "收回家具库": [
+    "Repossession of Furniture Warehouse",
+    "家具倉庫の差し押さえ"
+  ],
+  "拖动家具或点房间空位移动": [
+    "Drag furniture or click on room space to move it",
+    "家具をドラッグするか、部屋のスペースをクリックして移動します"
+  ],
+  "取消选择": [
+    "Deselect",
+    "選択を解除します"
+  ],
+  "家具分类": [
+    "Furniture classification",
+    "家具の分類"
+  ],
+  "全部家具": [
+    "All furniture",
+    "すべての家具"
+  ],
+  "植物": [
+    "Plant",
+    "植物"
+  ],
+  "装饰": [
+    "Decoration",
+    "装飾"
+  ],
+  "功能家具": [
+    "Functional furniture",
+    "機能的な家具"
+  ],
+  "家具状态": [
+    "Furniture condition",
+    "家具の状態"
+  ],
+  "全部状态": [
+    "All status",
+    "すべてのステータス"
+  ],
+  "家具库": [
+    "Furniture library",
+    "家具ライブラリー"
+  ],
+  "本层已摆放": [
+    "Already placed on this floor",
+    "すでにこのフロアに設置されています"
+  ],
+  "家具商店": [
+    "Furniture shop",
+    "家具ショップ"
+  ],
+  "{p0}F · 已摆放": [
+    "{p0}F · Placed",
+    "{p0}F · 配置済み"
+  ],
+  "宽度 · 米": [
+    "Width·m",
+    "幅・m"
+  ],
+  "进深 · 米": [
+    "Depth·m",
+    "深さ・m"
+  ],
+  "楼层": [
+    "Floor",
+    "床"
+  ],
+  "本层名字": [
+    "Name of this layer",
+    "このレイヤーの名前"
+  ],
+  "{p0}层": [
+    "{p0} layer",
+    "{p0} レイヤ"
+  ],
+  "有效参数同步预览，确认并应用后保存。": [
+    "Valid parameters are previewed synchronously, confirmed and applied before saving.",
+    "有効なパラメータは保存前に同期的にプレビューされ、確認および適用されます。"
+  ],
+  "选择房间材质区域": [
+    "Select room material area",
+    "部屋のマテリアルエリアを選択してください"
+  ],
+  "本层房间": [
+    "Room on this floor",
+    "この階のお部屋"
+  ],
+  "房间 {p0} · {p1} m²": [
+    "Room {p0} · {p1} m²",
+    "部屋 {p0} · {p1} ㎡"
+  ],
+  "恢复基础墙面": [
+    "Restoration of basic walls",
+    "基本的な壁の修復"
+  ],
+  "恢复基础地面": [
+    "Restore base ground",
+    "基礎地盤を回復する"
+  ],
+  "预览应用": [
+    "Preview app",
+    "アプリのプレビュー"
+  ],
+  "功能家具{p0}位置": [
+    "Functional Furniture {p0} Location",
+    "機能的な家具 {p0} の場所"
+  ],
+  "应用位置": [
+    "Application location",
+    "申請場所"
+  ],
+  "摆到本层": [
+    "Move to this floor",
+    "このフロアに移動します"
+  ],
+  "回库": [
+    "Return to warehouse",
+    "倉庫に戻る"
+  ],
+  "在平面图移动": [
+    "Move in floor plan",
+    "入居時の間取り図"
+  ],
+  "没有家具模型：{p0}": [
+    "No furniture model: {p0}",
+    "家具モデルがありません: {p0}"
+  ],
+  "基础家具": [
+    "Basic furniture",
+    "基本的な家具"
+  ],
+  "橡木": [
+    "Oak",
+    "オーク材"
+  ],
+  "石材": [
+    "Stone",
+    "石"
+  ],
+  "清水混凝土": [
+    "Fair faced concrete",
+    "打ち放しコンクリート"
+  ],
+  "钢结构": [
+    "Steel structure",
+    "鋼構造"
+  ],
+  "北墙": [
+    "North wall",
+    "北壁"
+  ],
+  "东墙": [
+    "East wall",
+    "東壁"
+  ],
+  "南墙": [
+    "South wall",
+    "南壁"
+  ],
+  "西墙": [
+    "Western wall",
+    "西側の壁"
+  ],
+  "参数无效，请调整。": [
+    "The parameter is invalid, please adjust.",
+    "パラメータが無効です。調整してください。"
+  ],
+  "窗户楼梯与四季设置": [
+    "Window staircase with four seasons setting",
+    "四季を彩る窓付き階段"
+  ],
+  "四季日照": [
+    "Four seasons of sunshine",
+    "四季折々の陽光"
+  ],
+  "在三维房间中点外墙添加，点已有窗户编辑；也可使用下方平面定位。": [
+    "Click on the exterior wall in the middle of the three-dimensional room to add it, and click on the existing window to edit; you can also use the plane below to position it.",
+    "3 次元の部屋の中央にある外壁をクリックして追加し、既存の窓をクリックして編集します。下の平面を使用して配置することもできます。"
+  ],
+  "选择窗户": [
+    "Select window",
+    "ウィンドウを選択"
+  ],
+  "选择或添加": [
+    "Select or add",
+    "選択または追加"
+  ],
+  "{p0}F · {p1} · 窗 {p2}": [
+    "{p0}F · {p1} · Window {p2}",
+    "{p0}F · {p1} · ウィンドウ {p2}"
+  ],
+  "添加窗户": [
+    "Add window",
+    "ウィンドウの追加"
+  ],
+  "1 位置": [
+    "1 location",
+    "1か所"
+  ],
+  "2 尺寸": [
+    "2 sizes",
+    "2サイズ"
+  ],
+  "3 外观": [
+    "3 Appearance",
+    "3 外観"
+  ],
+  "窗户设置 · {p0}": [
+    "Window Settings · {p0}",
+    "ウィンドウ設定 · {p0}"
+  ],
+  "朝向": [
+    "Towards",
+    "に向かって"
+  ],
+  "窗户朝向": [
+    "Window orientation",
+    "ウィンドウの向き"
+  ],
+  "中心位置 · m": [
+    "Center position · m",
+    "中心位置・m"
+  ],
+  "窗户中心位置（米）": [
+    "Window center position (meters)",
+    "窓の中心位置（メートル）"
+  ],
+  "所在楼层": [
+    "Floor",
+    "床"
+  ],
+  "窗户所在楼层": [
+    "The floor where the window is located",
+    "窓のある階"
+  ],
+  "窗户宽度（米）": [
+    "Window width (meters)",
+    "窓の幅 (メートル)"
+  ],
+  "窗宽": [
+    "Window width",
+    "ウィンドウの幅"
+  ],
+  "窗户高度（米）": [
+    "Window height (meters)",
+    "窓の高さ (メートル)"
+  ],
+  "窗高": [
+    "Window height",
+    "窓の高さ"
+  ],
+  "窗台高度（米）": [
+    "Window sill height (meters)",
+    "窓枠の高さ (メートル)"
+  ],
+  "窗台离地": [
+    "Window sill off the ground",
+    "窓枠が地面から離れている"
+  ],
+  "窗框样式": [
+    "Sash style",
+    "サッシュスタイル"
+  ],
+  "细框": [
+    "Thin frame",
+    "薄いフレーム"
+  ],
+  "经典分格": [
+    "Classic grid",
+    "クラシックグリッド"
+  ],
+  "窗框材质": [
+    "Window frame material",
+    "窓枠素材"
+  ],
+  "浅橡木": [
+    "Light oak",
+    "ライトオーク"
+  ],
+  "暖白": [
+    "Warm white",
+    "ウォームホワイト"
+  ],
+  "深灰": [
+    "Dark gray",
+    "ダークグレー"
+  ],
+  "玻璃": [
+    "Glass",
+    "ガラス"
+  ],
+  "透明": [
+    "Transparent",
+    "透明"
+  ],
+  "磨砂": [
+    "Frosted",
+    "つや消し"
+  ],
+  "应用窗户": [
+    "Application windows",
+    "アプリケーションウィンドウ"
+  ],
+  "取消预览": [
+    "Cancel preview",
+    "プレビューをキャンセルする"
+  ],
+  "删除窗户": [
+    "Delete window",
+    "ウィンドウの削除"
+  ],
+  "1 位置与方向": [
+    "1 Position and direction",
+    "1 位置と方向"
+  ],
+  "2 尺寸与材质": [
+    "2 Size and material",
+    "2 サイズと素材"
+  ],
+  "楼梯设置 · {p0}": [
+    "Stair settings · {p0}",
+    "階段の設定 · {p0}"
+  ],
+  "添加楼梯将同时开启二层，应用前不会修改房屋。": [
+    "Adding stairs will also open the second floor and will not modify the house before applying.",
+    "階段を追加すると2階も開放され、申請前に家に手を加える必要はありません。"
+  ],
+  "方向": [
+    "Direction",
+    "方向"
+  ],
+  "楼梯方向": [
+    "Stair direction",
+    "階段の方向"
+  ],
+  "材质": [
+    "Material",
+    "材質"
+  ],
+  "楼梯材质": [
+    "Stair material",
+    "階段材"
+  ],
+  "楼梯中心 X（米）": [
+    "Stair center X (meters)",
+    "階段中心 X (メートル)"
+  ],
+  "楼梯中心 Y（米）": [
+    "Stair center Y (meters)",
+    "階段中心 Y (メートル)"
+  ],
+  "楼梯宽度（米）": [
+    "Stair width (meters)",
+    "階段幅（メートル）"
+  ],
+  "楼梯水平长度（米）": [
+    "Horizontal length of stairs (meters)",
+    "階段の水平長さ（メートル）"
+  ],
+  "各层共用井道，两端各留 0.65 米平台。有效参数同步预览。": [
+    "Each floor shares the shaft, leaving a 0.65-meter platform at each end. Synchronous preview of valid parameters.",
+    "各フロアはシャフトを共有し、両端に 0.65 メートルのプラットフォームを残します。有効なパラメータの同期プレビュー。"
+  ],
+  "应用楼梯": [
+    "Apply stairs",
+    "階段を適用する"
+  ],
+  "恢复已应用楼梯": [
+    "Restore applied stairs",
+    "適用された階段を復元する"
+  ],
+  "季节": [
+    "Season",
+    "季節"
+  ],
+  "窗外季节": [
+    "Season outside the window",
+    "窓の外の季節"
+  ],
+  "随本地季节": [
+    "Follow the local season",
+    "地元の季節を追う"
+  ],
+  "春": [
+    "Spring",
+    "春"
+  ],
+  "夏": [
+    "Summer",
+    "夏"
+  ],
+  "秋": [
+    "Autumn",
+    "秋"
+  ],
+  "冬": [
+    "Winter",
+    "冬"
+  ],
+  "时间": [
+    "Time",
+    "時間"
+  ],
+  "时间模式": [
+    "Time pattern",
+    "時間パターン"
+  ],
+  "随本地时间": [
+    "With local time",
+    "現地時間で"
+  ],
+  "手动时段": [
+    "Manual period",
+    "手動期間"
+  ],
+  "时刻 · {p0}:{p1}": [
+    "Time · {p0}:{p1}",
+    "時間 · {p0}:{p1}"
+  ],
+  "日照时刻": [
+    "Sunshine time",
+    "日照時間"
+  ],
+  "清晨": [
+    "Early morning",
+    "早朝"
+  ],
+  "午后": [
+    "Afternoon",
+    "午後"
+  ],
+  "傍晚": [
+    "Evening",
+    "夕方"
+  ],
+  "夜间": [
+    "Night",
+    "夜"
+  ],
+  "应用季节与灯光": [
+    "Apply seasons and lighting",
+    "季節と照明を適用する"
+  ],
+  "恢复已应用效果": [
+    "Restore applied effects",
+    "適用されたエフェクトを復元する"
+  ],
+  "点选外墙确定位置，也可输入精确参数。": [
+    "Click on the exterior wall to determine the location, or enter precise parameters.",
+    "外壁をクリックして位置を決定するか、正確なパラメータを入力します。"
+  ],
+  "窗户位置平面图": [
+    "Window location plan",
+    "窓の位置計画"
+  ],
+  "{p0} · 点击定位": [
+    "{p0} · Click to locate",
+    "{p0} · クリックして検索"
+  ],
+  "愿景板": [
+    "Vision board",
+    "ビジョンボード"
+  ],
+  "手记桌": [
+    "Journal desk",
+    "日記の机"
+  ],
+  "商店箱": [
+    "Store box",
+    "ストアボックス"
+  ],
+  "档案柜": [
+    "Filing cabinet",
+    "ファイルキャビネット"
+  ],
+  "未来之家": [
+    "Future home",
+    "未来の家"
+  ],
+  "相册架": [
+    "Album rack",
+    "アルバムラック"
+  ],
+  "零钱包": [
+    "Wallet",
+    "お財布"
+  ],
+  "选择家具拖动，或用画墙工具划分房间。": [
+    "Select furniture and drag it, or use the wall painting tool to divide the room.",
+    "家具を選択してドラッグするか、壁ペイントツールを使用して部屋を分割します。"
+  ],
+  "已保存 · 三维房间已同步": [
+    "Saved · 3D room synchronized",
+    "保存済み・3D ルーム同期済み"
+  ],
+  "点一下起点，再点终点；自动对齐横墙或竖墙。": [
+    "Click the starting point and then the end point; automatically align horizontal or vertical walls.",
+    "始点をクリックしてから終点をクリックします。水平または垂直の壁を自動的に調整します。"
+  ],
+  "在能保留两端各 0.25 米的隔墙上点选门位；门宽可在下方调整。": [
+    "Click on the door position on the partition wall that can retain 0.25 meters at each end; the door width can be adjusted below.",
+    "両端で 0.25 メートルを維持できる隔壁上のドアの位置をクリックします。ドアの幅は以下で調整できます。"
+  ],
+  "拖动家具或门洞，也可以用下方控件微调。": [
+    "Drag furniture or door openings, or use the controls below to fine-tune them.",
+    "家具やドアの開口部をドラッグするか、下のコントロールを使用して微調整します。"
+  ],
+  "沿墙拖动门洞，松开保存；Esc 取消。下方也可以输入精确距离。": [
+    "Drag the door opening along the wall, release to save; Esc to cancel. You can also enter the exact distance below.",
+    "ドア開口部を壁に沿ってドラッグし、放して保存します。キャンセルするには Esc を押します。以下に正確な距離を入力することもできます。"
+  ],
+  "再点一下终点。Esc 可取消这面墙。": [
+    "Click the end point again. Esc to cancel the wall.",
+    "終点をもう一度クリックします。 Esc で壁をキャンセルします。"
+  ],
+  "户型设计工作台": [
+    "House design workbench",
+    "ハウスデザインワークベンチ"
+  ],
+  "把未来的家，先住一遍": [
+    "Live in your future home first",
+    "まずは将来の家に住む"
+  ],
+  "从一张平面图开始": [
+    "Start with a floor plan",
+    "フロアプランから始めましょう"
+  ],
+  "m² / 层": [
+    "M²/floor",
+    "平方メートル/フロア"
+  ],
+  "选择设计楼层": [
+    "Select design floor",
+    "デザインフロアを選ぶ"
+  ],
+  "平面图工具": [
+    "Floor plan tools",
+    "フロアプランツール"
+  ],
+  "选择与移动": [
+    "Select and move",
+    "選択して移動する"
+  ],
+  "画墙": [
+    "Paint the wall",
+    "壁をペイントする"
+  ],
+  "留门洞": [
+    "Leave the door open",
+    "ドアを開けたままにしておきます"
+  ],
+  "撤销上一步": [
+    "Undo previous step",
+    "前のステップを元に戻す"
+  ],
+  "户型平面图": [
+    "Floor plan",
+    "フロアプラン"
+  ],
+  "{p0}楼梯 · 拖动移动": [
+    "{p0}Stairs · Drag to move",
+    "{p0}階段 · ドラッグして移動します"
+  ],
+  "打开": [
+    "Open",
+    "開く"
+  ],
+  "关闭": [
+    "Close",
+    "閉じる"
+  ],
+  "{p0} 层窗户 · {p1} × {p2} 米 · {p3}": [
+    "{p0} floor window · {p1} × {p2} meters · {p3}",
+    "{p0} 階の窓 · {p1} × {p2} メートル · {p3}"
+  ],
+  "门洞 · 沿墙拖动调整位置": [
+    "Door opening · Drag along the wall to adjust the position",
+    "ドア開口部・壁に沿ってドラッグして位置を調整します"
+  ],
+  "{p0} · 可移动": [
+    "{p0} · Movable",
+    "{p0} · 移動可能"
+  ],
+  "已购家具": [
+    "Purchased furniture",
+    "購入した家具"
+  ],
+  "小格 0.5 m": [
+    "Small grid 0.5 m",
+    "小グリッド 0.5m"
+  ],
+  "正在保存布置…": [
+    "Saving layout…",
+    "レイアウトを保存中…"
+  ],
+  "取消这面墙": [
+    "Cancel wall",
+    "この壁をキャンセル"
+  ],
+  "家具位置微调": [
+    "Fine-tuning furniture position",
+    "家具の位置を微調整する"
+  ],
+  "上": [
+    "On",
+    "に"
+  ],
+  "左": [
+    "Left",
+    "左"
+  ],
+  "下": [
+    "Down",
+    "ダウン"
+  ],
+  "右": [
+    "Right",
+    "そうだよ"
+  ],
+  "向{p0}移动家具": [
+    "Move furniture to {p0}",
+    "家具を {p0} に移動する"
+  ],
+  "旋转家具": [
+    "Rotate furniture",
+    "家具を回転"
+  ],
+  "每次移动半米。功能入口会跟着家具一起搬家。": [
+    "Move half a meter at a time. Functional entrances will move with the furniture.",
+    "一度に0.5メートルずつ移動します。機能的なエントランスは家具とともに動きます。"
+  ],
+  "带门洞的隔墙": [
+    "Partition wall with door opening",
+    "ドア開口部付きの間仕切り壁"
+  ],
+  "室内隔墙": [
+    "Interior partition wall",
+    "室内間仕切り壁"
+  ],
+  "封上门洞": [
+    "Seal the doorway",
+    "出入り口を封鎖する"
+  ],
+  "恢复门洞": [
+    "Restore doorway",
+    "出入り口を復元する"
+  ],
+  "在中央留门洞": [
+    "Leave a doorway in the center",
+    "中央に出入り口を残す"
+  ],
+  "删除这面墙": [
+    "Remove wall",
+    "この壁を削除"
+  ],
+  "家里的功能家具": [
+    "Functional furniture for home",
+    "家庭用の機能的な家具"
+  ],
+  "每一件都能移动": [
+    "Everything can be moved",
+    "すべてを移動させることができます"
+  ],
+  "选择{p0}": [
+    "Select {p0}",
+    "{p0}を選択してください"
+  ],
+  "{p0}F · 可移动": [
+    "{p0}F · Movable",
+    "{p0}F · 可動"
+  ],
+  "保存后关闭布置面板，切换第一视角，走进自己设计的家。": [
+    "After saving, close the layout panel, switch to the first perspective, and walk into the home you designed.",
+    "保存後、レイアウト パネルを閉じ、最初のパースペクティブに切り替えて、設計した家に入ります。"
+  ],
+  "精确位置与长度": [
+    "Precise location and length",
+    "正確な位置と長さ"
+  ],
+  "应用墙体参数": [
+    "Apply wall settings",
+    "壁の設定を適用"
+  ],
+  "照片载入中": [
+    "Photos loading",
+    "写真の読み込み中"
+  ],
+  "还没保存成功，请再试一次。": [
+    "The save has not been successful, please try again.",
+    "保存に失敗しました。もう一度お試しください。"
+  ],
+  "名称草稿暂时没有保存，请再试一次。": [
+    "The draft name is not saved yet, please try again.",
+    "下書き名はまだ保存されていません。もう一度試してください。"
+  ],
+  "房间取景": [
+    "Room view",
+    "部屋の眺め"
+  ],
+  "取景中": [
+    "Framing",
+    "フレーミング"
+  ],
+  "拖动调整镜头，留下喜欢的角度": [
+    "Drag to adjust the lens and leave the angle you like",
+    "ドラッグしてレンズを調整し、好みの角度のままにします"
+  ],
+  "退出取景": [
+    "Exit framing",
+    "フレーミングを終了する"
+  ],
+  "照片库": [
+    "Photo gallery",
+    "フォトギャラリー"
+  ],
+  "拍摄中…": [
+    "Taking photo…",
+    "撮影中…"
+  ],
+  "拍摄照片": [
+    "Take photo",
+    "写真を撮る"
+  ],
+  "保存照片": [
+    "Save photo",
+    "写真を保存"
+  ],
+  "返回": [
+    "Return",
+    "戻る"
+  ],
+  "拍照": [
+    "Take pictures",
+    "写真を撮る"
+  ],
+  "房间照片 · {p0}": [
+    "Room photos · {p0}",
+    "部屋の写真 · {p0}"
+  ],
+  "待保存的房间照片": [
+    "Room photo preview",
+    "保存前の部屋の写真"
+  ],
+  "{p0} 层 · 已固定拍摄时的布局与光线": [
+    "{p0} layer · Fixed layout and lighting during shooting",
+    "{p0} レイヤー · 撮影時のレイアウトと照明を修正しました"
+  ],
+  "照片名称": [
+    "Photo name",
+    "写真の名前"
+  ],
+  "放弃这张": [
+    "Discard photo",
+    "この写真を破棄"
+  ],
+  "重新拍摄": [
+    "Reshoot",
+    "再撮影"
+  ],
+  "照片已保存。": [
+    "Photo saved.",
+    "写真が保存されました。"
+  ],
+  "留住此刻的房间": [
+    "Keep the room at this moment",
+    "現時点では部屋を空けておいてください"
+  ],
+  "先在房间调整视角，再按下快门。相同布局可以拍摄不同角度。": [
+    "Adjust the angle of view in the room first, then press the shutter. The same layout can be used to shoot from different angles.",
+    "室内で画角を調整してからシャッターを押してください。同じレイアウトを使用して、異なる角度から撮影することができます。"
+  ],
+  "正在拍摄…": [
+    "Filming now…",
+    "ただいま撮影中…"
+  ],
+  "拍摄当前视角": [
+    "Capture this view",
+    "この視点で撮影"
+  ],
+  "这里还没有照片，先记录一个喜欢的角度吧。": [
+    "There are no photos here yet, so let’s record a favorite angle first.",
+    "ここにはまだ写真がありませんので、まずはお気に入りのアングルを記録しましょう。"
+  ],
+  "没有保存成功，请重试。": [
+    "The save was not successful, please try again.",
+    "保存に失敗しました。もう一度お試しください。"
+  ],
+  "正在打开账目草稿…": [
+    "Opening entry draft…",
+    "家計簿の下書きを開いています…"
+  ],
+  "编辑账目": [
+    "Edit entry",
+    "記録を編集"
+  ],
+  "记一笔": [
+    "Make a note",
+    "メモを取る"
+  ],
+  "支出": [
+    "Expenditure",
+    "支出"
+  ],
+  "收入": [
+    "Income",
+    "収入"
+  ],
+  "金额（元）": [
+    "Amount (CNY)",
+    "金額（中国元）"
+  ],
+  "分类": [
+    "Classification",
+    "分類"
+  ],
+  "日期": [
+    "Date",
+    "日付"
+  ],
+  "备注（选填）": [
+    "Remarks (optional)",
+    "備考（任意）"
+  ],
+  "填写有效金额后查看结余。": [
+    "Check the balance after filling in the valid amount.",
+    "有効な金額を入力後、残高を確認してください。"
+  ],
+  "修改后": [
+    "After modification",
+    "修正後"
+  ],
+  "记下后": [
+    "After writing it down",
+    "書き留めた後"
+  ],
+  "{p0}记账结余：¥{p1}": [
+    "{p0} Balance: CNY {p1}",
+    "{p0}残高：{p1} 中国元"
+  ],
+  "保存账目": [
+    "Save entry",
+    "記録を保存"
+  ],
+  "钱包读取失败，请重新打开。": [
+    "Wallet reading failed, please reopen.",
+    "ウォレットの読み取りに失敗しました。再度開いてください。"
+  ],
+  "旧账目草稿还未能读取，请重新打开零钱包。": [
+    "Could not read the earlier draft. Please reopen Wallet.",
+    "以前の下書きを読み込めませんでした。お財布を開き直してください。"
+  ],
+  "正在打开零钱包…": [
+    "Opening wallet…",
+    "お財布を開いています…"
+  ],
+  "{p0}{p1} 元": [
+    "CNY {p0}{p1}",
+    "{p0}{p1} 中国元"
+  ],
+  "真实零钱记账结余": [
+    "Your recorded cash balance",
+    "記録した収支の残高"
+  ],
+  "记账结余 · 元": [
+    "Recorded balance · CNY",
+    "記帳残高 · 中国元"
+  ],
+  "本月收入 ¥{p0} · 支出 ¥{p1}": [
+    "This month’s income ¥{p0} · Expenditure ¥{p1}",
+    "今月の収入 ¥{p0} · 支出 ¥{p1}"
+  ],
+  "继续记账草稿": [
+    "Continue draft entry",
+    "家計簿の下書きを続ける"
+  ],
+  "＋ 记一笔": [
+    "+ Make a note",
+    "+ メモを作成する"
+  ],
+  "全部账目": [
+    "All entries",
+    "すべての記録"
+  ],
+  "存钱小愿望": [
+    "Little wish to save money",
+    "お金を節約したいという小さな願い"
+  ],
+  "想攒钱做点什么？": [
+    "What are you saving for?",
+    "何のために貯金したいですか？"
+  ],
+  "已攒够": [
+    "Goal reached",
+    "目標達成"
+  ],
+  "写下一个愿望 →": [
+    "Add a savings goal →",
+    "貯金の目標を書く →"
+  ],
+  "最近记录": [
+    "Recent entries",
+    "最近の記録"
+  ],
+  "查看全部 →": [
+    "View all →",
+    "すべて見る→"
+  ],
+  "还没有记录，想记时再来。": [
+    "I haven’t recorded it yet, I’ll come back when I want to.",
+    "まだ録画してないので、気が向いたらまた来ます。"
+  ],
+  "生活小账本": [
+    "Personal ledger",
+    "暮らしの家計簿"
+  ],
+  "月份": [
+    "Month",
+    "月"
+  ],
+  "全部时间": [
+    "All time",
+    "ずっと"
+  ],
+  "收入 +{p0} · 支出 −{p1}": [
+    "Income +{p0} · Expenditure −{p1}",
+    "収入 +{p0} · 支出 -{p1}"
+  ],
+  "这段时间还没有这类记录。": [
+    "There are no such records for this time.",
+    "今回はそのような記録はありません。"
+  ],
+  "账目详情": [
+    "Entry details",
+    "記録の詳細"
+  ],
+  "删除": [
+    "Delete",
+    "削除"
+  ],
+  "删除这笔记录后，记账结余会重新计算。": [
+    "Deleting this entry will recalculate your balance.",
+    "この記録を削除すると、残高が再計算されます。"
+  ],
+  "账目已删除。": [
+    "Entry deleted.",
+    "記録を削除しました。"
+  ],
+  "确认删除": [
+    "Confirm deletion",
+    "削除の確認"
+  ],
+  "这笔记录已不存在。": [
+    "This record no longer exists.",
+    "この記録はもう存在しません。"
+  ],
+  "账目已不存在": [
+    "Entry no longer exists",
+    "記録が見つかりません"
+  ],
+  "这笔记录已在另一处删除，未提交草稿没有覆盖其他账目。": [
+    "This entry was deleted elsewhere. Your draft did not overwrite other entries.",
+    "この記録は別の場所で削除されました。下書きは他の記録を上書きしていません。"
+  ],
+  "账目已更新。": [
+    "Entry updated.",
+    "記録を更新しました。"
+  ],
+  "记好这一笔了。": [
+    "Remember this.",
+    "これを覚えておいてください。"
+  ],
+  "愿望已保存。": [
+    "The wish has been saved.",
+    "願いは保存されました。"
+  ],
+  "我的存钱愿望": [
+    "My desire to save money",
+    "お金を節約したいという私の願望"
+  ],
+  "目标金额（元）": [
+    "Target amount (CNY)",
+    "目標金額（中国元）"
+  ],
+  "目前已攒（元）": [
+    "Saved so far (CNY)",
+    "現在の貯金額（中国元）"
+  ],
+  "已攒金额单独记录，不会算作收入。": [
+    "The amount saved is recorded separately and will not be counted as income.",
+    "貯蓄額は別途記録され、収入としてカウントされません。"
+  ],
+  "保存愿望": [
+    "Save wish",
+    "願いを保存する"
+  ],
+  "这里记真钱，家具用积分。": [
+    "Real money is recorded here, and points are used for furniture.",
+    "ここにはリアルマネーが記録され、ポイントは家具に使用されます。"
+  ],
+  "今日手记": [
+    "Daily journal",
+    "今日の日記"
+  ],
+  "灵感小屋": [
+    "Inspiration",
+    "暮らしのヒント"
+  ],
+  "生活档案": [
+    "Life archive",
+    "暮らしの記録"
+  ],
+  "设置": [
+    "Settings",
+    "設定"
+  ],
+  "布置房间": [
+    "Arrange room",
+    "部屋を整える"
+  ],
+  "送你 {p0} 点，挑点喜欢的家具吧。": [
+    "I’ll give you {p0} points and pick out some furniture you like.",
+    "{p0} ポイントを差し上げますので、お好きな家具をいくつか選んであげましょう。"
+  ],
+  "房间还没有准备好，请稍后再拍。": [
+    "The room is not ready yet, please try again later.",
+    "部屋の準備ができていません。後でもう一度お試しください。"
+  ],
+  "家具没有保存。": [
+    "The furniture was not preserved.",
+    "家具は保存されていませんでした。"
+  ],
+  "理想生活": [
+    "Ideal Life",
+    "理想の暮らし"
+  ],
+  "可用积分 {p0}，打开家具商店": [
+    "Available points {p0}, open furniture store",
+    "利用可能なポイント {p0}、家具店を開く"
+  ],
+  "可用积分": [
+    "Available points",
+    "利用可能なポイント"
+  ],
+  "我的三维房间": [
+    "My 3D room",
+    "私の三次元の部屋"
+  ],
+  "{p0} 件小事 ": [
+    "{p0} small moments ",
+    "{p0} 小さなこと "
+  ],
+  " +{p0} 点": [
+    " +{p0} points",
+    " +{p0} ポイント"
+  ],
+  "写下愿景，让生活慢慢成形 →": [
+    "Write down your vision and let your life slowly take shape →",
+    "ビジョンを書き留めて、あなたの人生をゆっくりと形にしていきましょう →"
+  ],
+  "我的房间": [
+    "My room",
+    "私の部屋"
+  ],
+  "小人移动方向": [
+    "The direction of movement of the villain",
+    "悪役の移動方向"
+  ],
+  "向{p0}移动": [
+    "Move towards {p0}",
+    "{p0}に向かって移動"
+  ],
+  "视角与楼层": [
+    "Viewpoints and Floors",
+    "視点とフロア"
+  ],
+  "视角": [
+    "Perspective",
+    "視点"
+  ],
+  "室内": [
+    "Room",
+    "室内"
+  ],
+  "整栋": [
+    "Whole house",
+    "家全体"
+  ],
+  "第一视角": [
+    "First person",
+    "一人称視点"
+  ],
+  "放大": [
+    "Zoom in",
+    "ズームイン"
+  ],
+  "缩小": [
+    "Zoom out",
+    "ズームアウト"
+  ],
+  "重置视角": [
+    "Reset perspective",
+    "視点をリセットする"
+  ],
+  "房间中的模块入口": [
+    "Room activities",
+    "部屋のモジュール入口"
+  ],
+  "关闭提示": [
+    "Close prompt",
+    "プロンプトを閉じる"
+  ],
+  "房间照片已保存。": [
+    "Room photo saved.",
+    "部屋の写真が保存されました。"
+  ],
+  "积分提示": [
+    "Points tips",
+    "ポイントのヒント"
+  ],
+  "确认做过的行动后，才会计分": [
+    "Points will only be calculated after confirming the actions taken.",
+    "ポイントはアクションの確認後にのみ計算されます。"
+  ],
+  "家具价格提示": [
+    "Furniture price guide",
+    "家具の価格ガイド"
+  ],
+  "家具用成长积分购买": [
+    "Furniture is purchased with growth points",
+    "家具は成長ポイントで購入できます"
+  ],
+  "AI 提示": [
+    "AI guide",
+    "AI のヒント"
+  ],
+  "生成时可以离开，图片会自动保存": [
+    "You can leave when generating and the picture will be automatically saved.",
+    "生成時に放置しておくと、画像は自動的に保存されます。"
+  ],
+  "再次打开可查看原任务。连接中断时查询原结果，不会自动重新生成；服务情况可在设置的帮助中查看。": [
+    "Open it again to view the original task. When the connection is interrupted, the original query results will not be automatically regenerated; the service status can be viewed in the settings help.",
+    "もう一度開くと、元のタスクが表示されます。接続が中断された場合、元のクエリ結果は自動的に再生成されません。サービスのステータスは設定ヘルプで確認できます。"
+  ],
+  "新篇章已开启。带入的物品在家具库，开始布置吧。": [
+    "A new chapter has begun. The items you brought in are in the furniture library and let’s start decorating them.",
+    "新しい章が始まりました。持ち込んだアイテムは家具ライブラリーにあるので、飾り付けを始めましょう。"
+  ],
+  "正在打开设置…": [
+    "Opening settings…",
+    "設定を開いています…"
+  ],
+  "请按 0.1 米调整，或点击居中。": [
+    "Please adjust by 0.1 meters, or click to center.",
+    "0.1 メートル単位で調整するか、クリックして中心に合わせてください。"
+  ],
+  "门洞宽度 · m": [
+    "Doorway width · m",
+    "開口部の幅 · m"
+  ],
+  "门洞宽度（米）": [
+    "Door opening width (meters)",
+    "ドア開口幅（メートル）"
+  ],
+  "门洞中心位置 · m": [
+    "Door opening center position · m",
+    "ドア開口中心位置・m"
+  ],
+  "门洞中心位置（米）": [
+    "Center position of door opening (meters)",
+    "ドア開口部の中心位置（メートル）"
+  ],
+  "左端": [
+    "Left end",
+    "左端"
+  ],
+  "上端": [
+    "Upper end",
+    "上端"
+  ],
+  "从这面墙的{p0}量起，门宽 {p1} 米。可按 0.1 米微调，也可在平面图上拖动门洞。": [
+    "Measured from {p0} of this wall, the door is {p1} meters wide. It can be fine-tuned by 0.1 meters or the door opening can be dragged on the floor plan.",
+    "この壁の {p0} から測ると、ドアの幅は {p1} メートルです。 0.1メートル単位で微調整したり、ドア開口部を平面図上でドラッグしたりすることも可能です。"
+  ],
+  "保存门洞位置": [
+    "Save door opening location",
+    "ドア開口部の位置を保存する"
+  ],
+  "居中": [
+    "Center",
+    "センター"
+  ],
+  "这件物品不能摆放在地面上。": [
+    "This item cannot be placed on the ground.",
+    "この商品は地面に置くことはできません。"
+  ],
+  "再往房间里挪一点，家具要完整放在地板上。": [
+    "Move a little further into the room and place the furniture completely on the floor.",
+    "部屋の中に少し移動して、家具を完全に床に置きます。"
+  ],
+  "请留出楼梯和上下层平台的通道。": [
+    "Please allow access to stairs and upper and lower landings.",
+    "階段や上下の踊り場へのアクセスを許可してください。"
+  ],
+  "这里有生活家具，可以在户型设计中移动它。": [
+    "There is living furniture here that can be moved around in the floor plan.",
+    "ここには間取り内で移動できるリビング家具があります。"
+  ],
+  "家具不能穿过墙壁，请换个位置。": [
+    "Furniture cannot pass through the wall, please change its position.",
+    "家具は壁を通過できないため、位置を変更してください。"
+  ],
+  "这里已经有家具了，挪到旁边试试。": [
+    "There is already furniture here, move it to the side and try it.",
+    "ここにはすでに家具があるので、横に移動して試してみてください。"
+  ],
+  "没有放入房间，家具保留在原处。再拖一次就好。": [
+    "Not put into the room, furniture remains in place. Just delay it one more time.",
+    "部屋には置かず、家具はそのまま残ります。もう一度だけ遅らせてください。"
+  ],
+  "保存失败，修改尚未生效。": [
+    "The save failed and the changes have not yet taken effect.",
+    "保存に失敗したため、変更はまだ有効になっていません。"
+  ],
+  "房间已在其他页面修改，旧撤销记录已清空。": [
+    "The room has been modified on other pages and the old cancellation records have been cleared.",
+    "他のページで部屋が変更され、古いキャンセル記録が消去されました。"
+  ],
+  "草稿未保存：{p0}": [
+    "Draft not saved: {p0}",
+    "下書きが保存されていません: {p0}"
+  ],
+  "结果暂时无法读取。": [
+    "The results cannot be read at the moment.",
+    "現時点では結果は読み取れません。"
+  ],
+  "暂时没有完成，请重试。": [
+    "Not completed yet, please try again.",
+    "まだ完了していません。もう一度お試しください。"
+  ],
+  "先保存愿景，再整理今天的手记。": [
+    "Save your vision before organizing today's journal.",
+    "ビジョンを保存してから、今日の日記を整理しましょう。"
+  ],
+  "已保存，获得 {p0} 点；较新的草稿仍保留。": [
+    "Saved, gained {p0} points; newer drafts remain.",
+    "保存して {p0} ポイントを獲得しました。新しい下書きが残っています。"
+  ],
+  "正在打开手记…": [
+    "Opening journal…",
+    "日記を開いています…"
+  ],
+  "历史记录": [
+    "History",
+    "歴史"
+  ],
+  "有待确认的手记": [
+    "Journal awaiting confirmation",
+    "確認待ちの日記"
+  ],
+  "查看上次整理": [
+    "View the last organized",
+    "最後に整理したものを表示する"
+  ],
+  "继续 {p0} 的草稿 →": [
+    "Continue with {p0}'s draft →",
+    "{p0} の下書きを続行 →"
+  ],
+  "记下这一小步": [
+    "A little step forward",
+    "小さな一歩を記録"
+  ],
+  " 点": [
+    " Points",
+    " ポイント"
+  ],
+  "确认后的行动已保存。": [
+    "Confirmed action saved.",
+    "確認されたアクションが保存されました。"
+  ],
+  "继续记一笔": [
+    "Keep making a note",
+    "メモを書き続ける"
+  ],
+  "看看记录": [
+    "View journal",
+    "記録を見る"
+  ],
+  "留下你确认做过的事": [
+    "Leave what you confirmed you have done",
+    "自分が行ったことを確認したものはそのままにしておきます"
+  ],
+  "这次还没整理好": [
+    "Not sorted out yet this time",
+    "今回はまだ整理できていない"
+  ],
+  "结果还未确认": [
+    "The result is not confirmed yet",
+    "結果はまだ確認されていません"
+  ],
+  "这份手记已保存": [
+    "Journal saved",
+    "この日記を保存しました"
+  ],
+  "正在整理你的手记": [
+    "Organizing your journal",
+    "日記を整理しています"
+  ],
+  "勾选后才会保存并计分。": [
+    "Only when checked will it be saved and scored.",
+    "チェックした場合にのみ保存され、スコアが付けられます。"
+  ],
+  "原关联目标": [
+    "Original associated target",
+    "元の関連ターゲット"
+  ],
+  "积分说明": [
+    "Points description",
+    "ポイントの説明"
+  ],
+  "已记过": [
+    "Already demerited",
+    "すでにデメリットを抱えている"
+  ],
+  "候选行动分页": [
+    "Candidate Actions Pagination",
+    "候補アクションのページネーション"
+  ],
+  "上一组": [
+    "Previous group",
+    "前のグループ"
+  ],
+  "下一组": [
+    "Next group",
+    "次のグループ"
+  ],
+  "还没有识别到已完成的事情，补充具体行动后再整理。": [
+    "Things that have been completed have not been identified yet, and they will be sorted out after adding specific actions.",
+    "完了したものはまだ特定されておらず、具体的なアクションを追加した上で整理される予定だ。"
+  ],
+  "+{p0} 点": [
+    "+{p0} points",
+    "+{p0} ポイント"
+  ],
+  "已选 {p0} 项": [
+    "{p0} items selected",
+    "{p0} 個のアイテムが選択されました"
+  ],
+  "保存所选并计分": [
+    "Save selection and score",
+    "選択内容とスコアを保存する"
+  ],
+  "你可以先回房间，整理完成后回来确认。": [
+    "You can go back to your room first and come back to confirm after finishing.",
+    "先に部屋に戻って、終わってからまた確認しに来ても大丈夫です。"
+  ],
+  "查询原结果": [
+    "Query original results",
+    "元の結果をクエリする"
+  ],
+  "回房间": [
+    "Go back to room",
+    "部屋に戻る"
+  ],
+  "继续记录": [
+    "Continue recording",
+    "録音を続ける"
+  ],
+  "返回输入重新整理": [
+    "Return to input and rearrange",
+    "入力に戻って並べ替える"
+  ],
+  "今天，做了哪些小事？": [
+    "What little things did you do today?",
+    "今日はどんな小さなことをしましたか？"
+  ],
+  "直接写下来，整理后由你确认。": [
+    "Just write it down and you will confirm it after sorting it out.",
+    "書き留めるだけで、整理してから確認できます。"
+  ],
+  "今天我做了这些事": [
+    "What I did today",
+    "今日やったこと"
+  ],
+  "比如：做了一页作品集，煮了晚饭，睡了个好觉。": [
+    "For example: I made a one-page portfolio, cooked dinner, and had a good sleep.",
+    "例: 1 ページのポートフォリオを作成し、夕食を作り、よく眠りました。"
+  ],
+  "先保存一份愿景，让这些行动有自己的方向。": [
+    "Save a vision first so these actions have their own direction.",
+    "これらのアクションが独自の方向性を持つように、最初にビジョンを保存します。"
+  ],
+  "完善愿景": [
+    "Perfect the vision",
+    "ビジョンを完璧にする"
+  ],
+  "正在提交…": [
+    "Submitting…",
+    "送信中…"
+  ],
+  "整理这段手记": [
+    "Organize this journal entry",
+    "この日記を整理する"
+  ],
+  "今天已记 {p0} 件事": [
+    "{p0} things have been remembered today",
+    "今日は {p0} 件のことが思い出されました"
+  ],
+  "草稿暂未保存": [
+    "The draft has not been saved yet",
+    "下書きはまだ保存されていません"
+  ],
+  "输入自动保留": [
+    "Draft saved automatically",
+    "入力内容は自動保存されます"
+  ],
+  "已确认的行动": [
+    "Confirmed action",
+    "確認されたアクション"
+  ],
+  "记录日期": [
+    "Entry date",
+    "記録日"
+  ],
+  "全部日期": [
+    "All dates",
+    "すべての日付"
+  ],
+  "正在读取记录…": [
+    "Reading records…",
+    "読書記録…"
+  ],
+  "日常行动": [
+    "Daily actions",
+    "日々の行動"
+  ],
+  "更正描述": [
+    "Correction description",
+    "訂正内容"
+  ],
+  "这里还没有已确认的行动。": [
+    "There are no confirmed actions here yet.",
+    "ここではまだ確認されたアクションはありません。"
+  ],
+  "手记记录分页": [
+    "Journal pages",
+    "日記のページ"
+  ],
+  "无法读取复评。": [
+    "Could not load the reassessment.",
+    "再評価を読み込めませんでした。"
+  ],
+  "更正尚未保存。": [
+    "The correction has not been saved.",
+    "修正は保存されていません。"
+  ],
+  "正在打开更正…": [
+    "Opening corrections…",
+    "オープニング修正…"
+  ],
+  "← 返回记录": [
+    "← Back to journal",
+    "← 記録に戻る"
+  ],
+  "删除这条行动": [
+    "Delete this action",
+    "このアクションを削除します"
+  ],
+  "更正行动描述": [
+    "Corrective action description",
+    "是正措置の説明"
+  ],
+  "日期、目标和原篇章保持不变。": [
+    "The dates, goals and original chapter remain unchanged.",
+    "日付、目標、元の章は変更されません。"
+  ],
+  "行动描述": [
+    "Action description",
+    "行動の説明"
+  ],
+  "当前记录：{p0} 点": [
+    "Current record: {p0} points",
+    "現在の記録: {p0} ポイント"
+  ],
+  "查看扣回积分": [
+    "Review points to deduct",
+    "差し引かれるポイントを確認"
+  ],
+  "复评这条行动": [
+    "Review this action",
+    "このアクションを確認してください"
+  ],
+  "原积分 ": [
+    "Previous points ",
+    "元のポイント "
+  ],
+  "新积分 ": [
+    "New points ",
+    "新しいポイント "
+  ],
+  "差额 ": [
+    "Difference ",
+    "違い "
+  ],
+  "确认后删除行动，并扣回当前有效积分。": [
+    "After confirmation, the action will be deleted and the current valid points will be deducted.",
+    "確認後、アクションは削除され、現在の有効ポイントが差し引かれます。"
+  ],
+  "修订内容没有可计分的已完成行动。": [
+    "The revision has no completed actions that can be scored.",
+    "このリビジョンには、スコア付けできる完了したアクションがありません。"
+  ],
+  "需要扣回 {p0} 点，现有 {p1} 点。原记录保持不变。": [
+    "Need to deduct {p0} points, existing {p1} points. The original record remains unchanged.",
+    "既存の {p1} ポイントから {p0} ポイントを差し引く必要があります。元のレコードは変更されません。"
+  ],
+  "确认删除并扣回": [
+    "Confirm deletion and refund",
+    "削除と返金の確認"
+  ],
+  "确认更正与差额": [
+    "Confirm corrections and differences",
+    "修正点と相違点を確認する"
+  ],
+  "返回修改": [
+    "Return to modification",
+    "修正に戻る"
+  ],
+  "复评失败，描述已保留。": [
+    "The re-evaluation failed and the description has been retained.",
+    "再評価は失敗し、説明は保持されました。"
+  ],
+  "这次任务已停止采用，描述仍保留。": [
+    "This mission has been discontinued, but the description remains.",
+    "このミッションは廃止されましたが、説明は残っています。"
+  ],
+  "正在复评，可以先返回，结果会保留。": [
+    "The review is being reviewed. You can return first and the results will be retained.",
+    "レビューは検討中です。最初に戻っても、結果は保持されます。"
+  ],
+  "查看 {p0} 次更正记录": [
+    "View {p0} correction history",
+    "{p0}の修正履歴を表示"
+  ],
+  "{p0} · {p1} → {p2} 点": [
+    "{p0} · {p1} → {p2} point",
+    "{p0} · {p1} → {p2} 点"
+  ],
+  "目标分析失败。": [
+    "Target analysis failed.",
+    "ターゲットの分析に失敗しました。"
+  ],
+  "目标分析结果无效。": [
+    "The target analysis result is invalid.",
+    "対象の解析結果が不正です。"
+  ],
+  "建议已返回，确认前不会改变现有计划。": [
+    "The recommendation has been returned and no changes to existing plans will be made until confirmed.",
+    "推奨事項は返されており、確認されるまで既存の計画への変更は行われません。"
+  ],
+  "请先准备 1 到 10 个目标。": [
+    "Start by preparing 1 to 10 goals.",
+    "まずは1から10までの目標を用意しましょう。"
+  ],
+  "请求状态未知。": [
+    "Request status is unknown.",
+    "リクエストの状態を確認できません。"
+  ],
+  "无法查询结果。": [
+    "Could not retrieve the result.",
+    "結果を取得できませんでした。"
+  ],
+  "AI 建议已加入行动计划。": [
+    "AI recommendations are added to the action plan.",
+    "AI による推奨事項がアクション プランに追加されます。"
+  ],
+  "保存建议失败。": [
+    "Failed to save suggestion.",
+    "提案の保存に失敗しました。"
+  ],
+  "AI 目标分析": [
+    "AI goal analysis",
+    "AI による目標分析"
+  ],
+  "正在分析…": [
+    "Analyzing…",
+    "分析中…"
+  ],
+  "AI 分析目标": [
+    "Analyze goals with AI",
+    "AI で目標を分析"
+  ],
+  "查询上次结果": [
+    "Query last result",
+    "最後の結果をクエリする"
+  ],
+  "查看上次建议": [
+    "View last suggestion",
+    "最後の提案を表示"
+  ],
+  "AI 目标建议": [
+    "AI Goal Suggestions",
+    "AI の目標の提案"
+  ],
+  "关闭目标建议": [
+    "Turn off goal suggestions",
+    "目標の提案をオフにする"
+  ],
+  "已变化的目标": [
+    "Changed target",
+    "ターゲットの変更"
+  ],
+  "建议行动": [
+    "Recommended actions",
+    "推奨されるアクション"
+  ],
+  "类型": [
+    "Type",
+    "タイプ"
+  ],
+  "一次性": [
+    "Disposable",
+    "使い捨て"
+  ],
+  "每日": [
+    "Daily",
+    "毎日"
+  ],
+  "积分": [
+    "Points",
+    "ポイント"
+  ],
+  "暂不采用": [
+    "Not used yet",
+    "まだ使用されていません"
+  ],
+  "确认并加入行动": [
+    "Confirm and join the action",
+    "確認してアクションに参加する"
+  ],
+  "自律": [
+    "Self-discipline",
+    "習慣づくり"
+  ],
+  "自由": [
+    "Freedom",
+    "自由"
+  ],
+  "财富": [
+    "Finances",
+    "お金"
+  ],
+  "情绪稳定": [
+    "Emotional balance",
+    "心の安定"
+  ],
+  "想靠近的生活方向": [
+    "The direction of life I want to get closer to",
+    "近づきたい人生の方向性"
+  ],
+  "理想生活的一句话": [
+    "A word about ideal life",
+    "理想の生活について一言"
+  ],
+  "例如：每天有时间照顾身体和家人": [
+    "For example: have time to take care of your body and family every day",
+    "例: 毎日自分の体と家族の世話をする時間を確保する"
+  ],
+  "你重视什么？": [
+    "What do you value?",
+    "あなたは何を大切にしていますか？"
+  ],
+  "例如：自由、陪伴、平静": [
+    "For example: freedom, companionship, peace",
+    "例: 自由、仲間、平和"
+  ],
+  "希望生活带来什么感受？": [
+    "How do you want life to feel?",
+    "人生をどのように感じたいですか？"
+  ],
+  "例如：安心、有余裕": [
+    "For example: peace of mind, peace of mind",
+    "例：安心、安心"
+  ],
+  "现在的生活背景": [
+    "Your current situation",
+    "現在の生活状況"
+  ],
+  "工作、学习、家庭或生活节奏": [
+    "Work, study, family or life rhythm",
+    "仕事や勉強、家族や生活リズムなど"
+  ],
+  "每天大约能投入多少时间？": [
+    "Approximately how much time can you devote every day?",
+    "毎日およそどのくらいの時間を費やすことができますか?"
+  ],
+  "例如：20 分钟": [
+    "For example: 20 minutes",
+    "例：20 分"
+  ],
+  "目前最难的事情": [
+    "The hardest thing right now",
+    "今一番大変なこと"
+  ],
+  "例如：很难持续": [
+    "For example: it is difficult to sustain",
+    "例：継続するのが難しい"
+  ],
+  "想养成的习惯": [
+    "Habits you want to develop",
+    "身につけたい習慣"
+  ],
+  "例如：早睡、阅读": [
+    "For example: going to bed early, reading",
+    "例：早く寝る、本を読む"
+  ],
+  "喜欢怎样与人相处？": [
+    "How do you like to get along with others?",
+    "他の人とどのように仲良くしたいですか?"
+  ],
+  "例如：保留独处，也愿意每周见朋友": [
+    "For example: keep alone time, but also willing to see friends every week",
+    "例: 一人の時間を確保しますが、毎週友達にも会いたいと思っています"
+  ],
+  "具体目标 ": [
+    "Specific goal ",
+    "具体的な目標 "
+  ],
+  "必填": [
+    "Required",
+    "必須"
+  ],
+  "例如：每周散步三次": [
+    "Example: Take a walk three times a week",
+    "例：週に3回散歩する"
+  ],
+  "重要度": [
+    "Importance",
+    "重要性"
+  ],
+  "紧急度": [
+    "Urgency",
+    "緊急性"
+  ],
+  "完成难度": [
+    "Completion difficulty",
+    "完了難易度"
+  ],
+  "截止日期 ": [
+    "Deadline ",
+    "締め切り "
+  ],
+  "可选": [
+    "Optional",
+    "オプション"
+  ],
+  "第一项现实行动 ": [
+    "First practical action ",
+    "最初の実際的な行動 "
+  ],
+  "例如：今天晚饭后走 20 分钟": [
+    "Example: Take a 20-minute walk after dinner today",
+    "例：今日は夕食後に20分間散歩しましょう"
+  ],
+  "行动类型": [
+    "Action type",
+    "アクションタイプ"
+  ],
+  "完成后获得积分": [
+    "Earn points upon completion",
+    "完了するとポイントが獲得できます"
+  ],
+  "草稿暂时无法保存。": [
+    "Could not save the draft right now.",
+    "現在、下書きを保存できません。"
+  ],
+  "设定暂时无法保存。": [
+    "The settings cannot be saved at the moment.",
+    "現在設定を保存できません。"
+  ],
+  "正在打开引导草稿…": [
+    "Opening setup draft…",
+    "初期設定の下書きを開いています…"
+  ],
+  "开始你的第一章 · {p0} / 3": [
+    "Your first chapter · {p0} / 3",
+    "最初の章を始める · {p0} / 3"
+  ],
+  "你想怎样生活？": [
+    "How do you want to live?",
+    "どのように生きたいですか？"
+  ],
+  "现在的生活是什么样？": [
+    "What is life like now?",
+    "今の生活はどんな感じですか？"
+  ],
+  "先从哪一步开始？": [
+    "Which step to start with?",
+    "どのステップから始めればよいでしょうか?"
+  ],
+  "不用一次想清楚，先写下此刻向往的方向。": [
+    "There is no need to think clearly at once, first write down the direction you want at the moment.",
+    "一度に明確に考える必要はありません。まず、現時点で望む方向性を書き留めてください。"
+  ],
+  "这些背景能让未来的建议更贴近你的现实。可以略过暂时不想填写的内容。": [
+    "This context can make future recommendations more relevant to your reality. You can skip the content you don’t want to fill in at the moment.",
+    "このコンテキストにより、将来の推奨事項がより現実に即したものになる可能性があります。現時点で入力したくない内容はスキップできます。"
+  ],
+  "至少写下一个具体目标和一项行动。此刻可以先手动设定，之后再使用 AI 分析。": [
+    "Write down at least one specific goal and one action. You can set it manually at this point and then use AI analysis later.",
+    "少なくとも 1 つの具体的な目標と 1 つのアクションを書き留めます。この時点で手動で設定し、後で AI 分析を使用することもできます。"
+  ],
+  "确认计划，开始生活": [
+    "Confirm the plan and start living",
+    "プランを確認して暮らし始める"
+  ],
+  "生活设定已保存。": [
+    "Life settings saved.",
+    "ライフ設定が保存されました。"
+  ],
+  "保存失败。": [
+    "Save failed.",
+    "保存に失敗しました。"
+  ],
+  "这一章，想靠近的生活": [
+    "This chapter, the life I want to get closer to",
+    "この章、近づきたい命"
+  ],
+  "想法可以改变。每一次修改都会保留新的理解。": [
+    "Thoughts can change. Each revision preserves new understanding.",
+    "考えは変わる可能性があります。改訂ごとに、新たな理解が保たれます。"
+  ],
+  "修改设定": [
+    "Modify settings",
+    "設定を変更する"
+  ],
+  "写下设定": [
+    "Write down the settings",
+    "設定を書き留めます"
+  ],
+  "取消": [
+    "Cancel",
+    "キャンセル"
+  ],
+  "保存设定": [
+    "Save settings",
+    "設定を保存する"
+  ],
+  "我的方向": [
+    "My direction",
+    "私の方向"
+  ],
+  "还未写下方向": [
+    "No direction set yet",
+    "まだ方向性が設定されていません"
+  ],
+  "可以从一句想过的生活开始。": [
+    "You can start with a sentence about the life you want to live.",
+    "あなたが生きたい人生についての一文から始めることができます。"
+  ],
+  "价值观": [
+    "Values",
+    "価値観"
+  ],
+  "期待的感受": [
+    "Feeling of anticipation",
+    "期待感"
+  ],
+  "当前背景": [
+    "Current situation",
+    "現在の状況"
+  ],
+  "可投入时间": [
+    "Available time",
+    "使える時間"
+  ],
+  "主要困难": [
+    "Main difficulty",
+    "主な難易度"
+  ],
+  "相处偏好": [
+    "Social preferences",
+    "人付き合いの好み"
+  ],
+  "暂未填写": [
+    "Not entered yet",
+    "未入力"
+  ],
+  "目标和行动已保存。": [
+    "Goals and actions saved.",
+    "目標とアクションが保存されました。"
+  ],
+  "计划保存失败。": [
+    "Plan save failed.",
+    "計画の保存に失敗しました。"
+  ],
+  "今天已经完成过这项行动。": [
+    "You have already completed this action today.",
+    "この行動は今日すでに完了しています。"
+  ],
+  "行动完成，获得 {p0} 积分。": [
+    "The action is completed and {p0} points are obtained.",
+    "アクションが完了し、{p0} ポイントを獲得しました。"
+  ],
+  "行动暂时无法完成。": [
+    "Could not complete this action right now.",
+    "現在、この行動を完了できません。"
+  ],
+  "目标与行动": [
+    "Goals and actions",
+    "目標と行動"
+  ],
+  "添加目标": [
+    "Add target",
+    "ターゲットの追加"
+  ],
+  "目标内容": [
+    "Target content",
+    "対象コンテンツ"
+  ],
+  "今日行动": [
+    "Today's action",
+    "今日の行動"
+  ],
+  "全部目标": [
+    "All goals",
+    "すべてのゴール"
+  ],
+  "完成记录": [
+    "Complete record",
+    "完全な記録"
+  ],
+  "今天可以做的一步": [
+    "One step for today",
+    "今日できる一歩"
+  ],
+  "{p0} · {p1} · {p2} 积分": [
+    "{p0} · {p1} · {p2} points",
+    "{p0} · {p1} · {p2} ポイント"
+  ],
+  "完成": [
+    "Done",
+    "完了"
+  ],
+  "今天没有待完成的行动。可以添加一个目标，从小步开始。": [
+    "No actions planned for today. Add a goal and start small.",
+    "今日の未完了の行動はありません。目標を追加して、小さな一歩から始めましょう。"
+  ],
+  "已完成": [
+    "Completed",
+    "完了"
+  ],
+  "建议顺序 {p0}": [
+    "Suggested order {p0}",
+    "推奨される順序 {p0}"
+  ],
+  "进行中": [
+    "In progress",
+    "進行中"
+  ],
+  " · 截止 {p0}": [
+    " · Ending {p0}",
+    " · エンディング {p0}"
+  ],
+  "重要度 {p0} · 紧急度 {p1} · 难度 {p2}{p3}": [
+    "Importance {p0} · Urgency {p1} · Difficulty {p2}{p3}",
+    "重要度 {p0} · 緊急度 {p1} · 難易度 {p2}{p3}"
+  ],
+  "{p0} · {p1} 积分 · 已完成 {p2} 次": [
+    "{p0} · {p1} points · Completed {p2} times",
+    "{p0} · {p1} ポイント · {p2} 回完了"
+  ],
+  "还没有目标，先写下你现在最想做成的一件事。": [
+    "If you don’t have a goal yet, first write down the one thing you most want to accomplish now.",
+    "まだ目標がない場合は、まず今一番達成したいことを 1 つ書き出してください。"
+  ],
+  "已经走过的步子": [
+    "Steps already taken",
+    "すでに講じられた手順"
+  ],
+  "完成第一项行动后，这里会留下记录。": [
+    "After completing the first action, a record will be left here.",
+    "最初のアクションが完了すると、ここに記録が残ります。"
+  ],
+  "先从一个具体行动开始": [
+    "Start with one specific action",
+    "具体的な行動から始める"
+  ],
+  "关闭添加目标": [
+    "Close add target",
+    "ターゲットの追加を閉じる"
+  ],
+  "这是你手动填写的行动。AI 建议需要单独分析，并经你确认后才会加入。": [
+    "This is a manually entered action. AI suggestions are analyzed separately and only added after you confirm.",
+    "これは手動で入力する行動です。AI の提案は別途分析され、確認してから追加されます。"
+  ],
+  "保存目标与行动": [
+    "Save goals and actions",
+    "目標とアクションを保存する"
+  ],
+  "理想生活备份-{p0}.zip": [
+    "Ideal-Life-backup-{p0}.zip",
+    "理想の暮らし-バックアップ-{p0}.zip"
+  ],
+  "备份已生成并开始下载：{p0} 个章节、{p1} 张图片。": [
+    "Backup generated and download started: {p0} chapters, {p1} images.",
+    "バックアップが生成され、ダウンロードが開始されました: {p0} チャプター、{p1} 画像。"
+  ],
+  "导出失败。": [
+    "Export failed.",
+    "エクスポートに失敗しました。"
+  ],
+  "备份检查失败。": [
+    "Backup check failed.",
+    "バックアップチェックに失敗しました。"
+  ],
+  "恢复失败，原记录仍保留。": [
+    "The restore failed and the original records are still retained.",
+    "復元は失敗しましたが、元のレコードはまだ保持されています。"
+  ],
+  "偏好已保存。": [
+    "Preference saved.",
+    "設定が保存されました。"
+  ],
+  "设置未保存。": [
+    "Settings not saved.",
+    "設定は保存されません。"
+  ],
+  "首次提示已重置，再次打开对应模块时显示。": [
+    "Tips reset. They will appear the next time you open each section.",
+    "初回ガイドをリセットしました。各画面を次に開いたときに表示されます。"
+  ],
+  "首次提示已开启。": [
+    "First prompt is on.",
+    "最初のプロンプトがオンになっています。"
+  ],
+  "首次提示已关闭，仍可在帮助中查看说明。": [
+    "Tips hidden. You can still find them in Help.",
+    "初回ガイドを非表示にしました。ヘルプで引き続き確認できます。"
+  ],
+  "首次提示设置未保存。": [
+    "The first prompt settings are not saved.",
+    "最初のプロンプト設定は保存されません。"
+  ],
+  "偏好设置": [
+    "Preferences",
+    "設定"
+  ],
+  "备份与恢复": [
+    "Backup and recovery",
+    "バックアップとリカバリ"
+  ],
+  "恢复备份": [
+    "Restore backup",
+    "バックアップを復元する"
+  ],
+  "帮助与 AI 状态": [
+    "Help and AI status",
+    "ヘルプと AI のステータス"
+  ],
+  "画面、动态效果与首次提示": [
+    "Graphics, motion and tips",
+    "画像、ダイナミックな効果、最初のプロンプト"
+  ],
+  "把浏览器里的记录带走": [
+    "Take away the records in the browser",
+    "ブラウザ内の記録を削除する"
+  ],
+  "积分规则、家具价格和服务情况": [
+    "Points rules, furniture prices and services",
+    "ポイントのルール、家具の価格とサービス"
+  ],
+  "画面质量": [
+    "Picture quality",
+    "画質"
+  ],
+  "自动": [
+    "Automatic",
+    "自動"
+  ],
+  "精细": [
+    "Fine",
+    "罰金"
+  ],
+  "流畅": [
+    "Smooth",
+    "スムーズ"
+  ],
+  "减少动态效果": [
+    "Reduce dynamic effects",
+    "動的効果を軽減する"
+  ],
+  "跟随系统": [
+    "Follow the system",
+    "システムに従ってください"
+  ],
+  "开启": [
+    "Turn on",
+    "オンにする"
+  ],
+  "首次提示": [
+    "First prompt",
+    "最初のプロンプト"
+  ],
+  "重新显示首次提示": [
+    "Reshow first prompt",
+    "最初のプロンプトを再表示する"
+  ],
+  "重新显示会恢复积分、家具价格和 AI 提示。偏好立即保存，并随备份恢复。": [
+    "Show the points, furniture prices and AI tips again. Preferences save immediately and are included in backups.",
+    "ポイント、家具の価格、AI のガイドを再表示します。設定はすぐに保存され、バックアップにも含まれます。"
+  ],
+  "记录保存在这个浏览器里。备份包含章节、正式记录、房间、图片、零钱和未提交草稿。": [
+    "Records are saved in this browser. Backups include chapters, entries, rooms, images, wallet records and drafts.",
+    "記録はこのブラウザーに保存されます。バックアップには章、記録、部屋、画像、家計簿、下書きが含まれます。"
+  ],
+  "正在打包…": [
+    "Creating backup…",
+    "バックアップ作成中…"
+  ],
+  "下载备份 ZIP": [
+    "Download backup ZIP",
+    "バックアップZIPをダウンロード"
+  ],
+  "生成一份完整备份": [
+    "Create a complete backup",
+    "すべての記録をバックアップ"
+  ],
+  "先检查内容，再确认替换": [
+    "Review contents before replacing records",
+    "内容を確認してから置き換え"
+  ],
+  "正在检查备份…": [
+    "Checking backup…",
+    "バックアップを確認中…"
+  ],
+  "选择备份 ZIP": [
+    "Select backup ZIP",
+    "バックアップ ZIP を選択します"
+  ],
+  "备份检查通过": [
+    "Backup verified",
+    "バックアップを確認しました"
+  ],
+  "备份时间": [
+    "Backup date",
+    "バックアップ日時"
+  ],
+  "章节 / 图片": [
+    "Chapter/Picture",
+    "章/図"
+  ],
+  "{p0} 章 / {p1} 张": [
+    "{p0} chapters / {p1} sheets",
+    "{p0} 章 / {p1} シート"
+  ],
+  "可用 / 累计积分": [
+    "Available/accumulated points",
+    "利用可能・蓄積ポイント"
+  ],
+  "零钱账目": [
+    "Wallet entries",
+    "家計簿の記録"
+  ],
+  "{p0} 笔": [
+    "{p0} entries",
+    "{p0} 件"
+  ],
+  "未提交草稿": [
+    "Unsubmitted drafts",
+    "未送信の下書き"
+  ],
+  "{p0} 份": [
+    "{p0} servings",
+    "{p0} 回分"
+  ],
+  "将用这份备份替换当前全部记录。": [
+    "This backup will replace all current records.",
+    "このバックアップにより、現在のレコードがすべて置き換えられます。"
+  ],
+  "当前记录已有变化，请重新选择备份核对内容。": [
+    "Your records changed. Select the backup again to review it.",
+    "現在の記録が変更されました。バックアップを選び直して内容を確認してください。"
+  ],
+  "先备份当前记录": [
+    "Back up the current record first",
+    "まず現在のレコードをバックアップします"
+  ],
+  "正在恢复…": [
+    "Restoring…",
+    "復元中…"
+  ],
+  "确认替换并恢复": [
+    "Confirm replacement and restore",
+    "交換と復元の確認"
+  ],
+  "积分怎么算": [
+    "How to calculate points",
+    "ポイントの計算方法"
+  ],
+  "家具价格": [
+    "Furniture price",
+    "家具の価格"
+  ],
+  "AI 服务": [
+    "AI services",
+    "AIサービス"
+  ],
+  "正在读取状态…": [
+    "Reading status...",
+    "読み取りステータス..."
+  ],
+  "暂时无法读取状态。": [
+    "The status cannot be read at the moment.",
+    "現時点ではステータスを読み取ることができません。"
+  ],
+  "AI 已配置。": [
+    "AI is configured.",
+    "AI は設定済みです。"
+  ],
+  "AI 暂未配置，仍可以布置房间和记账。": [
+    "AI is not configured yet. You can still arrange your room and track your finances.",
+    "AI はまだ設定されていません。部屋の配置や家計簿は利用できます。"
+  ],
+  "重新检查": [
+    "Recheck",
+    "再確認してください"
+  ],
+  "技术信息": [
+    "Technical information",
+    "技術情報"
+  ],
+  "墙纸": [
+    "Wallpaper",
+    "壁紙"
+  ],
+  "地板": [
+    "Floor",
+    "床"
+  ],
+  "购买未完成，请重试。": [
+    "Purchase did not complete. Please try again.",
+    "購入を完了できませんでした。もう一度お試しください。"
+  ],
+  "购买{p0}": [
+    "Buy {p0}",
+    "{p0}を購入"
+  ],
+  "还差 {p0} 点": [
+    "Still missing {p0} points",
+    "まだ {p0} ポイントが足りません"
+  ],
+  "购买中…": [
+    "Buying…",
+    "購入中…"
+  ],
+  "买下": [
+    "Buy",
+    "購入"
+  ],
+  "{p0}已放入家具库": [
+    "{p0}has been placed in the furniture library",
+    "{p0}家具ライブラリに置かれました"
+  ],
+  "现在布置，或继续挑选喜欢的家具。": [
+    "Place it now, or keep browsing.",
+    "今すぐ配置するか、ほかの家具も探しましょう。"
+  ],
+  "立即应用": [
+    "Apply now",
+    "今すぐお申し込みください"
+  ],
+  "立即摆放": [
+    "Place now",
+    "今すぐ配置"
+  ],
+  "继续挑选": [
+    "Continue to choose",
+    "選び続ける"
+  ],
+  "为生活添置一个喜欢的角落。": [
+    "Add a favorite corner to your life.",
+    "あなたの生活にお気に入りの一角を加えましょう。"
+  ],
+  "系列": [
+    "Series",
+    "シリーズ"
+  ],
+  "基础系列": [
+    "Basic series",
+    "ベーシックシリーズ"
+  ],
+  "占地": [
+    "Land area",
+    "土地面積"
+  ],
+  "{p0} × {p1} 格": [
+    "{p0} × {p1} tiles",
+    "{p0} × {p1} マス"
+  ],
+  "已拥有": [
+    "Already owned",
+    "すでに所有しています"
+  ],
+  "{p0} 件": [
+    "{p0} items",
+    "{p0} 個"
+  ],
+  "可用积分 ": [
+    "Available points ",
+    "利用可能なポイント "
+  ],
+  "更多": [
+    "More",
+    "もっと見る"
+  ],
+  "小屋家具模型合集.glb": [
+    "Collection of cabin furniture models.glb",
+    "キャビン家具モデルのコレクション.glb"
+  ],
+  "下载模型合集": [
+    "Download model collection",
+    "モデルコレクションをダウンロード"
+  ],
+  "搜索家具": [
+    "Search furniture",
+    "家具を探す"
+  ],
+  "筛选{p0}": [
+    "Filter{p0}",
+    "フィルター{p0}"
+  ],
+  "家具系列": [
+    "Furniture collections",
+    "家具シリーズ"
+  ],
+  "所有系列": [
+    "All series",
+    "全シリーズ"
+  ],
+  "查看{p0}详情": [
+    "View {p0} details",
+    "{p0} の詳細を表示"
+  ],
+  "没有找到符合条件的家具。": [
+    "No matching furniture found.",
+    "一致する家具が見つかりませんでした。"
+  ],
+  "清除筛选": [
+    "Clear filters",
+    "絞り込みを解除"
+  ],
+  "家具分页": [
+    "Furniture pagination",
+    "家具のページネーション"
+  ],
+  "{p0} / {p1} 页 · {p2} 件": [
+    "{p0} / {p1} pages · {p2} items",
+    "{p0} / {p1} ページ · {p2} アイテム"
+  ],
+  "未知物品": [
+    "Unknown item",
+    "不明なアイテム"
+  ],
+  "未保存的布置已取消。": [
+    "The unsaved placement has been cancelled.",
+    "保存されていない配置はキャンセルされました。"
+  ],
+  "布置尚未保存。": [
+    "The layout has not been saved.",
+    "レイアウトが保存されていません。"
+  ],
+  "这个位置不可用。": [
+    "This location is unavailable.",
+    "この場所は利用できません。"
+  ],
+  "操作失败，请重试。": [
+    "The operation failed, please try again.",
+    "操作は失敗しました。もう一度試してください。"
+  ],
+  "房间已保存。": [
+    "The room has been saved.",
+    "部屋は保存されました。"
+  ],
+  "房间规格已保存。": [
+    "Room specifications saved.",
+    "部屋の仕様が保存されました。"
+  ],
+  "我的像素房间-{p0}.png": [
+    "My-pixel-room-{p0}.png",
+    "私のピクセル部屋-{p0}.png"
+  ],
+  "房间图片已下载。": [
+    "Room pictures downloaded.",
+    "部屋の写真をダウンロードしました。"
+  ],
+  "布置暂时无法保存。": [
+    "The layout cannot be saved at this time.",
+    "現時点ではレイアウトを保存できません。"
+  ],
+  "当前章节 · 室内建造": [
+    "Current chapter · Interior construction",
+    "現在の章 · 内装工事"
+  ],
+  "我的空间": [
+    "My space",
+    "私の空間"
+  ],
+  "开始生活设定": [
+    "Set up your life plan",
+    "暮らしの設定を始める"
+  ],
+  "下载房间图片": [
+    "Download room image",
+    "部屋の画像をダウンロード"
+  ],
+  "打开商店": [
+    "Open shop",
+    "ショップを開く"
+  ],
+  "大家的家": [
+    "Everyone's home",
+    "みんなの家"
+  ],
+  "设置与备份": [
+    "Setup and backup",
+    "セットアップとバックアップ"
+  ],
+  "像素房间": [
+    "Pixel room",
+    "ピクセルの部屋"
+  ],
+  "我的小屋": [
+    "My home",
+    "私の小さな家"
+  ],
+  "{p0} × {p1} · {p2} 层": [
+    "{p0} × {p1} · {p2} layer",
+    "{p0} × {p1} · {p2} 層"
+  ],
+  "{p0} 件物品正在房间里": [
+    "{p0} items are in the room",
+    "{p0} 個のアイテムが部屋にあります"
+  ],
+  "选择布置楼层": [
+    "Select layout floor",
+    "レイアウトフロアを選択してください"
+  ],
+  "当前像素房间。编辑时可选择楼层，点击地板或用方向键移动选中的物品。": [
+    "Your pixel room. While editing, select a floor and click the floor or use arrow keys to move the selected item.",
+    "現在のピクセルの部屋です。編集時は階を選び、床をクリックするか矢印キーを使って、選んだアイテムを動かせます。"
+  ],
+  "点击地板摆放 · 方向键移动": [
+    "Click the floor to place · Arrow keys to move",
+    "床をクリックして配置 · 矢印キーで移動"
+  ],
+  "选择家具，搭建你的生活空间": [
+    "Choose furniture and build your living space",
+    "家具を選んで生活空間を構築する"
+  ],
+  "撤销一步": [
+    "Undo a step",
+    "ステップを元に戻す"
+  ],
+  "取消布置": [
+    "Unarrange",
+    "整理を解除する"
+  ],
+  "保存布置": [
+    "Save layout",
+    "レイアウトの保存"
+  ],
+  "我的房间完成了": [
+    "My room is finished",
+    "私の部屋は完成しました"
+  ],
+  "辛苦了": [
+    "Thank you for your hard work",
+    "お疲れ様でした"
+  ],
+  "继续布置": [
+    "Continue to arrange",
+    "引き続きアレンジしていきます"
+  ],
+  "生成 Future Home": [
+    "Generate Future Home",
+    "未来の家を生成する"
+  ],
+  "任务设定": [
+    "Task settings",
+    "タスクの設定"
+  ],
+  "全部任务 ↗": [
+    "All tasks ↗",
+    "すべてのタスク ↗"
+  ],
+  "+{p0} 积分": [
+    "+{p0} points",
+    "+{p0} ポイント"
+  ],
+  "行动已完成，积分已到账。": [
+    "Action completed and points awarded.",
+    "行動を完了し、ポイントを獲得しました。"
+  ],
+  "暂无今日任务。": [
+    "There are no tasks for today.",
+    "今日のタスクはありません。"
+  ],
+  "设定目标": [
+    "Set a goal",
+    "目標を設定"
+  ],
+  "家具设定": [
+    "Furniture settings",
+    "家具の設定"
+  ],
+  "我的物品 · {p0}": [
+    "My items · {p0}",
+    "持ち物 · {p0}"
+  ],
+  "家具商店 ↗": [
+    "Furniture shop ↗",
+    "家具ショップ ↗"
+  ],
+  "切换家具类别": [
+    "Switch furniture category",
+    "家具カテゴリーを切り替える"
+  ],
+  "库存": [
+    "Inventory",
+    "在庫"
+  ],
+  "已使用": [
+    "Already used",
+    "すでに使用されています"
+  ],
+  "还没有物品。": [
+    "No items yet.",
+    "まだアイテムがありません。"
+  ],
+  "挑选家具": [
+    "Pick furniture",
+    "家具を選ぶ"
+  ],
+  "应用到房间": [
+    "Apply to room",
+    "お部屋に申し込む"
+  ],
+  "X 坐标": [
+    "X coordinate",
+    "X座標"
+  ],
+  "Y 坐标": [
+    "Y coordinate",
+    "Y座標"
+  ],
+  "放到坐标": [
+    "Put in coordinates",
+    "座標を入れる"
+  ],
+  "收回库存": [
+    "Take back inventory",
+    "在庫を取り戻す"
+  ],
+  "房间设定": [
+    "Room settings",
+    "部屋の設定"
+  ],
+  "尺寸与楼层": [
+    "Dimensions and floors",
+    "寸法と床数"
+  ],
+  "房间大小": [
+    "Room size",
+    "部屋の広さ"
+  ],
+  "1 层": [
+    "1st floor",
+    "1階"
+  ],
+  "2 层": [
+    "2 floors",
+    "2階建て"
+  ],
+  "3 层": [
+    "3 floors",
+    "3 階"
+  ],
+  "保存房间规格": [
+    "Save room dimensions",
+    "部屋のサイズを保存"
+  ],
+  "这一章": [
+    "This chapter",
+    "この章"
+  ],
+  "调整 ↗": [
+    "Adjust ↗",
+    "調整 ↗"
+  ],
+  "物品商店": [
+    "Item shop",
+    "アイテムショップ"
+  ],
+  "用成长装点生活": [
+    "Decorate life with growth",
+    "人生を成長で彩る"
+  ],
+  "可用积分：": [
+    "Available points:",
+    "利用可能ポイント："
+  ],
+  "关闭商店": [
+    "Close shop",
+    "店を閉める"
+  ],
+  "物品分类": [
+    "Item classification",
+    "品目の分類"
+  ],
+  "{p0} × {p1} 方格": [
+    "{p0} × {p1} square",
+    "{p0} × {p1} 平方"
+  ],
+  "整面墙纸": [
+    "Full-wall wallpaper",
+    "壁全体の壁紙"
+  ],
+  "整间地板": [
+    "Whole floor",
+    "フロア全体"
+  ],
+  "已拥有 {p0} 件": [
+    "Owned: {p0}",
+    "所有数：{p0} 個"
+  ],
+  "{p0} 积分": [
+    "{p0} Points",
+    "{p0} ポイント"
+  ],
+  "购买后可用 {p0}": [
+    "Available after purchase {p0}",
+    "購入後に利用可能 {p0}"
+  ],
+  "{p0} 已放进库存。": [
+    "{p0} has been placed in inventory.",
+    "{p0} がインベントリに配置されました。"
+  ],
+  "积分不足": [
+    "Not enough points",
+    "ポイントが足りません"
+  ],
+  "购买": [
+    "Buy",
+    "買う"
+  ],
+  "布置尚未保存": [
+    "The layout has not been saved",
+    "レイアウトが保存されていません"
+  ],
+  "离开前，你可以先保存这次房间变化。": [
+    "Before leaving, you can save this room change.",
+    "出発する前に、この部屋の変更を保存できます。"
+  ],
+  "放弃并离开": [
+    "Give up and leave",
+    "諦めて立ち去る"
+  ],
+  "保存并离开": [
+    "Save and leave",
+    "保存して終了"
+  ],
+  "刷新保护暂时不可用，请看到草稿已保存后再刷新。": [
+    "Refresh protection is temporarily unavailable, please see that the draft has been saved before refreshing.",
+    "更新保護は一時的に利用できません。更新する前に下書きが保存されていることを確認してください。"
+  ],
+  "草稿暂时无法保存，请保持此窗口打开。": [
+    "Could not save the draft. Please keep this window open.",
+    "現在、下書きを保存できません。このウィンドウを開いたままにしてください。"
+  ],
+  "已有较新的草稿，刷新前的编辑没有覆盖它。": [
+    "There is a newer draft and the edits before the refresh did not overwrite it.",
+    "新しい下書きがあり、更新前の編集によって上書きされませんでした。"
+  ],
+  "草稿暂时无法读取。": [
+    "Could not read the draft.",
+    "下書きを読み込めませんでした。"
+  ],
+  "结果已保留。当前草稿有更新。": [
+    "The results have been retained. The current draft has been updated.",
+    "結果は保持されています。現在の下書きが更新されました。"
+  ],
+  "结果已保留，草稿暂时无法更新。": [
+    "The results have been reserved and the draft cannot be updated at the moment.",
+    "結果は保留されており、現時点では下書きを更新できません。"
+  ],
+  "这次结果无法读取，可以重新整理。": [
+    "The result cannot be read this time and can be reorganized.",
+    "今回は結果を読み取ることができず、再構成することができます。"
+  ],
+  "结果格式不完整。": [
+    "The result format is incomplete.",
+    "結果の形式が不完全です。"
+  ],
+  "暂时未完成，请再试一次。": [
+    "Not completed yet, please try again.",
+    "まだ完了していません。もう一度お試しください。"
+  ],
+  "先写下一件想做成的事。": [
+    "Start by writing down one thing you want to accomplish.",
+    "まずは、達成したいことを 1 つ書き出すことから始めましょう。"
+  ],
+  "原结果还未确认，文字仍保留。": [
+    "The previous result is unconfirmed. Your text is preserved.",
+    "前回の結果はまだ確認できていません。入力内容は保持されています。"
+  ],
+  "结果还未确认。稍后再查看，文字会保留。": [
+    "The results have not yet been confirmed. Check again later and the text will be preserved.",
+    "結果はまだ確認されていません。後でもう一度確認すると、テキストは保存されます。"
+  ],
+  "保留你的目标。": [
+    "Keep your goals.",
+    "目標を持ち続けてください。"
+  ],
+  "至少留下一项目标。": [
+    "Leave at least one goal behind.",
+    "少なくとも 1 つのゴールを残してください。"
+  ],
+  "给留下的目标写一个名称。": [
+    "Write a name for the remaining target.",
+    "残りのターゲットの名前を書きます。"
+  ],
+  "愿景已保存，较新的草稿仍保留。": [
+    "The vision is saved, newer drafts remain.",
+    "ビジョンは保存され、新しい下書きが残ります。"
+  ],
+  "正在打开…": [
+    "Opening…",
+    "オープニング…"
+  ],
+  "暂时没能整理好，文字已保留。": [
+    "It has not been sorted out yet and the text has been reserved.",
+    "まだ整理されておらず、テキストは保留されています。"
+  ],
+  "留下一句你向往的生活。": [
+    "Leave a message about the life you long for.",
+    "あなたが望む人生についてメッセージを残してください。"
+  ],
+  "一份新的生活灵感": [
+    "A new life inspiration",
+    "新しい人生のインスピレーション"
+  ],
+  "加入后超过 4000 字。请先精简愿景文字，这份灵感会继续保留。": [
+    "Over 4000 words after joining. Please simplify the vision text first, and the inspiration will continue to be retained.",
+    "入社後4000文字以上。まずビジョンのテキストを単純化してください。そうすれば、インスピレーションは引き続き保持されます。"
+  ],
+  "整理结束后可以加入灵感": [
+    "After finishing, you can add inspiration",
+    "完成後にインスピレーションを加えることができます"
+  ],
+  "把这份灵感加入草稿": [
+    "Add this inspiration to your draft",
+    "このインスピレーションを下書きに追加します"
+  ],
+  "{p0} 年后": [
+    "In {p0} years",
+    "{p0} 年後"
+  ],
+  "你向往的生活": [
+    "The life you yearn for",
+    "あなたが望んでいる人生"
+  ],
+  "查看全文": [
+    "View full text",
+    "全文を表示"
+  ],
+  "愿景全文分页": [
+    "Vision full text pagination",
+    "ビジョンの全文ページネーション"
+  ],
+  "已确认目标": [
+    "Target confirmed",
+    "ターゲットが確認されました"
+  ],
+  "目标分页": [
+    "Target pagination",
+    "ターゲットのページネーション"
+  ],
+  "上一页目标": [
+    "Previous page target",
+    "前のページのターゲット"
+  ],
+  "下一页目标": [
+    "Next page target",
+    "次のページのターゲット"
+  ],
+  "想做成什么": [
+    "What do you want to do",
+    "何をしたいですか"
+  ],
+  "期待怎样的日常": [
+    "What kind of daily life are you looking forward to?",
+    "どのような日常生活を楽しみにしていますか？"
+  ],
+  "想留下的目标": [
+    "Goals to keep",
+    "残したい目標"
+  ],
+  "写下一件，或几件你在意的事。": [
+    "Write down one or more things that matter to you.",
+    "あなたにとって重要なことを 1 つ以上書き留めてください。"
+  ],
+  "比如，完成自己的作品集。": [
+    "For example, complete your portfolio.",
+    "たとえば、ポートフォリオを完成させます。"
+  ],
+  "几句话就好，也可以留空。": [
+    "A few sentences are enough, or you can leave it blank.",
+    "いくつかの文で十分ですが、空白のままでも構いません。"
+  ],
+  "有喜欢的工作，也有时间做饭、散步。": [
+    "I have a job I like, and I also have time to cook and take walks.",
+    "好きな仕事もあるし、料理をしたり散歩したりする時間もあります。"
+  ],
+  "想象多久以后的生活": [
+    "Imagine life in the future",
+    "将来の生活を想像してみよう"
+  ],
+  "正在整理。可以关闭，结果会保留。": [
+    "Organizing. It can be turned off and the results will be retained.",
+    "整理中。オフにしても結果は保持されます。"
+  ],
+  "上次的整理尚未完成。": [
+    "The last tidying up has not been completed yet.",
+    "最後の片付けがまだ終わっていません。"
+  ],
+  "读一读，改成自己的表达。": [
+    "Read it and change it into your own expression.",
+    "読んで自分の表現に変えてみましょう。"
+  ],
+  "可以改名字，或暂时不选。": [
+    "You can change the name or leave it unselected for now.",
+    "名前を変更することも、現時点では選択しないままにすることもできます。"
+  ],
+  "保留目标 {p0}": [
+    "Keep goal {p0}",
+    "目標 {p0} を残す"
+  ],
+  "目标 {p0}": [
+    "Target {p0}",
+    "ターゲット {p0}"
+  ],
+  " · {p0} / {p1} 页": [
+    " · Page {p0} of {p1}",
+    " · {p0} / {p1} ページ"
+  ],
+  "已选 {p0} 项{p1}": [
+    "{p0} items{p1} selected",
+    "{p0} 個のアイテム{p1} が選択されました"
+  ],
+  "查看已保存版本": [
+    "View saved version",
+    "保存されたバージョンを表示する"
+  ],
+  "返回愿景": [
+    "Return to vision",
+    "ビジョンに戻る"
+  ],
+  "重新梳理": [
+    "Review again",
+    "もう一度整理する"
+  ],
+  "继续编辑": [
+    "Continue editing",
+    "編集を続ける"
+  ],
+  "修改文字": [
+    "Modify text",
+    "テキストの変更"
+  ],
+  "草稿已保存": [
+    "Draft saved",
+    "下書きが保存されました"
+  ],
+  "正在整理…": [
+    "Organizing…",
+    "整理中…"
+  ],
+  "查看结果": [
+    "View results",
+    "結果を見る"
+  ],
+  "继续预览": [
+    "Continue preview",
+    "プレビューを続ける"
+  ],
+  "整理愿景": [
+    "Organize the vision",
+    "ビジョンを整理する"
+  ],
+  "正在准备场景，可以跳过直接进入房间": [
+    "The scene is being prepared. You can skip it and enter the room directly.",
+    "現場は準備中です。スキップして直接入室することも可能です。"
+  ],
+  "人物正走向小屋": [
+    "Character is walking towards the hut",
+    "キャラクターが小屋に向かって歩いています"
+  ],
+  "门自动打开": [
+    "The door opens",
+    "ドアが自動で開きます"
+  ],
+  "正在穿过门框": [
+    "Passing through the door frame",
+    "ドア枠を通過"
+  ],
+  "人物进入玄关，继续走两步": [
+    "The character enters the entrance and takes two more steps",
+    "キャラクターが入り口に入り、さらに 2 歩進みます"
+  ],
+  "正在准备你的房间，可以跳过动画": [
+    "Preparing your room, you can skip the animation",
+    "部屋の準備をしていると、アニメーションをスキップできます"
+  ],
+  "你的房间慢慢展开": [
+    "Your room slowly unfolds",
+    "あなたの部屋がゆっくりと広がります"
+  ],
+  "正在准备回家的小径…": [
+    "Preparing the trail home…",
+    "帰り道を準備中…"
+  ],
+  "到家了。": [
+    "Arrived home.",
+    "家に到着しました。"
+  ],
+  "走吧，回家。": [
+    "Let's go home.",
+    "家に帰りましょう。"
+  ],
+  "欢迎回到": [
+    "Welcome back to",
+    "おかえりなさい"
+  ],
+  "你的小屋": [
+    "Your little home",
+    "あなたの小さな家へ"
+  ],
+  "按自己的节奏，慢慢布置生活。": [
+    "Build a life you love, at your own pace.",
+    "自分のペースで、暮らしを少しずつ整えよう。"
+  ],
+  "正在进入…": [
+    "Entering…",
+    "入力中…"
+  ],
+  "进屋坐坐": [
+    "Come on in",
+    "家に入る"
+  ],
+  "跳过动画 ": [
+    "Skip animation ",
+    "アニメーションをスキップ "
+  ],
+  "人物沿庭院石径走向小屋，推门进入温暖的三维房间。": [
+    "The characters walk towards the hut along the stone path in the courtyard, and push the door into the warm three-dimensional room.",
+    "登場人物たちは中庭の石畳に沿って小屋に向かって歩き、ドアを押して暖かい立体的な部屋に入る。"
+  ],
+  "温暖木质小屋、树木、花圃与石径组成三维庭院，人物在门前等你回家。": [
+    "Warm wooden cabins, trees, flower beds and stone paths form a three-dimensional courtyard, with characters waiting for you to go home in front of the door.",
+    "温かみのある木造小屋、木々、花壇、石畳が立体的な中庭を形成し、ドアの前ではキャラクターたちがあなたの帰りを待っています。"
+  ],
+  "场景画面暂时无法显示，仍可进屋坐坐。": [
+    "The scene screen cannot be displayed temporarily, but you can still go inside and sit.",
+    "シーン画面は一時的に表示できなくなりますが、中に入って座ることはできます。"
+  ],
+  "记录已切换，首次提示未迁入其他记录。": [
+    "The record has been switched, and the first prompt is that no other records have been moved in.",
+    "レコードが切り替えられ、最初のプロンプトでは、他のレコードは移動されていないことが示されます。"
+  ],
+  "首次提示设置无效。": [
+    "The first prompt setting is invalid.",
+    "最初のプロンプト設定は無効です。"
+  ],
+  "记录已切换，请重新打开设置。": [
+    "Your records changed. Please reopen Settings.",
+    "記録が切り替わりました。設定を開き直してください。"
+  ],
+  "首次提示偏好暂未读取。": [
+    "The first prompt preference has not been read yet.",
+    "最初のプロンプト設定はまだ読み込まれていません。"
+  ],
+  "首次提示暂未保存。": [
+    "The first prompt has not been saved yet.",
+    "最初のプロンプトはまだ保存されていません。"
+  ],
+  "草稿未保存。": [
+    "Draft not saved.",
+    "下書きは保存されませんでした。"
+  ],
+  "草稿暂时没有保存，请保持页面打开后重试。": [
+    "The draft has not been saved yet, please keep the page open and try again.",
+    "下書きはまだ保存されていません。ページを開いたままにして、もう一度お試しください。"
+  ],
+  "当前浏览器无法绘制房间。": [
+    "The current browser cannot draw the room.",
+    "現在のブラウザでは部屋を描画できません。"
+  ],
+  "房间图片生成失败。": [
+    "Room image generation failed.",
+    "ルーム画像の生成に失敗しました。"
+  ],
+  "坐下": [
+    "Sit down",
+    "座る"
+  ],
+  "躺下": [
+    "Lie down",
+    "横になる"
+  ],
+  "关闭柜门": [
+    "Close the cabinet door",
+    "キャビネットのドアを閉めます"
+  ],
+  "打开柜门": [
+    "Open cabinet",
+    "キャビネットを開く"
+  ],
+  "开灯": [
+    "Turn on the light",
+    "ライトをつけてください"
+  ],
+  "关灯": [
+    "Turn off the lights",
+    "ライトを消してください"
+  ],
+  "关闭窗户": [
+    "Close window",
+    "窓を閉める"
+  ],
+  "打开窗户": [
+    "Open window",
+    "窓を開ける"
+  ],
+  "愿景任务板": [
+    "Vision board",
+    "ビジョンボード"
+  ],
+  "今日手记桌": [
+    "Journal desk",
+    "日記の机"
+  ],
+  "家具商店箱": [
+    "Furniture store box",
+    "家具収納ボックス"
+  ],
+  "章节档案柜": [
+    "Chapter Filing Cabinet",
+    "章ファイリングキャビネット"
+  ],
+  "未来之家画框": [
+    "Future home picture frame",
+    "未来の家の額縁"
+  ],
+  "时光相册架": [
+    "Time photo album rack",
+    "タイムフォトアルバムラック"
+  ],
+  "零钱包柜": [
+    "Wallet cabinet",
+    "お財布の棚"
+  ],
+  "语言": [
+    "Language",
+    "言語"
+  ],
+  "点": [
+    "Points",
+    "ポイント"
+  ],
+  "床铺": [
+    "Bed",
+    "ベッド"
+  ],
+  "记录会自动保存。登录后通过账户同步；备份包含章节、正式记录、房间、图片、零钱和未提交草稿。": [
+    "Records save automatically and sync through your account when signed in. Backups include chapters, entries, rooms, images, finances and drafts.",
+    "記録は自動保存され、ログイン後はアカウントを通じて同期されます。バックアップには章、記録、部屋、画像、家計簿、下書きが含まれます。"
+  ],
+  "导出你的完整记录": [
+    "Export all your records",
+    "すべての記録を書き出す"
+  ],
+  "本地记录无法打开。": [
+    "Could not open your local records.",
+    "端末内の記録を開けませんでした。"
+  ],
+  "本地记录暂时打不开": [
+    "Could not open your records",
+    "記録を開けませんでした"
+  ],
+  "重新打开": [
+    "Try again",
+    "もう一度開く"
+  ],
+  "正在打开你的生活空间…": [
+    "Opening your home…",
+    "あなたの暮らしの空間を開いています…"
+  ],
+  "画面质量选项无效。": [
+    "Invalid graphics quality option.",
+    "画質の選択が無効です。"
+  ],
+  "语言选项无效。": [
+    "Invalid language option.",
+    "言語の選択が無効です。"
+  ],
+  "人物选项无效。": [
+    "Invalid character option.",
+    "キャラクターの選択が無効です。"
+  ],
+  "连接等待超时，原请求可能仍在处理。请查询原结果。": [
+    "The connection timed out. Your original request may still be processing. Check its status.",
+    "接続がタイムアウトしました。元のリクエストは処理中の可能性があります。結果を確認してください。"
+  ],
+  "原请求结果尚未确认，没有重新生成。请稍后查询。": [
+    "The original result is unconfirmed. Nothing was regenerated. Check again shortly.",
+    "元の結果は未確認です。再生成は行っていません。しばらくしてから確認してください。"
+  ],
+  "请求仍在进行，结果尚不明确。可用“查询结果”继续检查，不会再次生成。": [
+    "The request is still running. Use “Check result” to check again without regenerating.",
+    "リクエストは処理中です。「結果を確認」で再生成せずに状態を確認できます。"
+  ],
+  "图片读取失败。": [
+    "Could not read the image.",
+    "画像を読み込めませんでした。"
+  ],
+  "AI 服务返回 {p0}。": [
+    "The AI service returned status {p0}.",
+    "AI サービスがステータス {p0} を返しました。"
+  ],
+  "未来 1–2 年": [
+    "The next 1–2 years",
+    "これからの 1〜2 年"
+  ],
+  "把今天告诉 AI": [
+    "Reflect on today with AI",
+    "今日のことを AI と振り返る"
+  ],
+  "让家一点点长大": [
+    "Make your home your own",
+    "少しずつ、自分らしい家へ"
+  ],
+  "每一步都算数": [
+    "Every step counts",
+    "一歩ずつ、記録に残す"
+  ],
+  "看见理想生活": [
+    "Picture your ideal life",
+    "理想の暮らしを描く"
+  ],
+  "邻居的家": [
+    "Inspiration",
+    "暮らしのヒント"
+  ],
+  "看看别人的灵感": [
+    "Find inspiration",
+    "暮らしのヒントを探す"
+  ],
+  "记下生活收支": [
+    "Track income and spending",
+    "毎日の収支を記録"
+  ],
+  "当前浏览器无法显示三维房间，请在支持 WebGL 的浏览器中打开。": [
+    "This browser cannot display the 3D room. Open it in a browser that supports WebGL.",
+    "このブラウザーでは 3D の部屋を表示できません。WebGL 対応のブラウザーで開いてください。"
+  ],
+  "可旋转的三维房间": [
+    "Interactive 3D room",
+    "回転できる 3D の部屋"
+  ],
+  "柜门前没有足够空间，请退开或调整附近家具。": [
+    "There is not enough space to open the cabinet. Step back or move nearby furniture.",
+    "扉を開くスペースが足りません。離れるか、近くの家具を移動してください。"
+  ],
+  "请在布置房间中拖入家具。": [
+    "Drag in furniture from Arrange room.",
+    "「部屋を整える」で家具をドラッグしてください。"
+  ],
+  "拖到房间的空位，松手即可放入 · Esc 取消": [
+    "Drag to an empty spot and release to place · Esc to cancel",
+    "空いた場所へドラッグして放すと配置 · Esc でキャンセル"
+  ],
+  "请拖到房间内的空位。": [
+    "Drag to an empty spot in the room.",
+    "部屋の空いた場所へドラッグしてください。"
+  ],
+  "松手放在这里 · Esc 取消": [
+    "Release to place here · Esc to cancel",
+    "放してここに配置 · Esc でキャンセル"
+  ],
+  "房间截图失败。": [
+    "Could not capture the room.",
+    "部屋を撮影できませんでした。"
+  ],
+  "房屋视角": [
+    "Camera view",
+    "視点"
+  ],
+  "拖动画面环顾 · WASD / 方向键行走 · Esc 返回": [
+    "Drag to look around · WASD / arrow keys to walk · Esc to exit",
+    "ドラッグで見回す · WASD / 矢印キーで移動 · Esc で戻る"
+  ],
+  "手指拖动画面环顾 · 方向按钮行走": [
+    "Drag to look around · Use the direction buttons to walk",
+    "指でドラッグして見回す · 方向ボタンで移動"
+  ],
+  "开启二层": [
+    "Add a second floor",
+    "2 階を追加"
+  ],
+  "走向 {p0} 层": [
+    "Going to floor {p0}",
+    "{p0} 階へ移動中"
+  ],
+  "点击使用": [
+    "Click to open",
+    "クリックして開く"
+  ],
+  "起身": [
+    "Stand up",
+    "立ち上がる"
+  ],
+  "目标分析请求无效。": [
+    "The goal analysis request is invalid.",
+    "目標分析のリクエストが無効です。"
+  ],
+  "请选择 1 到 10 个目标进行分析。": [
+    "Select 1 to 10 goals to analyze.",
+    "分析する目標を 1〜10 件選んでください。"
+  ],
+  "目标信息无效。": [
+    "The goal information is invalid.",
+    "目標の情報が無効です。"
+  ],
+  "房间分析请求无效。": [
+    "The room analysis request is invalid.",
+    "部屋の分析リクエストが無効です。"
+  ],
+  "房间分析资料不完整。": [
+    "The room analysis information is incomplete.",
+    "部屋の分析に必要な情報が不足しています。"
+  ],
+  "请选择审美风格和未来感程度。": [
+    "Choose a style and how futuristic it should feel.",
+    "スタイルと未来らしさの度合いを選んでください。"
+  ],
+  "房间分析资料无效。": [
+    "The room analysis information is invalid.",
+    "部屋の分析情報が無効です。"
+  ],
+  "愿景请求无效。": [
+    "The vision request is invalid.",
+    "ビジョンのリクエストが無効です。"
+  ],
+  "愿景内容无效。": [
+    "The vision content is invalid.",
+    "ビジョンの内容が無効です。"
+  ],
+  "请先设定目标，再写下今天已经完成的事情。": [
+    "Set a goal first, then write what you accomplished today.",
+    "先に目標を設定してから、今日できたことを書いてください。"
+  ],
+  "长期目标资料无效。": [
+    "The long-term goal information is invalid.",
+    "長期目標の情報が無効です。"
+  ],
+  "行动更正资料不完整。": [
+    "The action correction information is incomplete.",
+    "行動の修正に必要な情報が不足しています。"
+  ],
+  "原目标资料无效。": [
+    "The original goal information is invalid.",
+    "元の目標の情報が無効です。"
+  ],
+  "OpenAI API 项目余额不足，请先检查项目额度。": [
+    "The OpenAI API project has insufficient credit. Check the project's quota.",
+    "OpenAI API プロジェクトの残高が不足しています。利用枠を確認してください。"
+  ],
+  "OpenAI 密钥或项目权限不可用，请检查本地配置。": [
+    "The OpenAI API key or project permissions are unavailable. Check the local configuration.",
+    "OpenAI API キーまたはプロジェクトの権限を利用できません。ローカル設定を確認してください。"
+  ],
+  "OpenAI 请求速率已达上限，请稍后手动重试。": [
+    "The OpenAI request rate limit was reached. Try again later.",
+    "OpenAI のリクエスト制限に達しました。しばらくしてから再試行してください。"
+  ],
+  "OpenAI 服务暂时不可用，请稍后手动重试。": [
+    "The OpenAI service is temporarily unavailable. Try again later.",
+    "OpenAI サービスを一時的に利用できません。しばらくしてから再試行してください。"
+  ],
+  "AI 请求失败，请稍后手动重试。": [
+    "The AI request failed. Try again later.",
+    "AI リクエストに失敗しました。しばらくしてから再試行してください。"
+  ],
+  "仅允许本地网页调用。": [
+    "This service only accepts requests from the local app.",
+    "このサービスはローカルアプリからのリクエストのみ受け付けます。"
+  ],
+  "同一操作编号的输入已经改变。": [
+    "The input for this operation has changed.",
+    "この操作の入力内容が変更されています。"
+  ],
+  "等待中的 AI 操作太多，请稍后再试。": [
+    "Too many AI requests are waiting. Try again later.",
+    "待機中の AI リクエストが多すぎます。しばらくしてから再試行してください。"
+  ],
+  "尚未配置 OpenAI API 密钥。": [
+    "An OpenAI API key has not been configured.",
+    "OpenAI API キーがまだ設定されていません。"
+  ],
+  "请求无效。": [
+    "The request is invalid.",
+    "リクエストが無効です。"
+  ],
+  "生活规划服务尚未就绪。": [
+    "The life planning service is not ready yet.",
+    "暮らしの計画サービスはまだ利用できません。"
+  ],
+  "每日评估服务尚未就绪。": [
+    "The daily review service is not ready yet.",
+    "日々の評価サービスはまだ利用できません。"
+  ],
+  "行动复评服务尚未就绪。": [
+    "The action reassessment service is not ready yet.",
+    "行動の再評価サービスはまだ利用できません。"
+  ],
+  "本地服务找不到这次操作，结果状态无法确认。": [
+    "The local service cannot find this operation, so its result cannot be confirmed.",
+    "ローカルサービスでこの操作が見つからないため、結果を確認できません。"
+  ],
+  "没有可确认的已完成操作。": [
+    "There is no completed operation to confirm.",
+    "確認できる完了済みの操作がありません。"
+  ],
+  "请求超过大小限制。": [
+    "The request exceeds the size limit.",
+    "リクエストがサイズ制限を超えています。"
+  ],
+  "JSON 格式无效。": [
+    "The JSON format is invalid.",
+    "JSON の形式が無効です。"
+  ],
+  "服务器未能完成此次请求。": [
+    "The server could not complete this request.",
+    "サーバーでこのリクエストを完了できませんでした。"
+  ],
+  "目标建议格式无效。": [
+    "The suggested goals have an invalid format.",
+    "目標の提案の形式が無効です。"
+  ],
+  "目标建议数量与提交目标不一致。": [
+    "The number of suggestions does not match the submitted goals.",
+    "提案の数が送信した目標の数と一致しません。"
+  ],
+  "目标建议关联无效。": [
+    "A goal suggestion has an invalid reference.",
+    "目標の提案の関連付けが無効です。"
+  ],
+  "目标优先级无效。": [
+    "The goal priority is invalid.",
+    "目標の優先順位が無効です。"
+  ],
+  "目标建议理由无效。": [
+    "The explanation for a goal suggestion is invalid.",
+    "目標の提案理由が無効です。"
+  ],
+  "建议行动无效。": [
+    "The suggested action is invalid.",
+    "提案された行動が無効です。"
+  ],
+  "建议行动类型无效。": [
+    "The suggested action type is invalid.",
+    "提案された行動の種類が無効です。"
+  ],
+  "建议积分无效。": [
+    "The suggested points are invalid.",
+    "提案されたポイントが無効です。"
+  ],
+  "目标优先级重复。": [
+    "Goal priorities contain duplicates.",
+    "目標の優先順位が重複しています。"
+  ],
+  "房间分析格式无效。": [
+    "The room analysis has an invalid format.",
+    "部屋の分析結果の形式が無効です。"
+  ],
+  "目标分析没有返回内容。": [
+    "The goal analysis returned no content.",
+    "目標分析の結果が返されませんでした。"
+  ],
+  "房间分析没有返回内容。": [
+    "The room analysis returned no content.",
+    "部屋の分析結果が返されませんでした。"
+  ],
+  "图片生成没有返回可保存的图片。": [
+    "Image generation returned no image that could be saved.",
+    "画像生成で保存できる画像が返されませんでした。"
+  ],
+  "整理达到输出上限，结果未保存。请减少目标后重试。": [
+    "The output limit was reached and the result was not saved. Reduce the number of goals and try again.",
+    "出力上限に達したため、結果は保存されていません。目標を減らして再試行してください。"
+  ],
+  "整理结果未完整返回，暂未保存。请稍后重试。": [
+    "The result was incomplete and has not been saved. Try again later.",
+    "結果が完全に返されなかったため、まだ保存されていません。しばらくしてから再試行してください。"
+  ],
+  "整理尚未完成，暂未保存。": [
+    "Processing has not finished and the result has not been saved.",
+    "整理が完了していないため、まだ保存されていません。"
+  ],
+  "整理结果无法读取，暂未保存。请重试。": [
+    "The result could not be read and has not been saved. Please try again.",
+    "結果を読み込めなかったため、まだ保存されていません。再試行してください。"
+  ],
+  "愿景输出预算至少需要 1024 tokens。": [
+    "The vision output budget must be at least 1,024 tokens.",
+    "ビジョンの出力上限は 1,024 トークン以上に設定してください。"
+  ],
+  "复评改变了原目标或返回多条行动，请重试。": [
+    "The reassessment changed the original goal or returned multiple actions. Please try again.",
+    "再評価で元の目標が変更されたか、複数の行動が返されました。再試行してください。"
+  ],
+  "墙面": [
+    "Wall",
+    "壁面"
+  ],
+  "沿墙位置 · 米": [
+    "Position along wall · m",
+    "壁に沿った位置 · m"
+  ],
+  "挂到本层": [
+    "Hang on this floor",
+    "この階に掛ける"
+  ],
+  "功能挂件贴墙摆放，不占用地面。": [
+    "Wall tools hang on the wall and leave the floor free.",
+    "壁掛けツールは床のスペースを使いません。"
+  ],
+  "今日手记板": [
+    "Daily journal board",
+    "今日の日記ボード"
+  ],
+  "家具商店挂牌": [
+    "Furniture shop sign",
+    "家具店の看板"
+  ],
+  "章节档案袋": [
+    "Chapter file pocket",
+    "章のファイルポケット"
+  ],
+  "时光相册墙": [
+    "Photo wall",
+    "思い出のフォトウォール"
+  ],
+  "零钱包挂袋": [
+    "Wallet wall pocket",
+    "お財布の壁掛けポケット"
+  ],
+  "功能挂件的位置、楼层或朝向无效。": [
+    "The wall shortcut position, floor, or orientation is invalid.",
+    "機能パネルの位置・階・向きが無効です。"
+  ],
+  "拖动功能挂件可自动贴墙，或用画墙工具划分房间。": [
+    "Drag a wall shortcut to snap it to a wall, or draw walls to divide the room.",
+    "機能パネルをドラッグすると壁に吸着します。壁ツールで部屋を区切ることもできます。"
+  ],
+  "拖动功能挂件可自动贴墙；选中后可换墙或沿墙微调。": [
+    "Drag wall shortcuts to snap to a wall. Select one to change walls or adjust its position.",
+    "機能パネルはドラッグで壁に吸着します。選択すると壁の変更や位置の微調整ができます。"
+  ],
+  "拖到另一面墙可换墙，松开保存；Esc 取消。": [
+    "Drag to another wall to move it there. Release to save; Esc cancels.",
+    "別の壁へドラッグして移動できます。離すと保存、Escで取り消します。"
+  ],
+  "{p0} · {p1} · 壁挂": [
+    "{p0} · {p1} · Wall-mounted",
+    "{p0} · {p1} · 壁掛け"
+  ],
+  "功能挂件": [
+    "Wall shortcuts",
+    "機能パネル"
+  ],
+  "所在墙面": [
+    "Wall",
+    "設置する壁"
+  ],
+  "沿墙移动": [
+    "Move along wall",
+    "壁に沿って移動"
+  ],
+  "沿墙向{p0}移动 {p1} 米": [
+    "Move {p0} along the wall by {p1} m",
+    "壁に沿って{p0}へ {p1} m 移動"
+  ],
+  "沿墙位置 {p0} m": [
+    "Position along wall: {p0} m",
+    "壁に沿った位置：{p0} m"
+  ],
+  "功能挂件挂在墙上，不占用地面。可按 0.1 或 0.5 米沿墙调整。": [
+    "Wall shortcuts keep the floor clear. Adjust them along the wall in 0.1 or 0.5 m steps.",
+    "機能パネルは壁掛けなので床を占有しません。0.1 mまたは0.5 mずつ壁に沿って調整できます。"
+  ],
+  "家里的功能挂件": [
+    "Your wall shortcuts",
+    "家の機能パネル"
+  ],
+  "可换墙或沿墙移动": [
+    "Change walls or move along them",
+    "壁の変更・壁に沿った移動ができます"
+  ],
+  "{p0}F · {p1}": [
+    "{p0}F · {p1}",
+    "{p0}F · {p1}"
+  ],
+  "放到墙上": [
+    "Place on wall",
+    "壁に配置"
+  ],
+  "重新放置": [
+    "Reposition",
+    "配置し直す"
+  ],
+  "取消放置": [
+    "Cancel placement",
+    "配置をキャンセル"
+  ],
+  "正在选择墙面位置": [
+    "Choose a position on the wall",
+    "壁の位置を選択中"
+  ],
+  "移动鼠标预览，点击墙面放置；拖动画面转向，Esc 取消。": [
+    "Move the pointer to preview and click a wall to place. Drag to rotate; Esc cancels.",
+    "カーソルでプレビューし、壁をクリックして配置します。ドラッグで視点を回転、Escでキャンセル。"
+  ],
+  "点击当前楼层可见的墙面，避开窗户和遮挡。": [
+    "Click a visible wall on this floor, clear of windows and obstructions.",
+    "現在の階の見える壁をクリックしてください。窓や障害物を避けてください。"
+  ],
+  "点击放在这里 · Esc 取消": [
+    "Click to place here · Esc to cancel",
+    "クリックでここに配置 · Escでキャンセル"
+  ],
+  "挂件中心离地 1.65 米，可沿墙选择具体位置。": [
+    "Wall pieces are centered 1.65 m above the floor. Choose their position along the wall.",
+    "壁掛けの中心は床から1.65 mです。壁に沿って配置位置を選べます。"
+  ],
+  "三维场景尚未准备好，请稍后重试或使用平面图。": [
+    "The 3D scene is not ready. Try again shortly or use the floor plan.",
+    "3Dシーンの準備中です。少し待って再試行するか、平面図をご利用ください。"
+  ],
+  "请沿所选墙面放置挂件，并与墙角保留空间。": [
+    "Place the piece along the selected wall, leaving space at the corners.",
+    "選択した壁に沿って配置し、壁の角から間隔を空けてください。"
+  ],
+  "这里有窗户，请沿墙移动挂件。": [
+    "There is a window here. Move the piece along the wall.",
+    "ここには窓があります。壁に沿って位置をずらしてください。"
+  ],
+  "这里已有其他功能挂件，请沿墙移动。": [
+    "Another wall piece is here. Move along the wall.",
+    "ここには別の機能パネルがあります。壁に沿って位置をずらしてください。"
+  ],
+  "这里与隔墙或门洞冲突，请换个位置。": [
+    "This position overlaps a partition or doorway. Choose another spot.",
+    "間仕切りや出入り口に重なります。別の位置を選んでください。"
+  ],
+  "中心离地 · 米": [
+    "Center height · m",
+    "中心の高さ · m"
+  ],
+  "点击墙面选择位置和高度。": [
+    "Click a wall to choose the position and height.",
+    "壁をクリックして位置と高さを選んでください。"
+  ],
+  "挂件中心高度须为 {p0}～{p1} 米。": [
+    "The wall piece center must be between {p0} and {p1} m high.",
+    "壁掛けの中心の高さは{p0}～{p1} mにしてください。"
+  ]
+}

@@ -1,0 +1,68 @@
+.furnish-inventory .furnish-drag-card,
+.furnish-inventory .furnish-surface-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 7px 8px 9px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.furnish-inventory .furnish-drag-card { cursor: grab; touch-action: none; }
+.furnish-inventory .furnish-drag-card:active { cursor: grabbing; }
+.furnish-inventory .furnish-drag-card:disabled { cursor: wait; opacity: .65; }
+.furnish-item-picture { display: block; height: 70px; pointer-events: none; background: #fff3d150; border-bottom: 1px solid #cba46155; }
+.furnish-item-picture canvas { width: 100%; height: 70px; object-fit: contain; image-rendering: pixelated; display: block; }
+.furnish-inventory .furnish-drag-hint { font-size: 9px; color: #728444; text-align: right; }
+.furnish-inventory .furnish-surface-card .furnish-drag-hint { color: #a07c47; }
+.furnish-inventory strong { line-height: 1.5; }
+.room-panel--dragging { opacity: .12; pointer-events: none; }
+.home-game--dragging, .home-game--dragging * { cursor: grabbing !important; }
+.home-game--dragging .game-toast { opacity: 0; pointer-events: none; }
+.home-game--dragging .room-status,
+.home-game--dragging .room-scene-heading,
+.home-game--dragging .room-diy-note,
+.home-game--dragging .room-view-tools,
+.home-game--dragging .game-floors { pointer-events: none; opacity: .28; }
+.furniture-drag-cursor {
+  position: fixed;
+  z-index: 90;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 200px;
+  padding: 8px 14px;
+  background: #fff0ccf5;
+  color: #805a32;
+  border: 2px solid #a47943;
+  border-radius: 5px;
+  box-shadow: inset 0 2px #fff9dd, 0 3px #73502c70, 0 5px 18px #53311d30;
+}
+.furniture-drag-cursor strong { font-size: 12px; }
+.furniture-drag-cursor > span { font-size: 11px; text-align: center; line-height: 1.5; }
+.furniture-drag-cursor small { font-size: 8px; opacity: .65; }
+.furniture-drag-cursor > canvas { width: 75px; height: 46px; image-rendering: pixelated; }
+.furniture-drag-cursor[data-valid="true"] { background: #edf2ccf5; border-color: #5e843c; color: #4c6c2d; }
+.furniture-drag-cursor[data-inside="true"][data-valid="false"] { background: #ffe4c9f5; border-color: #b36a46; color: #9f5031; }
+.room-placement-feedback { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none; padding: 9px 15px; font-size: 12px; text-align: center; background: #fff0cced; border: 2px solid #a47943; border-radius: 4px; color: #805a32; box-shadow: 0 3px #73502c50; }
+.room-placement-feedback.is-valid { color: #4c6c2d; border-color: #5e843c; background: #edf2ccf5; }
+.room-placement-feedback.is-invalid { color: #9f5031; border-color: #b36a46; background: #ffe4c9f5; }
+.home-game--dragging .room-placement-feedback { display: none; }
+@media (max-width: 760px) {
+  .furnish-inventory { gap: 9px; }
+  .furnish-item-picture, .furnish-item-picture canvas { height: 60px; }
+  .furniture-drag-cursor { max-width: 170px; padding: 7px 10px; }
+  .furniture-drag-cursor small { display: none; }
+  .room-panel--dragging { opacity: 0; }
+  .room-placement-feedback { bottom: 14px; width: max-content; max-width: 85%; font-size: 10px; }
+  .room-scene-note { max-width: calc(100% - 20px); white-space: normal; text-align: center; justify-content: center; }
+}
+
+.furnish-item-picture .furniture-model-preview { width: 100%; height: 70px; object-fit: contain; }
+.furniture-drag-cursor > .furniture-model-preview { width: 75px; height: 46px; }
+@media (max-width: 760px) { .furnish-item-picture .furniture-model-preview { height: 60px; } }

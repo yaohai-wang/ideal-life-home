@@ -1,0 +1,59 @@
+/* Keep the room and each action readable; secondary explanations are optional. */
+.home-game .room-panel__header { min-height: 72px; padding-top: 14px; padding-bottom: 14px; }
+.home-game .room-panel__header h2 { margin: 0; }
+.home-game .room-panel--minimized { height: 74px; }
+.home-game .room-progress > small { margin-top: 9px; }
+.home-game .room-vision-hint strong { margin: 8px 0 0; }
+.home-game .room-scene-note { width: max-content; max-width: calc(100% - 32px); }
+.home-game .game-footer__caption { margin-bottom: 11px; }
+.home-game .game-footer__caption > span:last-child { margin-left: 0; font-size: 10px; }
+.home-game .game-toolbar > button { padding-top: 12px; }
+.home-game .panel-intro { font-size: 13px; line-height: 1.8; margin-bottom: 20px; color: #826444; }
+.home-game .vision-horizon button { padding: 13px 18px; }
+.home-game .home-field { line-height: 1.7; }
+.home-game .home-field textarea { font-size: 13px; line-height: 1.85; }
+.home-game .home-field textarea::placeholder { color: #9c8b71; }
+.home-game .vision-goals h3, .home-game .journal-records h3 { margin-bottom: 7px; }
+.home-game .home-shop-item > div:last-child { display: flex; flex-direction: column; }
+.home-game .home-shop-item .shop-item-price { margin-top: auto; padding-top: 13px; }
+.home-game .furnish-drag-hint { font-size: 14px; min-width: 24px; text-align: center; }
+.home-game .room-panel--furnish .home-empty { padding: 12px 8px 20px; }
+.home-game .room-panel--furnish .furnish-shape { margin-top: 14px; padding-top: 10px; }
+.quiet-details { color: #846a4b; font-size: 12px; line-height: 1.8; margin-top: 9px; }
+.quiet-details > summary { cursor: pointer; width: fit-content; max-width: 100%; padding: 4px 0; color: #786445; }
+.quiet-details > summary:focus-visible, .settings-guide > summary:focus-visible { outline: 2px solid #6c875b; outline-offset: 3px; border-radius: 3px; }
+.quiet-details > p { margin: 7px 0 3px; font-size: 12px; line-height: 1.9; color: #81694d; }
+.home-game .vision-goals .quiet-details, .home-game .journal-records .quiet-details { margin-top: 4px; font-size: 11px; }
+.home-game .vision-goals .quiet-details p, .home-game .journal-records .quiet-details p { margin: 5px 0; font-size: 12px; }
+.first-use-tip { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 13px 15px; margin: 16px 0; border: 1px solid #dcc79e; border-radius: 7px; background: #f5edd8; color: #846948; }
+.first-use-tip > div { min-width: 0; }
+.first-use-tip p { margin: 0; font-size: 12px; line-height: 1.8; }
+.first-use-tip .quiet-details { margin-top: 3px; }
+.first-use-tip .icon-button { width: 30px; height: 30px; border: 0; background: transparent; color: #9c825e; border-radius: 4px; }
+.first-use-tip .icon-button:hover { background: #e9d9bb; }
+.home-game .first-use-tip .icon-button svg { width: 16px; height: 16px; }
+.home-game .settings-guide > summary { cursor: pointer; font-size: 15px; color: #715537; line-height: 1.8; }
+.home-game .settings-guide[open] > summary { margin-bottom: 15px; }
+.home-game .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.home-game .settings-grid > * { min-width: 0; }
+.home-game .settings-card { padding: 18px 20px; border-radius: 7px; }
+.home-game .settings-card h2 { margin: 0 0 10px; font-family: var(--font-body); font-size: 18px; }
+.home-game .settings-card > p { font-size: 13px; line-height: 1.8; }
+.home-game .settings-file { position: relative; display: block; width: fit-content; padding: 12px 15px; font-size: 12px; cursor: pointer; }
+.home-game .settings-file input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip-path: inset(50%); }
+.home-game .settings-file:focus-within { outline: 2px solid #6c875b; outline-offset: 3px; }
+.home-game .restore-preview dd { overflow-wrap: anywhere; min-width: 0; }
+.home-game .settings-guide .model-routing { margin: 12px 0; }
+.home-game .settings-guide .model-routing strong { overflow-wrap: anywhere; }
+.home-game .archive-heading { margin-top: 0; }
+.home-game .future-heading { justify-content: flex-end; margin: 14px 0; }
+.home-game .pocket-wallet__entry-heading p { font-size: 12px; }
+.home-game .pocket-wallet__savings-head > strong small { font-size: 11px; }
+@media (max-width: 760px) {
+  .home-game .room-panel__header { min-height: 70px; padding-top: 13px; padding-bottom: 13px; }
+  .home-game .room-panel--minimized { height: 72px; }
+  .home-game .panel-intro { font-size: 12px; }
+  .home-game .room-scene-note { font-size: 9px; }
+  .home-game .first-use-tip { padding: 11px 12px; }
+  .home-game .first-use-tip .icon-button { width: 34px; height: 34px; }
+}

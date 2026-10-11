@@ -1,0 +1,260 @@
+/* One visual vocabulary for the cottage, its tools and every nested window.
+   Layout, hit areas and the readable Chinese body font stay with each feature. */
+:root {
+  --pixel-oak: #80512f;
+  --pixel-oak-dark: #563820;
+  --pixel-honey: #efd092;
+  --pixel-parchment: #fff1ce;
+  --pixel-paper: #fff7df;
+  --pixel-moss: #688746;
+  --pixel-moss-dark: #465c30;
+  --pixel-button-moss: #5d773e;
+  --pixel-ink: #553a25;
+  --pixel-muted: #886845;
+  --pixel-line: #b1844e;
+  --pixel-shadow: #b38a52;
+  --pixel-highlight: #fff9df;
+  --pixel-leaf-paper: #e8e9bc;
+  --pixel-danger: #a95938;
+}
+:is(.home-game, .app-shell, .onboarding-shell) {
+  --ink: var(--pixel-ink);
+  --primary: var(--pixel-moss-dark);
+  --canvas: var(--pixel-parchment);
+  --surface: var(--pixel-paper);
+  --line: var(--pixel-line);
+  --muted: var(--pixel-muted);
+  --success: var(--pixel-moss-dark);
+  --danger: var(--pixel-danger);
+  --focus: var(--pixel-moss-dark);
+  --radius-default: 1px;
+  --radius-small: 1px;
+  --radius-card: 1px;
+  color: var(--pixel-ink);
+  scrollbar-color: var(--pixel-oak) var(--pixel-honey);
+}
+
+/* Timber frames have a lit top edge and a solid cast shadow, never a glow. */
+.home-game :is(.game-wallet, .room-status__day, .room-progress, .room-vision-hint, .room-view-tools, .game-toolbar) {
+  border-color: var(--pixel-oak);
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 2px var(--pixel-highlight), inset 0 0 0 4px #c49a5c, 3px 4px 0 var(--pixel-oak-dark);
+}
+.home-game :is(.room-status__day, .room-progress, .room-view-tools) {
+  background: linear-gradient(0deg, #e6c384 0 4px, var(--pixel-honey) 4px calc(100% - 4px), #ffe7b1 calc(100% - 4px));
+}
+.home-game .room-vision-hint {
+  background: var(--pixel-leaf-paper);
+  border-color: var(--pixel-moss-dark);
+  box-shadow: inset 0 0 0 2px #f7f2d0, inset 0 0 0 4px #b6bc7a, 3px 4px 0 var(--pixel-moss-dark);
+}
+.home-game .game-wallet { background: #b27b41; }
+.home-game .game-wallet > span:nth-child(2) { box-shadow: inset 2px 2px var(--pixel-oak-dark); }
+.home-game .game-toolbar {
+  background: repeating-linear-gradient(0deg, #ac743d 0 10px, #966333 10px 12px, #b57d43 12px 28px);
+  box-shadow: inset 0 3px #f4ce8f, inset 0 -3px #9a6435, 3px 5px 0 var(--pixel-oak-dark);
+}
+.home-game :is(.game-brand__icon, .game-wallet button, .day-sun, .game-toolbar button, .game-floors button, .room-view-tools button, .room-return, .room-walk-pad .icon-button) {
+  border-radius: 1px;
+  box-shadow: inset 0 2px #fff3cc, inset 0 -2px #cc9c5d, 2px 2px 0 var(--pixel-oak-dark);
+}
+.home-game .game-toolbar button {
+  background: var(--pixel-honey);
+  color: var(--pixel-ink);
+  border-color: var(--pixel-oak);
+}
+.home-game .game-toolbar button:hover { background: #ffe2a4; transform: none; }
+.home-game :is(.game-toolbar button[aria-current="page"], .game-floors button[aria-pressed="true"]) {
+  color: var(--pixel-paper);
+  background: var(--pixel-button-moss);
+  border-color: var(--pixel-moss-dark);
+  box-shadow: inset 0 2px #a2b969, inset 0 -2px #54733b, 2px 2px 0 var(--pixel-moss-dark);
+}
+.home-game :is(.game-wallet__coin, .pocket-wallet__coin) {
+  border-radius: 0;
+  clip-path: polygon(20% 0, 80% 0, 80% 10%, 90% 10%, 90% 20%, 100% 20%, 100% 80%, 90% 80%, 90% 90%, 80% 90%, 80% 100%, 20% 100%, 20% 90%, 10% 90%, 10% 80%, 0 80%, 0 20%, 10% 20%, 10% 10%, 20% 10%);
+  transform: none;
+}
+.home-game :is(.room-pin, .room-diy-note, .room-placement-feedback, .game-toast, .furniture-drag-cursor, .stair-sign) {
+  border-radius: 1px;
+  box-shadow: inset 0 2px var(--pixel-highlight), 2px 3px 0 var(--pixel-oak-dark);
+}
+.home-game .room-pin { background: var(--pixel-parchment); border-color: var(--pixel-oak); color: var(--pixel-ink); }
+.home-game .room-pin:hover { background: var(--pixel-paper); box-shadow: inset 0 2px white, 2px 3px var(--pixel-oak-dark); }
+.home-game .room-pin__icon { border-radius: 0; }
+.home-game .room-diy-note { transform: none; background: var(--pixel-parchment); }
+.home-game :is(.room-scene-note, .journal-check, .shop-welcome > span, .furniture-art > small, .game-toast .icon-button) { border-radius: 1px; }
+.home-game .green-dot { border-radius: 0; box-shadow: 2px 2px #b5b981; }
+
+/* All full-size and nested windows use the same wood header and paper body. */
+:is(.home-game, .app-shell) :is(.room-panel, .chapter-wizard, .gallery-detail, .leave-dialog, .shop-drawer),
+.onboarding-shell__card {
+  border: 3px solid var(--pixel-oak);
+  border-radius: 1px;
+  background: var(--pixel-parchment);
+  box-shadow: inset 0 0 0 2px var(--pixel-highlight), 5px 6px 0 #56382080;
+}
+.home-game :is(.room-panel-backdrop, .gallery-backdrop, .wizard-backdrop) {
+  background: #49331f66;
+  backdrop-filter: none;
+}
+.home-game .room-panel__header,
+.home-game .chapter-wizard > header,
+.home-game .gallery-detail > header {
+  border-bottom: 3px solid var(--pixel-oak);
+  background: repeating-linear-gradient(0deg, #b17a40 0 11px, #a36c37 11px 13px, #bc864a 13px 32px);
+  box-shadow: inset 0 3px #edc98d, inset 0 -2px #dca768;
+}
+.home-game :is(.room-panel__header h2, .chapter-wizard > header h2, .gallery-detail > header h2) {
+  color: var(--pixel-paper);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-shadow: 2px 2px var(--pixel-oak-dark);
+}
+.home-game :is(.chapter-wizard > header .eyebrow, .gallery-detail > header .eyebrow) { color: #f1d79f; }
+.home-game .room-panel__body {
+  background-color: var(--pixel-parchment);
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, #aa7d350b 31px 32px);
+}
+.home-game .room-panel__actions .icon-button,
+.home-game .gallery-detail > header > button,
+.home-game .chapter-wizard > header > button {
+  border-radius: 1px;
+  border: 2px solid var(--pixel-oak);
+  background: var(--pixel-honey);
+  color: var(--pixel-oak-dark);
+  box-shadow: inset 0 2px var(--pixel-highlight), inset 0 -2px #c49758, 2px 2px var(--pixel-oak-dark);
+}
+
+/* The shop collection plaque and its small purchase controls use the same frame. */
+.home-game .cottage-collection-note {
+  border-color: var(--pixel-oak);
+  border-radius: 1px;
+  background: var(--pixel-parchment);
+  box-shadow: inset 0 0 0 1px var(--pixel-oak), inset 0 3px var(--pixel-highlight), 3px 3px var(--pixel-shadow);
+}
+.home-game .cottage-collection-note strong { color: var(--pixel-ink); }
+.home-game .cottage-collection-note span { color: var(--pixel-muted); }
+.home-game .cottage-collection-note a { color: var(--pixel-moss-dark); }
+.home-game .shop-item-price button {
+  border-color: var(--pixel-moss-dark);
+  border-radius: 1px;
+  color: var(--pixel-paper);
+  background: var(--pixel-button-moss);
+  box-shadow: inset 0 0 0 1px var(--pixel-moss-dark), inset 0 3px #a5bc73, 2px 2px var(--pixel-moss-dark);
+}
+.home-game .shop-item-price button:hover:not(:disabled) { background: #58743b; }
+.home-game .shop-item-price button:disabled {
+  border-color: #b89b6a;
+  color: #8e7855;
+  background: #e7d7b5;
+  box-shadow: inset 0 2px #f4e8c7;
+}
+
+/* Shared interactive surfaces, with unchanged control sizes and hit areas. */
+.home-game :is(.home-button, .button, .settings-file, .home-filters button, .vision-horizon button, .future-versions button, .planning-tabs button, .shop-filters button, .furniture-tabs button),
+.app-shell :is(.button, .settings-file) {
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--pixel-oak);
+  border-radius: 1px;
+  color: var(--pixel-ink);
+  background: var(--pixel-honey);
+  box-shadow: inset 0 2px var(--pixel-highlight), inset 0 -2px #cfaa6c, 2px 2px var(--pixel-oak-dark);
+}
+.home-game :is(.home-button, .button, .home-filters button, .vision-horizon button, .future-versions button):hover:not(:disabled) { filter: none; background-color: #ffe0a1; }
+.home-game :is(.home-button--primary, .button--primary, .home-filters button[aria-pressed="true"], .vision-horizon button[aria-pressed="true"], .future-versions button[aria-pressed="true"], .planning-tabs button[aria-selected="true"]),
+.app-shell .button--primary {
+  color: var(--pixel-paper);
+  background: var(--pixel-button-moss);
+  border-color: var(--pixel-moss-dark);
+  box-shadow: inset 0 2px #a5bc73, inset 0 -2px #55713c, 2px 2px var(--pixel-moss-dark);
+}
+.home-game :is(.home-button--primary, .button--primary):hover:not(:disabled) { background: #58743b; }
+.home-game .vision-horizon button[aria-pressed="true"] small { color: #e8edc3; }
+.home-game :is(.home-button, .button, .home-filters button):active:not(:disabled) { box-shadow: inset 2px 2px #80512f45; }
+.home-game :is(.home-button--danger, .button--danger) { color: #fff0d4; background: var(--pixel-danger); border-color: #773a29; }
+.home-game :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select),
+.app-shell :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) {
+  border: 2px solid var(--pixel-line);
+  border-radius: 1px;
+  color: var(--pixel-ink);
+  background: var(--pixel-paper);
+  box-shadow: inset 2px 2px #e6d3a6;
+  accent-color: var(--pixel-moss);
+}
+.home-game :is(input, textarea)::placeholder { color: #9d815c; }
+.home-game :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--pixel-moss); }
+.home-game :focus-visible { outline: 2px solid var(--pixel-moss-dark); outline-offset: 3px; }
+.home-game .room-panel__body::-webkit-scrollbar-thumb { border-radius: 0; background: var(--pixel-oak); border-color: var(--pixel-honey); }
+.home-game .room-panel__body::-webkit-scrollbar-track { background: var(--pixel-honey); }
+
+/* A sheet of paper, a wooden card, or a leaf-colored status note: no white/teal islands. */
+.home-game :is(.home-shop-item, .furnish-inventory button, .settings-card, .archive-stats > div, .archive-chapter, .archive-detail, .gallery-card, .future-card, .future-controls, .future-empty, .gallery-empty, .planning-panel, .goal-card, .planning-ai, .planning-ai__results article, .side-card, .stage-panel, .gallery-analysis, .future-story, .future-reflection) {
+  border: 2px solid var(--pixel-line);
+  border-radius: 1px;
+  color: var(--pixel-ink);
+  background-color: var(--pixel-paper);
+  box-shadow: inset 0 2px #fffcdf, 3px 3px 0 #c9aa71;
+}
+.home-game :is(.home-shop-item, .gallery-card):hover { border-color: var(--pixel-oak); box-shadow: inset 0 2px #fffcdf, 3px 3px var(--pixel-oak); }
+.home-game :is(.furniture-art, .archive-photo, .archive-image-fallback, .gallery-image-fallback, .future-image-fallback, .future-image, .future-placeholder) {
+  background: repeating-linear-gradient(0deg, #e6d3a5 0 15px, #d5bd8f 15px 16px, #e6d3a5 16px 31px, #ddc596 31px 32px);
+  border-radius: 0;
+}
+.home-game .furniture-art > small { color: var(--pixel-moss-dark); background: var(--pixel-leaf-paper); border-color: #8fa162; }
+.home-game :is(.starter-note, .future-capture, .first-use-tip, .journal-setup, .operation-recovery, .gallery-intro, .future-notice, .space-notice, .vision-result, .future-result-note, .room-finished) {
+  border-width: 2px;
+  border-color: #9ca56b;
+  border-radius: 1px;
+  background: var(--pixel-leaf-paper);
+  color: var(--pixel-moss-dark);
+  box-shadow: inset 0 2px #f8f5d3, 2px 2px #b3b681;
+}
+.home-game :is(.space-error, .game-toast--error) { border: 2px solid #b47b52; border-radius: 1px; color: #8d4b2e; background: #f7dfb3; }
+.home-game :is(.archive-chapter--active, .furnish-inventory button[aria-pressed="true"]) { border-color: var(--pixel-moss-dark); background: var(--pixel-leaf-paper); box-shadow: inset 4px 0 var(--pixel-moss), 2px 2px #a7ac78; }
+.home-game :is(.settings-card h2, .archive-chapter strong, .archive-detail__head h2, .archive-section h3, .gallery-card h2, .gallery-analysis h3, .future-card h2, .future-side h2, .wizard-body h3, .vision-result h3, .journal-date strong) { font-family: var(--font-body); font-weight: 700; color: var(--pixel-ink); }
+.home-game :is(.model-routing > div, .wizard-summary span, .wizard-options label, .direction-options label) { border: 2px solid #c3a574; border-radius: 1px; background: #f8e7be; box-shadow: none; }
+.home-game :is(.future-tags span, .gallery-tags span, .gallery-card__tags span, .wizard-step, .future-status, .badge) { border: 1px solid var(--pixel-line); border-radius: 0; color: var(--pixel-muted); background: #f4dfb2; box-shadow: none; }
+.home-game .wizard-step.wizard-step--active { background: var(--pixel-button-moss); color: var(--pixel-paper); border-color: var(--pixel-moss-dark); }
+.home-game :is(.gallery-detail figcaption, .future-pair figcaption) { background: #efd9aa; color: var(--pixel-ink); border-top: 2px solid var(--pixel-line); }
+.home-game .gallery-card__body { background: var(--pixel-paper); }
+.home-game .journal-check { border: 1px solid var(--pixel-line); background: var(--pixel-honey); color: var(--pixel-oak); }
+.home-game .journal-check--goal { border-color: #879b60; background: var(--pixel-leaf-paper); color: var(--pixel-moss-dark); }
+.home-game .home-empty { color: var(--pixel-muted); }
+
+/* The purse uses the same pixel inventory and segmented progress language. */
+.home-game .pocket-wallet { --pw-ink: var(--pixel-ink); --pw-muted: var(--pixel-muted); --pw-line: var(--pixel-line); }
+.home-game .pocket-wallet__balance { border-color: var(--pixel-oak); border-radius: 1px; background: var(--pixel-honey); box-shadow: inset 0 0 0 2px #ffeab6, 3px 4px var(--pixel-oak-dark); }
+.home-game :is(.pocket-wallet__savings, .pocket-wallet__entry-form) { border: 2px solid var(--pixel-line); border-radius: 1px; background: var(--pixel-paper); box-shadow: 3px 3px #c9aa71; }
+.home-game :is(.pocket-wallet__wish, .pocket-wallet__toggle, .pocket-wallet__filters button, .pocket-wallet__entry-icon, .pocket-wallet__notice, .pocket-wallet__delete-confirm button) { border-radius: 1px; }
+.home-game .pocket-wallet__toggle { border: 2px solid var(--pixel-line); background: #dec48e; }
+.home-game .pocket-wallet__toggle button { border-radius: 0; }
+.home-game .pocket-wallet__toggle button[aria-pressed="true"] { background: var(--pixel-button-moss); color: var(--pixel-paper); box-shadow: inset 0 2px #a6be75, 2px 2px var(--pixel-moss-dark); }
+.home-game .pocket-wallet .pocket-wallet__primary { border: 2px solid var(--pixel-moss-dark); border-radius: 1px; background: var(--pixel-button-moss); box-shadow: inset 0 2px #a4bb72, 2px 2px var(--pixel-moss-dark); }
+.home-game .pocket-wallet__progress, .home-game .room-progress__bar { border-radius: 0; border-color: var(--pixel-oak); background: #c5a474; box-shadow: inset 2px 2px #967244; }
+.home-game .pocket-wallet__progress > span, .home-game .room-progress__bar i { border-radius: 0; background: repeating-linear-gradient(90deg, #799c49 0 10px, #a2ba6c 10px 12px); box-shadow: inset 0 2px #b6cf7d; }
+.home-game .pocket-wallet__filters button[aria-pressed="true"] { border-color: var(--pixel-oak); background: var(--pixel-honey); color: var(--pixel-ink); box-shadow: 1px 2px #b48e52; }
+.home-game .pocket-wallet__notice { background: var(--pixel-leaf-paper); border-color: #93a066; color: var(--pixel-moss-dark); }
+.home-game .pocket-wallet__notice--error { background: #f7dfb3; border-color: #b47b52; color: #8d4b2e; }
+
+/* Retained legacy pages inherit the same language when reached directly. */
+.app-shell :is(.nav-link, .room-nav a, .room-floor-tabs button, .side-card, .room-card, .goal-card, .stage-panel, .shop-item, .shop-filters button, .inventory-item, .room-shape-fields select),
+.onboarding-shell :is(button, input, textarea, select, .onboarding-shell__card) { border-radius: 1px; }
+.app-shell .room-canvas { box-shadow: 3px 5px var(--pixel-oak-dark); }
+.home-game .control-icon { shape-rendering: crispEdges; }
+
+/* Entrance and loading screens belong to the same house as the editor. */
+.welcome :is(.welcome__header, .welcome__brand > svg, .welcome__entry-note, .welcome__journey-caption, .welcome__enter, .welcome__skip, .welcome__asset-error) {
+  border-radius: 1px;
+  border-color: var(--pixel-oak);
+  box-shadow: inset 0 2px var(--pixel-highlight), 3px 3px var(--pixel-oak-dark);
+}
+.welcome :is(.welcome__header, .welcome__journey-caption, .welcome__skip, .welcome__asset-error) { background: var(--pixel-parchment); color: var(--pixel-ink); }
+.welcome .welcome__enter { background: var(--pixel-honey); color: var(--pixel-ink); }
+.welcome .welcome__enter:hover:not(:disabled) { background: #ffe0a1; box-shadow: inset 0 2px var(--pixel-highlight), 3px 3px var(--pixel-oak-dark); transform: none; }
+.boot-loading, .boot-error { color: var(--pixel-ink); background: var(--pixel-parchment); }
+.home-game .room-panel-backdrop:has(+ .room-panel--furnish) { background: transparent; }
+@media (forced-colors: active) {
+  .home-game :is(button, input, textarea, select) { forced-color-adjust: auto; }
+}

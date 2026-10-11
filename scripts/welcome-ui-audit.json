@@ -1,0 +1,12 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["src/features/welcome"],
+  "locale": "zh-CN",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": ["Scrollbar"],
+  "ownership": { "Select/Listbox": "native", "Date": "native" },
+  "evidence": {
+    "entryFullFlow": "tests/e2e/p8-welcome-gallery.spec.ts",
+    "timeline": "tests/welcome-scene.test.ts"
+  }
+}

@@ -1,0 +1,201 @@
+/* Pixel-cut timber, honey tiles and parchment match the room interface. */
+.house-edit-tabs { display:flex; padding:5px; gap:5px; background:#ad773f; border:2px solid #80512f; border-radius:1px; margin-bottom:18px; box-shadow:inset 0 2px #e5b972,0 3px #bf9458; }
+.house-edit-tabs button { flex:1; min-height:38px; border:2px solid #9f713e; border-radius:0; background:#e4bd78; color:#79512e; font-size:12px; font-weight:700; cursor:pointer; box-shadow:inset 0 2px #f7dca0,inset 0 -2px #c69954; }
+.house-edit-tabs button[aria-selected="true"] { color:#fff1ce; background:#5d773e; border-color:#465c30; box-shadow:inset 0 2px #a6be73,inset 0 -2px #465c30; text-shadow:1px 1px #465c30; }
+.home-game .room-panel--house-plan:not(.room-panel--minimized) { width:min(550px,calc(100vw - 36px)); top:24px; bottom:24px; }
+.house-planner { --plan-green:#688746; --plan-ink:#553a25; color:var(--plan-ink); }
+.house-plan-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.house-eyebrow { color:#886845; font-size:10px; letter-spacing:.06em; }
+.house-plan-heading h3 { margin:8px 0 0; color:#684525; font-size:20px; letter-spacing:.025em; font-weight:800; text-shadow:1px 1px #fff9dc; }
+.house-area { display:grid; text-align:right; gap:3px; padding:8px 11px; border:2px solid #80512f; background:#82562f; color:#fff1c6; box-shadow:inset 0 2px #b68548,2px 2px #d7b270; }
+.house-area strong { font-family:var(--font-utility); font-size:24px; font-weight:800; line-height:1; text-shadow:2px 2px #563820; }
+.house-area span { font-size:9px; color:#f1d198; }
+.house-plan-floors { display:flex; gap:7px; overflow-x:auto; padding:1px 2px 13px; }
+.house-plan-floors button { border:2px solid #9a6c38; padding:7px 9px; background:#f2d596; color:#80512f; border-radius:0; white-space:nowrap; font-size:10px; cursor:pointer; box-shadow:inset 0 2px #fff1bf,0 2px #b4884c; }
+.house-plan-floors button b { font-family:var(--font-utility); margin-right:4px; }
+.house-plan-floors button[aria-pressed="true"] { color:#fff1ce; background:#5d773e; border-color:#465c30; box-shadow:inset 0 2px #a6be73,0 2px #465c30; }
+.house-plan-tools { display:flex; flex-wrap:wrap; gap:5px; padding:7px; border:2px solid #80512f; border-radius:1px 1px 0 0; background:repeating-linear-gradient(0deg,#b27c40 0 9px,#bc884a 9px 11px,#b78144 11px 25px); box-shadow:inset 0 2px #e6b76e; }
+.house-plan-tools button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:7px 10px; color:#80512f; border:2px solid #8e602f; background:#efd092; border-radius:0; font-size:11px; font-weight:600; cursor:pointer; box-shadow:inset 0 2px #fff0bf,0 2px #84562f; }
+.house-plan-tools button[aria-pressed="true"] { background:#d5df9e; color:#465c30; border-color:#566d35; box-shadow:inset 0 2px #eef0bf,inset 0 -2px #b4c37c; }
+.house-plan-tools button:last-child { margin-left:auto; padding-inline:8px; }
+.house-plan-tools button:last-child svg { width:16px; height:16px; }
+.plan-pixel-glyph { display:block; flex-shrink:0; width:16px; height:16px; }
+.house-planner button:disabled { opacity:.45; cursor:default; }
+.house-planner button:not(:disabled):active { box-shadow:inset 0 2px #85643d44; }
+.house-plan-paper { position:relative; padding:10px 10px 12px; border:3px solid #80512f; border-top:0; border-radius:0; background-color:#fae8bd; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 5h2v2H3zM21 22h2v2h-2z' fill='%23b78747' opacity='.12'/%3E%3C/svg%3E"); box-shadow:inset 0 0 0 2px #fff3ce,inset 0 0 0 4px #d6ae6b,0 3px #bd945b; }
+.house-plan-paper > svg { display:block; width:100%; max-height:clamp(220px,44vh,430px); touch-action:none; user-select:none; overflow:visible; }
+.house-plan-paper--wall > svg { cursor:crosshair; }
+.house-plan-paper text { pointer-events:none; text-anchor:middle; font-family:var(--font-body); font-size:.28px; font-weight:600; fill:#725333; }
+.house-plan-paper > svg path,.house-plan-paper > svg rect { shape-rendering:crispEdges; }
+.plan-floor-shadow { fill:#9b703e; }
+.plan-floor-wood { stroke:#80512f; stroke-width:.24; }
+.plan-floor-grid { stroke:#b68546; stroke-width:.09; }
+.plan-floor-highlight { stroke:#fff0b9; stroke-width:.055; fill:none; }
+.house-dimension path { stroke:#a47c42; stroke-width:.035; fill:none; }
+.house-dimension text { font-family:var(--font-utility); font-size:.31px; letter-spacing:.01px; fill:#896438; }
+.house-plan-station { cursor:grab; }
+.house-plan-station:active { cursor:grabbing; }
+.house-plan-station .station-footprint-shadow { fill:#79552d; opacity:.3; }
+.house-plan-station .station-footprint { fill:#c59656; stroke:#79522e; stroke-width:.05; }
+.house-plan-station:hover .station-footprint { stroke:#537234; stroke-width:.1; }
+.house-plan-station.is-selected .station-footprint { stroke:#527533; stroke-width:.14; }
+.house-plan-station .station-selection { fill:none; stroke:#4d7434; stroke-width:.075; pointer-events:none; }
+.house-plan-station .station-label { fill:#634528; paint-order:stroke; stroke:#f9e7b9; stroke-width:.09px; stroke-linejoin:miter; }
+.house-plan-station.is-selected .station-label { fill:#42632e; stroke:#e9edb8; }
+.plan-furniture-art { display:inline-block; overflow:visible; pointer-events:none; image-rendering:pixelated; }
+.house-plan-owned .owned-footprint { fill:#b7bf81; stroke:#6c7c45; stroke-width:.06; }
+.house-plan-owned > text { font-size:.24px; fill:#626d38; paint-order:stroke; stroke:#f9e7b9; stroke-width:.08px; }
+.house-plan-wall { cursor:pointer; }
+.house-plan-wall .wall-hit { stroke:transparent; stroke-width:.45; fill:none; }
+.house-plan-wall .wall-shadow { stroke:#a27a44; stroke-width:.22; fill:none; stroke-linecap:square; opacity:.6; pointer-events:none; }
+.house-plan-wall .wall-solid { stroke:#80512f; stroke-width:.21; fill:none; stroke-linecap:square; }
+.house-plan-wall .wall-cap { stroke:#eed6a0; stroke-width:.085; fill:none; stroke-linecap:square; }
+.house-plan-wall.is-selected .wall-solid { stroke:#536f36; stroke-width:.25; }
+.house-plan-wall.is-selected .wall-cap { stroke:#d8e39f; }
+.house-plan-wall .door-swing { stroke:#ab8649; stroke-width:.035; fill:#f8e6ae90; stroke-linejoin:miter; }
+.house-plan-wall .door-leaf { stroke:#8d5b30; stroke-width:.09; fill:none; }
+.house-plan-wall .wall-door { cursor:grab; }
+.house-plan-wall .wall-door:active { cursor:grabbing; }
+.house-plan-wall .door-hit { fill:transparent; }
+.house-plan-wall .door-threshold { stroke:#688746; stroke-width:.065; stroke-dasharray:.1 .07; fill:none; pointer-events:none; }
+.house-plan-paper--door .house-plan-wall,.house-plan-paper--door .wall-door { cursor:crosshair; }
+.house-plan-paper--door :is(.house-plan-station,.house-plan-owned,.house-plan-stair) { pointer-events:none; }
+.house-plan-wall.is-selected .door-swing { fill:#d5df9e99; stroke:#688746; }
+.house-plan-stair > rect { fill:#845d35; stroke:#77502c; stroke-width:.07; }
+.house-plan-stair .stair-tread { fill:#c39150; }
+.house-plan-stair path { fill:none; stroke:#f2d394; stroke-width:.04; }
+.house-plan-stair .stair-arrow { stroke:#fff2c3; stroke-width:.065; }
+.house-plan-stair text { font-size:.28px; }
+.house-plan-stair { cursor:grab; --stair-top:#c39150; --stair-base:#845d35; }
+.house-plan-stair--stone { --stair-top:#c9c4b8; --stair-base:#79796e; }
+.house-plan-stair--concrete { --stair-top:#adaaa0; --stair-base:#666960; }
+.house-plan-stair--steel { --stair-top:#8b9fa2; --stair-base:#46595a; }
+.house-plan-stair .stair-landings { fill:var(--stair-base); }
+.house-plan-stair .stair-tread { fill:var(--stair-top); }
+.house-plan-stair.is-selected .stair-landings { stroke:#5d773e; stroke-width:.16; }
+.house-plan-window { cursor:ew-resize; }
+.house-plan-window .window-hit { fill:transparent; }
+.house-plan-window .window-frame { fill:#f5e8be; stroke:#84582e; stroke-width:.065; }
+.house-plan-window .window-glass { stroke:#82b2b0; stroke-width:.095; }
+.house-plan-window .window-mullion,.house-plan-window .window-open-leaf { stroke:#8b6236; stroke-width:.06; fill:none; }
+.house-plan-window.is-selected .window-frame { stroke:#527533; stroke-width:.12; }
+.house-plan-window.is-selected .window-glass { stroke:#699552; }
+.house-wall-preview path { stroke:#60843a; stroke-width:.14; stroke-dasharray:.2 .1; }
+.house-wall-preview rect { fill:#e8e9af; stroke:#4d6a30; stroke-width:.05; }
+.house-wall-preview text { font-size:.3px; fill:#48652f; paint-order:stroke; stroke:#f9e7b9; stroke-width:.06px; }
+.house-plan-legend { display:flex; align-items:center; gap:13px; justify-content:center; color:#88643b; font-size:10px; }
+.house-plan-legend span { display:inline-flex; align-items:center; gap:5px; }
+.house-plan-legend i { width:9px; height:9px; background:#c38f4a; border:1px solid #80512f; border-radius:0; box-shadow:inset 1px 1px #f1d39a; }
+.house-plan-legend span:nth-child(2) i { background:#91a965; border-color:#5d7440; box-shadow:inset 1px 1px #d6dfa3; }
+.house-plan-legend span:last-child { margin-left:auto; font-family:var(--font-utility); font-size:9px; }
+.house-plan-help { min-height:30px; line-height:1.8; margin:10px 0; color:#82653f; font-size:11px; padding-left:11px; border-left:3px solid #b49b59; }
+.house-plan-cancel { padding:7px 11px; border:2px solid #ab7844; background:#f6dfaa; color:#80512f; border-radius:0; font-size:11px; box-shadow:inset 0 2px #fff0c5,0 2px #bc9257; }
+.house-plan-inspector { padding:13px; margin:13px 0 18px; border:2px solid #83924c; border-radius:0; background:#e5e5b1; box-shadow:inset 0 0 0 2px #f6f1cc,3px 3px #c7b477; }
+.house-inspector-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:11px; gap:8px; }
+.house-inspector-title strong { font-size:13px; color:#506733; }
+.house-inspector-title > span { font-family:var(--font-utility); font-size:10px; color:#727242; }
+.house-station-controls { display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+.house-station-controls button,.house-wall-actions button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; border:2px solid #9a8147; border-radius:0; background:#f5e6b5; padding:6px 8px; color:#6c632f; font-size:10px; font-weight:600; cursor:pointer; box-shadow:inset 0 2px #fff4ce,0 2px #ba9d62; }
+.house-nudge { display:flex; gap:4px; }
+.house-nudge button { padding:5px; min-width:31px; }
+.house-nudge svg { width:15px; height:15px; }
+.house-station-controls label { display:flex; align-items:center; gap:6px; color:#6f713e; font-size:11px; }
+.house-station-controls select { min-height:36px; padding:4px 6px; border:2px solid #a58b51; border-radius:0; background:#fff1ca; color:#68582f; font-size:11px; }
+.house-plan-inspector > small { display:block; margin-top:12px; font-size:10px; line-height:1.7; color:#7d7950; }
+.house-wall-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.house-wall-actions .house-delete { border-color:#b47c4e; color:#934f30; background:#f8dbac; box-shadow:inset 0 2px #ffebc0,0 2px #c29961; }
+.house-door-editor { margin-top:15px; padding-top:13px; border-top:2px solid #b9bd80; }
+.house-door-editor label { display:grid; gap:7px; font-size:11px; font-weight:600; color:#596b39; }
+.home-game .house-door-editor input { width:100%; min-width:0; min-height:37px; padding:6px 8px; border:2px solid #97a165; border-radius:0; background:#fff4d7; color:#674628; box-shadow:inset 1px 2px #e7c995; font-size:12px; }
+.house-door-editor p { margin:9px 0 12px; color:#797448; font-size:10px; line-height:1.8; }
+.house-door-editor [role="alert"] { color:#934f30; }
+.house-door-editor input:focus-visible { outline:3px solid #688746; outline-offset:2px; }
+.house-shelf-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.house-shelf-heading h4 { margin:8px 0 12px; color:#72512e; font-size:12px; font-weight:700; }
+.house-shelf-heading > span { font-size:10px; color:#947347; }
+.house-station-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.house-station-list button { display:flex; align-items:center; text-align:left; gap:7px; min-height:54px; padding:8px; border:2px solid #b58b50; background:#f4dfae; border-radius:0; cursor:pointer; color:#967c4e; box-shadow:inset 0 2px #fff1c7,0 2px #cfac70; }
+.house-station-sprite { display:grid; place-items:center; flex-shrink:0; width:30px; height:29px; }
+.house-station-list strong { min-width:0; font-size:10px; font-weight:600; color:#78512f; }
+.house-station-list small { display:block; margin-top:4px; font-size:9px; font-weight:400; color:#987344; }
+.house-station-list button[aria-pressed="true"] { border-color:#688746; background:#dce2a7; box-shadow:inset 0 2px #f5f0bd,0 2px #97a366; }
+.house-plan-footnote,.house-size-note { margin:15px 0 8px; font-size:11px; line-height:1.8; color:#92734a; }
+.house-fixtures { margin:20px 0 24px; scroll-margin-top:12px; }
+.house-fixture-tabs { display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:4px; padding:5px; background:#b78348; border:2px solid #80512f; box-shadow:inset 0 2px #e8bc7a; }
+.home-game .house-fixture-tabs button { min-height:36px; padding:6px; border:2px solid #956937; border-radius:0; background:#efd092; color:#73512d; font-size:11px; box-shadow:inset 0 2px #fff1bf,0 2px #84562f; }
+.home-game .house-fixture-tabs button[aria-selected="true"] { background:#5d773e; color:#fff1ce; border-color:#465c30; box-shadow:inset 0 2px #a6be73,0 2px #465c30; }
+.house-fixture-body { padding:15px; border:2px solid #b18b52; border-top:0; background:#f8e9c2; box-shadow:inset 0 0 0 2px #fff3d1,2px 3px #ccaa72; }
+.house-fixture-row { display:flex; align-items:end; gap:9px; margin-bottom:14px; }
+.house-fixture-row label { flex:1; min-width:0; }
+.house-fixtures label { display:grid; gap:7px; font-size:11px; font-weight:600; color:#765331; }
+.house-fixture-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 10px; }
+.home-game .house-fixtures :is(input[type="number"],select) { width:100%; min-width:0; min-height:37px; padding:6px 8px; border:2px solid #b1874e; border-radius:0; background:#fff4d7; color:#674628; box-shadow:inset 1px 2px #e7c995; font-size:12px; }
+.home-game .house-fixtures button { cursor:pointer; }
+.home-game .house-fixture-row > button,.home-game .house-fixture-actions button,.home-game .house-fixture-save { min-height:37px; padding:8px 11px; border:2px solid #997240; border-radius:0; background:#efd092; color:#6d4b2a; font-size:11px; font-weight:700; box-shadow:inset 0 2px #fff0bc,2px 2px #b89254; }
+.home-game .house-fixtures .house-fixture-save { background:#5d773e; border-color:#465c30; color:#fff1ce; box-shadow:inset 0 2px #a6be73,2px 2px #465c30; }
+.home-game .house-fixtures .house-fixture-delete { color:#934f30; border-color:#b47c4e; background:#f8dbac; }
+.house-fixture-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.house-fixture-note { font-size:11px; line-height:1.85; color:#8a6a40; margin:13px 0; }
+.house-fixtures .house-window-toggle { margin:16px 0 10px; display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:#526c34; }
+.house-window-toggle input { width:18px; height:18px; accent-color:#5d773e; margin:0; }
+.house-window-toggle span { width:100%; padding-left:25px; font-weight:400; color:#8a774d; font-size:10px; }
+.house-stair-sample { display:flex; gap:12px; align-items:center; padding:12px 10px; border:2px solid #b79861; background:#f2deb0; margin-bottom:16px; --sample-top:#c7995b; --sample-edge:#785131; }
+.house-stair-sample--stone { --sample-top:#c9c4b8; --sample-edge:#79796e; }
+.house-stair-sample--concrete { --sample-top:#adaaa0; --sample-edge:#666960; }
+.house-stair-sample--steel { --sample-top:#8b9fa2; --sample-edge:#46595a; }
+.house-stair-sample > span { position:relative; display:block; width:60px; height:40px; flex-shrink:0; }
+.house-stair-sample i { position:absolute; width:29px; height:9px; background:var(--sample-top); border:2px solid var(--sample-edge); box-shadow:inset 0 1px #eee7cf; }
+.house-stair-sample i:nth-child(1) { left:0; top:28px; }.house-stair-sample i:nth-child(2) { left:9px; top:20px; }.house-stair-sample i:nth-child(3) { left:18px; top:12px; }.house-stair-sample i:nth-child(4) { left:27px; top:4px; }
+.house-stair-sample strong { font-size:12px; color:#6e512e; }.house-stair-sample small { display:block; font-size:10px; line-height:1.7; color:#8b744c; margin-top:6px; }
+.house-season-card { display:flex; align-items:center; gap:17px; padding:15px 12px; margin-bottom:16px; border:2px solid #8ea266; background:#e1e8b9; --season-leaf:#8fa858; --season-flower:#e5ac9f; }
+.house-season-card--summer { background:#d7e6ad; --season-leaf:#5e8b3a; --season-flower:#c3d365; }
+.house-season-card--autumn { border-color:#b78c45; background:#f0d5a1; --season-leaf:#c5893f; --season-flower:#a85e31; }
+.house-season-card--winter { border-color:#a1b2af; background:#e2e8d6; --season-leaf:#eaf2e8; --season-flower:#b7c7bc; }
+.house-season-card strong { display:block; color:#635433; font-size:14px; }.house-season-card span { display:block; margin-top:6px; font-size:10px; color:#80734c; line-height:1.7; }
+.house-season-tree { width:39px; height:43px; flex-shrink:0; position:relative; }
+.house-season-tree i { display:block; position:absolute; background:#8b6739; width:7px; height:25px; left:16px; bottom:0; }
+.house-season-tree b { display:block; position:absolute; background:var(--season-leaf); width:32px; height:21px; left:3px; top:7px; box-shadow:6px 6px var(--season-leaf),-3px 5px var(--season-leaf),6px -6px var(--season-leaf); }
+.house-season-tree em { display:block; position:absolute; background:var(--season-flower); width:5px; height:5px; left:10px; top:10px; box-shadow:14px 8px var(--season-flower); }
+.house-fixtures .house-daylight-range { display:grid; grid-template-columns:1fr 1fr; margin:17px 0; }
+.house-daylight-range strong { text-align:right; color:#835c2e; font-family:var(--font-utility); }
+.house-daylight-range input { grid-column:1/-1; width:100%; min-height:28px; accent-color:#688746; }
+.house-daylight-range span { font-size:10px; font-weight:400; color:#94734c; }.house-daylight-range span:last-child { text-align:right; }
+.house-fixtures :is(button,input,select):focus-visible { outline:3px solid #688746; outline-offset:2px; }
+.house-planner button:focus-visible,.house-edit-tabs button:focus-visible { outline:3px solid #607f3c; outline-offset:2px; }
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-status,
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-scene-heading,
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-diy-note,
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-scene-note { display:none; }
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-view-tools { opacity:.7; }
+.game-main:has(.room-world[data-camera-mode="first-person"]) .room-view-tools:hover { opacity:1; }
+.game-main:has(.house-camera-controls) .room-scene-heading { top:58px; }
+@media (max-width:760px) {
+ .home-game .room-panel--house-plan:not(.room-panel--minimized) { width:calc(100vw - 24px); top:84px; bottom:120px; }
+ .house-plan-heading h3 { font-size:17px; }
+ .house-area { padding:8px; }
+ .house-area strong { font-size:22px; }
+ .house-plan-tools { gap:4px; padding:5px; }
+ .house-plan-tools button { padding:7px; gap:5px; }
+ .house-station-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .house-plan-paper { padding-inline:7px; }
+ .house-plan-paper > svg { max-height:340px; }
+ .house-station-controls { gap:7px; }
+ .game-main:has(.house-camera-controls) .room-scene-heading { top:100px; }
+ .game-main .room-world[data-camera-mode="first-person"] { inset:0 0 25px; }
+}
+@media (max-width:360px) {
+ .house-plan-tools { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) 28px; gap:3px; padding:4px; }
+ .house-plan-tools button { font-size:10px; padding-inline:5px; }
+ .house-plan-tools button:last-child { margin-left:0; padding-inline:0; }
+ .house-plan-tools .plan-pixel-glyph { width:14px; height:14px; }
+ .house-plan-heading { gap:8px; }
+ .house-plan-heading h3 { font-size:15px; }
+ .house-fixture-body { padding:11px 9px; }
+ .house-fixture-fields { gap:11px 8px; }
+ .house-fixture-row { gap:5px; }
+ .home-game .house-fixture-row > button { padding-inline:7px; font-size:10px; }
+ .house-eyebrow { font-size:9px; }
+ .house-plan-legend { font-size:9px; gap:6px; }
+ .house-plan-legend span:last-child { font-size:8px; }
+ .house-area strong { font-size:20px; }
+}
