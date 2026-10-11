@@ -19,11 +19,17 @@ export interface PhotoDraft {
     createdAt: string;
 }
 export const photoDraftId = (datasetId: string, chapterId: string) => `photo:${datasetId}:${chapterId}`;
+export interface PhotoCaptureMetadata {
+    camera?: PhotoCamera;
+    floorLevel: number;
+    resolvedEnvironment?: { season: string; hour: number };
+}
 /** Freeze the layout and vision before the shutter; reject a layout changed while rendering. */
 export async function captureRoomPhoto(input: {
     chapterId: string;
     expectedRevision: number;
     capture: () => Promise<Blob>;
+    getCaptureMetadata?: () => PhotoCaptureMetadata;
     captureId?: string;
     floorLevel?: number;
     camera?: PhotoCamera;
@@ -53,15 +59,20 @@ export async function captureRoomPhoto(input: {
         const previous = (await database.drafts.get(photoDraftId(room.datasetId, room.chapterId)))?.data as PhotoDraft | undefined;
         return { room, layout, profile: profile ?? null, now, previousCaptureId: previous?.captureId };
     });
+    // The callback and renderer run in one stack after the layout read completes.
+    // Freeze values before toBlob's asynchronous completion or subsequent camera motion.
+    const metadata = input.getCaptureMetadata?.();
+    const camera = structuredClone(metadata?.camera ?? input.camera);
+    const floorLevel = metadata?.floorLevel ?? input.floorLevel ?? 1;
+    const resolvedEnvironment = structuredClone(metadata?.resolvedEnvironment ?? input.resolvedEnvironment ?? resolveEnvironment(frozen.room));
     const image = await input.capture();
     if (image.type !== 'image/png' || image.size < 100 || image.size > 30000000)
         throw new RuleError(t("照片无效或过大，请重新拍照。"));
     const draft: PhotoDraft = {
         captureId: input.captureId ?? crypto.randomUUID(), datasetId: frozen.layout.datasetId,
         chapterId: input.chapterId, imageId: crypto.randomUUID(), layout: frozen.layout,
-        profile: frozen.profile, name: t("{p0} 层 · {p1}", { p0: input.floorLevel ?? 1, p1: new Date(frozen.now).toLocaleString(localeTag(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
-        camera: input.camera, floorLevel: input.floorLevel ?? 1,
-        resolvedEnvironment: input.resolvedEnvironment ?? resolveEnvironment(frozen.room), createdAt: frozen.now,
+        profile: frozen.profile, name: t("{p0} 层 · {p1}", { p0: floorLevel, p1: new Date(frozen.now).toLocaleString(localeTag(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
+        camera, floorLevel, resolvedEnvironment, createdAt: frozen.now,
     };
     await database.transaction('rw', [database.meta, database.rooms, database.drafts, database.images, database.roomPhotos], async () => {
         const meta = await database.meta.get('singleton');

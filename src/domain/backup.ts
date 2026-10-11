@@ -72,6 +72,17 @@ function uniqueIds(rows: {
     requireCondition(rows.every((row) => row && typeof row.id === "string") &&
         new Set(rows.map((row) => row.id)).size === rows.length, t("{p0} 存在重复或无效 ID。", { p0: name }));
 }
+function validPhotoCamera(value: unknown): boolean {
+    if (value === undefined) return true;
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const camera = value as Record<string, unknown>;
+    const vector = (entry: unknown, size: number): entry is number[] => Array.isArray(entry) && entry.length === size && entry.every(number => typeof number === 'number' && Number.isFinite(number));
+    return vector(camera.position, 3) && vector(camera.target, 3)
+        && (camera.mode === undefined || ['room', 'house', 'first-person'].includes(String(camera.mode)))
+        && (camera.fov === undefined || typeof camera.fov === 'number' && Number.isFinite(camera.fov) && camera.fov > 0 && camera.fov < 180)
+        && (camera.aspect === undefined || typeof camera.aspect === 'number' && Number.isFinite(camera.aspect) && camera.aspect > 0)
+        && (camera.quaternion === undefined || vector(camera.quaternion, 4) && Math.abs(Math.hypot(...camera.quaternion) - 1) < .001);
+}
 export function validateBackupData(data: BackupData, images: ImageManifest[]) {
     requireCondition(data && data.meta && typeof data.meta.activeDatasetId === "string", t("备份缺少当前数据集。"));
     const datasetId = data.meta.activeDatasetId;
@@ -133,6 +144,10 @@ export function validateBackupData(data: BackupData, images: ImageManifest[]) {
     const layouts = data.layoutSnapshots ?? [];
     const layoutIds = new Set(layouts.map(layout => layout.id));
     const photos = data.roomPhotos ?? [];
+    requireCondition(photos.every(photo => validPhotoCamera(photo.camera)) && data.drafts.every(draft => {
+        if (draft.kind !== 'photo' || !draft.data || typeof draft.data !== 'object') return true;
+        return validPhotoCamera((draft.data as { camera?: unknown }).camera);
+    }), t("照片相机参数无效。"));
     for (const name of [
         "profiles",
         "goals",

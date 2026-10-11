@@ -30,7 +30,7 @@
 
 ## 本地运行
 
-需要 Node.js 20.19+ 或 22.12+、pnpm 10+，以及桌面 Chromium 浏览器。本轮使用 Playwright 检查 1440×1000、1280×800 桌面与 390×844、320×740 手机界面，浏览器须支持 WebGL 2；Edge 尚未单独验证。
+需要 Node.js 24、pnpm 11.25，以及桌面 Chromium 浏览器。本机已配置 Google 登录的实例使用 **4183/4184**，启动命令见 [当前本机预览的启动方式](docs/account-setup.md#当前本机预览的启动方式)；下方默认命令使用 4173/4174，适用于新环境。本轮使用 Playwright 检查 1440×1000、1280×800 桌面与 390×844、320×740 手机界面，浏览器须支持 WebGL 2；Edge 尚未单独验证。
 
 ```bash
 pnpm install --frozen-lockfile
@@ -56,17 +56,23 @@ pnpm run start
 
 ## AI 模型配置
 
-密钥和模型名称由本机服务端从 `.env.local` 读取；可以参考 `.env.example`。`.env.local` 已被 Git 忽略，并设置为只允许本机账户读取。不要把密钥写入前端、备份或截图。修改模型后需要重启 `pnpm run dev`。`/api/health` 仅返回是否已配置及当前模型分工，不返回密钥。
+模型按任务固定分工，界面不提供模型选择。密钥和路由由服务端从 `.env.local` 读取；可参考 `.env.example`。该本机文件已被 Git 忽略，并设置为仅当前账户可读。不要把密钥写入前端、备份或截图。配置修改后需重启 API 服务。
 
 | 配置项 | 当前默认 | 用途 |
 | --- | --- | --- |
-| `OPENAI_GOAL_MODEL` | `gpt-6-luna` | 目标分析和行动建议 |
+| `OPENAI_GOAL_MODEL` | `gpt-6-luna` | 愿景、每日行动分析与复评 |
 | `OPENAI_ROOM_MODEL` | `gpt-6-luna` | 房间截图与布局理解 |
-| `OPENAI_FUTURE_MODEL` | `gpt-6.1-sol` | 组织 Future Home 的生成语境，调用图片工具 |
-| `OPENAI_IMAGE_MODEL` | `gpt-image-2.5-flare` | 真正绘制 Future Home 图片 |
-| `OPENAI_IMAGE_QUALITY` | `medium` | 图片质量；可选 `low`、`medium`、`high` |
+| `OPENAI_FUTURE_MODEL` | `gpt-6.1-sol` | 独立核对生成图与原照片的布局 |
+| `OPENAI_IMAGE_MODEL` | `gpt-image-2.5-sunburst` | 以原房间 PNG 为参考直接编辑图片 |
+| `OPENAI_IMAGE_QUALITY` | `high` | 高质量，保留来源比例，长边 2048 像素 |
 
-例如希望目标分析使用 Sol，只需在 `.env.local` 将 `OPENAI_GOAL_MODEL` 改为 `gpt-6.1-sol` 并重启本地服务。模型是否可用取决于 OpenAI 项目权限与余额；历史验证中，Luna 目标分析和房间理解曾成功；Sol 与 Flare 出图当时因 API 项目返回 `credit_balance_exhausted` 未完成。本轮采用模拟接口回归，未新增真实付费调用，也未重新核实账户额度。用户确认“生成 Future Home”后才会创建图片请求；生成失败不会扣除产品积分。
+愿景和每日行动采用当前项目已确认可用的低价 Luna。2026-10-11 已用隔离的合成资料通过真实愿景、每日行动 API 的提交、轮询与结果校验；没有写入用户账户。Sol 的真实请求返回 `credit_balance_exhausted`。用户选择暂不充值，因此高质量图片流程仅完成接线和模拟验证，本轮没有执行真实 Sunburst 出图。
+
+房屋渲染使用来源照片的冻结布局、楼层、相机和环境；传入真实家具尺寸、摆放坐标、旋转及墙门窗等信息。风格只调整材质、光线，不允许增删、移动或旋转家具。独立视觉核对发现变化、证据不足或服务失败时，任务返回失败，生成图不会自动入档；原照片保持不变，不自动重复出图。视觉核对不能提供几何或像素级保证，实际高质量出图与保真效果仍待有额度后验证。历史照片缺少必要拍摄资料时，需要重新拍摄。
+
+“设置 → AI 服务”只展示分工与状态。`/api/health` 返回配置情况，登录保护下的 `/api/ai/status` 读取模型目录（缓存一分钟）；目录可见不代表有推理额度，“重新检查”不触发生成。异步失败显示具体原因并保留草稿，重试由用户主动发起。
+
+`pnpm exec tsx scripts/check-ai-live.ts` 默认不调用 API；加 `--run` 才会用合成数据进行最多两次真实 Luna 请求，产生 API 费用。它使用临时任务目录，不修改真实账户，脱敏报告写入 `artifacts/ai-text-live-check.json`。常规测试全部使用模拟 AI。
 
 ## 数据与备份
 

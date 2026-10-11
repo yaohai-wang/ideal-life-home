@@ -291,6 +291,11 @@ export interface PhotoCamera {
   position: number[];
   target: number[];
   mode?: string;
+  /** Perspective field of view in degrees and image width / height at capture. */
+  fov?: number;
+  aspect?: number;
+  /** World-space orientation [x, y, z, w]; authoritative when present. */
+  quaternion?: number[];
 }
 export interface RoomPhotoRecord {
   id: string;

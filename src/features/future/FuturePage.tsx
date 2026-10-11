@@ -101,7 +101,7 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
         try {
             const layout = await db.layoutSnapshots.get(source.layoutSnapshotId);
             const image = await db.images.get(source.imageId);
-            if (!layout || !image)
+            if (!layout || !image || !source.camera || !source.resolvedEnvironment || !source.floorLevel)
                 throw new Error(t("来源照片不完整，请重新拍摄。"));
             const operationId = crypto.randomUUID();
             const activeGoals = goals.map(({ title, direction, importance, urgency, difficulty }) => ({ title, direction, importance, urgency, difficulty }));
@@ -109,7 +109,7 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
             const imageDataUrl = await blobToDataUrl(image.blob);
             await beginAiOperation({ id: operationId, kind: 'future', inputSnapshot: input, datasetId, chapterId });
             go('result');
-            await startAiTask(operationId, '/api/future-homes', { operationId, snapshot: { ...layout, profile: source.profile, imageId: source.imageId }, sourcePhotoId: source.id, currentProfile: profile, imageDataUrl, style: input.style, futureDegree: input.futureDegree, goals: activeGoals });
+            await startAiTask(operationId, '/api/future-homes', { operationId, snapshot: { ...layout, profile: source.profile, imageId: source.imageId, sourcePhotoId: source.id, camera: source.camera, floorLevel: source.floorLevel, resolvedEnvironment: source.resolvedEnvironment }, sourcePhotoId: source.id, currentProfile: profile, imageDataUrl, style: input.style, futureDegree: input.futureDegree, goals: activeGoals });
         }
         catch (cause) {
             setError(cause instanceof Error ? cause.message : t("生成没有完成，请检查连接。"));
@@ -141,9 +141,10 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
     </>}
     {effectiveView === 'style' && <>
       <button className="button future-back" onClick={() => go('source')}>{t("返回选择照片")}</button>
-      <div className="future-style-source">{source && <PhotoImage imageId={source.imageId} alt={source.name}/>}<div><strong>{source?.name ?? t("请选择来源照片")}</strong><p className="future-caption">{t("这次使用当前愿景：{p0}", { p0: profile?.description || t("尚未保存愿景") })}</p></div></div>
+      <div className="future-style-source">{source && <PhotoImage imageId={source.imageId} alt={source.name}/>}<div><strong>{source?.name ?? t("请选择来源照片")}</strong><p className="future-caption">{t("以这张照片的布置为准。")}</p></div></div>
       <fieldset className="future-choice"><legend>{t("喜欢什么感觉？")}</legend>{futureStyles.map(style => <button key={style} aria-pressed={style === canonicalPreset(draft.value.style, futureStyles)} onClick={() => draft.update({ ...draft.value, style })}>{t(style)}</button>)}</fieldset>
-      <fieldset className="future-choice"><legend>{t("想象到多远？")}</legend>{futureDegrees.map(degree => <button key={degree} aria-pressed={degree === canonicalPreset(draft.value.degree, futureDegrees)} onClick={() => draft.update({ ...draft.value, degree })}>{t(degree)}</button>)}</fieldset>
+      <fieldset className="future-choice"><legend>{t("材质与光线的变化")}</legend>{futureDegrees.map(degree => <button key={degree} aria-pressed={degree === canonicalPreset(draft.value.degree, futureDegrees)} onClick={() => draft.update({ ...draft.value, degree })}>{t(degree)}</button>)}</fieldset>
+      <p className="future-caption">{t("保留照片中的家具位置与朝向，只调整材质和光线。")}</p>
       {configured === false && <p className="future-caption">{t("AI 暂时不可用，你的选择已经保留。")}</p>}
       <div className="module-actions"><button className="button button--primary" disabled={!configured || !source || busy || Boolean(pending)} onClick={() => void generate()}>{t("画出未来的家")}</button></div>
     </>}

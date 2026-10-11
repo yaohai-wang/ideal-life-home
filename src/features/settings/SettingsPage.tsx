@@ -1,6 +1,7 @@
+import { AISettings } from './AISettings';
 import { AccountSettings } from '../../account/AccountSettings';
 import { t, localeTag } from '../../i18n';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { pointsHelp, pricesHelp } from '../../components/FirstUseTip';
 import { exportBackup, inspectBackup, restoreBackup, type BackupPreview } from '../../domain/backup';
@@ -8,7 +9,7 @@ import { savePreferences } from '../../domain/preferences';
 import { db, type PreferenceRecord } from '../../storage/db';
 import { SubpageHeader } from '../../components/ModuleShell';
 import { hintNames, migrateFirstUseHints, updateFirstUseHints, useFirstUseHints } from '../../hooks/useFirstUseHints';
-type Page = 'home' | 'preferences' | 'backup' | 'restore' | 'help';
+type Page = 'home' | 'preferences' | 'backup' | 'restore' | 'help' | 'ai';
 export function SettingsPage({ revision, datasetId, onBusyChange }: {
     revision: number;
     datasetId: string;
@@ -16,32 +17,13 @@ export function SettingsPage({ revision, datasetId, onBusyChange }: {
 }) {
     const hints = useFirstUseHints(datasetId);
     const preferences = useLiveQuery(() => db.preferences.get(datasetId), [datasetId]);
-    const [page, setPage] = useState<Page>('home');
-    const [aiStatus, setAiStatus] = useState<{
-        aiConfigured: boolean;
-        models: Record<string, string>;
-    }>();
-    const [aiLoading, setAiLoading] = useState(false), [aiError, setAiError] = useState(false);
+    const [page, setPage] = useState<Page>(() => new URLSearchParams(location.hash.split('?')[1]).get('page') === 'ai' ? 'ai' : 'home');
     const [preview, setPreview] = useState<BackupPreview>();
     const [previewRevision, setPreviewRevision] = useState(0);
     const [operation, setOperation] = useState<'idle' | 'export' | 'inspect' | 'restore' | 'preference'>('idle');
     const [message, setMessage] = useState(''), [error, setError] = useState('');
     const busy = operation !== 'idle';
     function state(value: typeof operation) { setOperation(value); onBusyChange?.(value !== 'idle'); }
-    async function loadStatus() { setAiLoading(true); setAiError(false); try {
-        const response = await fetch('/api/health');
-        if (!response.ok)
-            throw new Error();
-        setAiStatus(await response.json());
-    }
-    catch {
-        setAiError(true);
-    }
-    finally {
-        setAiLoading(false);
-    } }
-    useEffect(() => { if (page === 'help' && !aiStatus)
-        void loadStatus(); }, [page]);
     function go(next: Page) { if (busy)
         return; setPage(next); setError(''); setMessage(''); }
     async function exportFile() { state('export'); setError(''); setMessage(''); try {
@@ -104,15 +86,16 @@ export function SettingsPage({ revision, datasetId, onBusyChange }: {
     finally {
         state('idle');
     } }
-    const names: Record<Page, string> = { home: t("设置"), preferences: t("偏好设置"), backup: t("备份与恢复"), restore: t("恢复备份"), help: t("帮助与 AI 状态") };
+    const names: Record<Page, string> = { home: t("设置"), preferences: t("偏好设置"), backup: t("备份与恢复"), restore: t("恢复备份"), help: t("帮助"), ai: t("AI 服务") };
     return <div className="settings-short">
     {page !== 'home' && <SubpageHeader title={names[page]} onBack={() => go(page === 'restore' ? 'backup' : 'home')}/>}
     {message && <p className="space-notice" role="status">{message}</p>}{error && <p className="space-error" role="alert">{error}</p>}
     {page === 'home' && <AccountSettings />}
-    {page === 'home' && <div className="settings-menu">{(['preferences', 'backup', 'help'] as const).map(value => <button key={value} onClick={() => go(value)}><span><strong>{names[value]}</strong><small>{value === 'preferences' ? t("画面、动态效果与首次提示") : value === 'backup' ? t("导出你的完整记录") : t("积分规则、家具价格和服务情况")}</small></span><span>→</span></button>)}</div>}
+    {page === 'home' && <div className="settings-menu">{(['ai', 'preferences', 'backup', 'help'] as const).map(value => <button key={value} onClick={() => go(value)}><span><strong>{names[value]}</strong><small>{value === 'ai' ? t("查看任务分工与服务状态") : value === 'preferences' ? t("画面、动态效果与首次提示") : value === 'backup' ? t("导出你的完整记录") : t("积分规则与家具价格")}</small></span><span>→</span></button>)}</div>}
     {page === 'preferences' && <div className="module-form"><label>{t("画面质量")}<select value={preferences?.quality ?? 'auto'} disabled={busy} onChange={event => void update({ quality: event.target.value as PreferenceRecord['quality'] })}><option value="auto">{t("自动")}</option><option value="high">{t("精细")}</option><option value="standard">{t("流畅")}</option></select></label><label>{t("减少动态效果")}<select value={preferences?.reducedMotion === undefined ? 'system' : preferences.reducedMotion ? 'yes' : 'no'} disabled={busy} onChange={event => void update({ reducedMotion: event.target.value === 'system' ? undefined : event.target.value === 'yes' })}><option value="system">{t("跟随系统")}</option><option value="yes">{t("开启")}</option><option value="no">{t("关闭")}</option></select></label><label>{t("首次提示")}<select value={hints.enabled ? 'on' : 'off'} disabled={busy || !hints.ready} onChange={event => void changeHints(event.target.value === 'on')}><option value="on">{t("开启")}</option><option value="off">{t("关闭")}</option></select></label><button className="button" disabled={busy || !hints.ready} onClick={() => void changeHints(true, true)}>{t("重新显示首次提示")}</button><p className="module-hint">{t("重新显示会恢复积分、家具价格和 AI 提示。偏好立即保存，并随备份恢复。")}</p>{hints.error && <p className="space-error" role="alert">{hints.error}</p>}</div>}
     {page === 'backup' && <><p>{t("记录会自动保存。登录后通过账户同步；备份包含章节、正式记录、房间、图片、零钱和未提交草稿。")}</p><div className="settings-menu"><button disabled={busy} onClick={() => void exportFile()}><span><strong>{operation === 'export' ? t("正在打包…") : t("下载备份 ZIP")}</strong><small>{t("生成一份完整备份")}</small></span><span>↓</span></button><button disabled={busy} onClick={() => go('restore')}><span><strong>{t("恢复备份")}</strong><small>{t("先检查内容，再确认替换")}</small></span><span>→</span></button></div></>}
     {page === 'restore' && <><label className="settings-file">{operation === 'inspect' ? t("正在检查备份…") : t("选择备份 ZIP")}<input type="file" accept=".zip,application/zip" disabled={busy} onChange={event => { void chooseFile(event.target.files?.[0]); event.target.value = ''; }}/></label>{preview && <div className="restore-preview"><h3>{t("备份检查通过")}</h3><dl className="simple-facts"><div><dt>{t("备份时间")}</dt><dd>{new Date(preview.manifest.exportedAt).toLocaleString(localeTag())}</dd></div><div><dt>{t("章节 / 图片")}</dt><dd>{t("{p0} 章 / {p1} 张", { p0: preview.data.chapters.length, p1: preview.manifest.imageCount })}</dd></div><div><dt>{t("可用 / 累计积分")}</dt><dd>{preview.data.wallets[0].spendable} / {preview.data.wallets[0].lifetimeGrowth}</dd></div><div><dt>{t("零钱账目")}</dt><dd>{t("{p0} 笔", { p0: preview.data.pocketEntries?.length ?? 0 })}</dd></div><div><dt>{t("未提交草稿")}</dt><dd>{t("{p0} 份", { p0: preview.data.drafts.length })}</dd></div></dl><p>{t("将用这份备份替换当前全部记录。")}</p>{previewRevision !== revision && <p className="space-error">{t("当前记录已有变化，请重新选择备份核对内容。")}</p>}<div className="module-actions"><button className="button" disabled={busy} onClick={() => void exportFile()}>{operation === 'export' ? t("正在打包…") : t("先备份当前记录")}</button><button className="button button--primary" disabled={busy || previewRevision !== revision} onClick={() => void restore()}>{operation === 'restore' ? t("正在恢复…") : t("确认替换并恢复")}</button></div></div>}</>}
-    {page === 'help' && <><details className="settings-help-row"><summary>{t("积分怎么算")}</summary><p>{t(pointsHelp)}</p></details><details className="settings-help-row"><summary>{t("家具价格")}</summary><p>{t(pricesHelp)}</p></details><section className="settings-ai-status"><h3>{t("AI 服务")}</h3><p>{aiLoading ? t("正在读取状态…") : aiError ? t("暂时无法读取状态。") : aiStatus?.aiConfigured ? t("AI 已配置。") : t("AI 暂未配置，仍可以布置房间和记账。")}</p><button className="button" disabled={aiLoading} onClick={() => void loadStatus()}>{t("重新检查")}</button>{aiStatus && <details className="quiet-details"><summary>{t("技术信息")}</summary><dl className="simple-facts">{Object.entries(aiStatus.models).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></details>}</section></>}
+    {page === 'ai' && <AISettings />}
+    {page === 'help' && <><details className="settings-help-row"><summary>{t("积分怎么算")}</summary><p>{t(pointsHelp)}</p></details><details className="settings-help-row"><summary>{t("家具价格")}</summary><p>{t(pricesHelp)}</p></details></>}
   </div>;
 }

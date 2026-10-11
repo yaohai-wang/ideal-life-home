@@ -91,7 +91,7 @@ describe('short module persistence', () => {
     const { photo: oldPhoto } = await saveRoomPhoto({ draft: first, name: '原来的角度' }, database);
     await database.profiles.add({ id: 'current-vision', datasetId: meta.activeDatasetId, chapterId: room.chapterId, directions: ['学习'], description: '', background: '', availableTime: '', difficulty: '', values: '', habits: '', socialPreference: '', desiredFeeling: '', idealSummary: '新的已确认愿景', updatedAt: meta.updatedAt });
     const image = new Blob([new Uint8Array(350).fill(2)], { type: 'image/png' });
-    const captureMetadata = { floorLevel: 2, camera: { position: [1, 6, 8], target: [1, 3, 2], mode: 'room' }, resolvedEnvironment: { season: 'autumn', hour: 19 } };
+    const captureMetadata = { floorLevel: 2, camera: { position: [1, 6, 8], target: [1, 3, 2], mode: 'room', fov: 35, aspect: 16 / 9, quaternion: [0, 0, 0, 1] }, resolvedEnvironment: { season: 'autumn', hour: 19 } };
     const request = { database, fromChapterId: room.chapterId, expectedRoomRevision: room.revision, operationId: 'fresh-archive', selectedItemIds: [], selectedGoalIds: [], title: '新篇章', directions: [], description: '', roomImage: image, captureMetadata };
     await startNewChapter(request);
     await startNewChapter(request);

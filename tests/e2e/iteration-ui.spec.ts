@@ -2,7 +2,11 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 const screenshotDir = 'artifacts/redesign-ui';
 async function boot(page: Page, route = 'space') {
-  await page.route('**/api/**', request => request.fulfill({ status: request.request().url().endsWith('/health') ? 200 : 503, contentType: 'application/json', body: JSON.stringify({ aiConfigured: false, status: 'test', error: 'UI tests do not call AI.' }) }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/api/**', route => {
+    const path = new URL(route.request().url()).pathname;
+    return route.fulfill({ status: path === '/api/account/session' || path === '/api/health' ? 200 : 503, json: path === '/api/account/session' ? { configured: false, user: null } : path === '/api/health' ? { aiConfigured: false, models: {} } : { error: 'UI tests do not call AI.' } });
+  });
   await page.goto(`/#/${route}`);
   await page.getByRole('button', { name: '先体验本地小屋', exact: true }).click();
   await expect(page.locator('.welcome[data-assets-ready="true"][data-room-ready="true"]')).toBeVisible({ timeout: 45_000 });
@@ -17,6 +21,11 @@ for (const width of [1440, 1280, 390, 320]) test(`${width}px eight entries and s
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await mkdir(screenshotDir, { recursive: true }); await boot(page);
   await expect(page.getByRole('navigation', { name: '房间中的模块入口' }).getByRole('button')).toHaveCount(8);
+  const accountBox = await page.locator('.account-indicator').boundingBox();
+  const photoBox = await page.getByRole('button', { name: '拍照', exact: true }).boundingBox();
+  expect(accountBox).not.toBeNull(); expect(photoBox).not.toBeNull();
+  expect(accountBox!.x < photoBox!.x + photoBox!.width && accountBox!.x + accountBox!.width > photoBox!.x && accountBox!.y < photoBox!.y + photoBox!.height && accountBox!.y + accountBox!.height > photoBox!.y).toBe(false);
+
   await page.screenshot({ path: `${screenshotDir}/room-${width}.png` });
   const modules = [['life','愿景板'],['goals','今日手记'],['shop','家具商店'],['furnish','布置房间'],['future','未来的家'],['archive','生活档案'],['gallery','灵感小屋'],['wallet','零钱包'],['settings','设置']];
   for (const [route, title] of modules) {
@@ -24,7 +33,7 @@ for (const width of [1440, 1280, 390, 320]) test(`${width}px eight entries and s
     if (route === 'furnish') await expect(page.getByRole('region', { name: '布置工作台' })).toBeVisible();
     else await expect(page.getByRole('dialog', { name: title, exact: true })).toBeVisible();
     if (route === 'shop') await expect(page.locator('.shop-short-card')).toHaveCount(mobile ? 6 : 12);
-    if (route === 'settings') await expect(page.locator('.settings-menu > button')).toHaveCount(3);
+    if (route === 'settings') await expect(page.locator('.settings-menu > button')).toHaveCount(4);
     if (route === 'wallet') await expect(page.locator('.wallet-balance-card')).toBeVisible();
     if (route === 'gallery') await expect(page.locator('.inspiration-cover')).toHaveCount(3);
     if (route === 'archive') await expect(page.locator('.archive-chapter-card')).toHaveCount(1);

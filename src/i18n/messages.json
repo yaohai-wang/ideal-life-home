@@ -6394,5 +6394,201 @@
   "挂件中心高度须为 {p0}～{p1} 米。": [
     "The wall piece center must be between {p0} and {p1} m high.",
     "壁掛けの中心の高さは{p0}～{p1} mにしてください。"
+  ],
+  "帮助": [
+    "Help",
+    "ヘルプ"
+  ],
+  "积分规则与家具价格": [
+    "Points and furniture prices",
+    "ポイントと家具の価格"
+  ],
+  "查看任务分工与服务状态": [
+    "View task routing and service status",
+    "タスクごとのモデルと接続状況"
+  ],
+  "暂时无法读取 AI 状态。": [
+    "AI status is temporarily unavailable.",
+    "AI の状態を取得できません。"
+  ],
+  "暂时无法打开登录页面。": [
+    "The sign-in page could not be opened.",
+    "ログイン画面を開けませんでした。"
+  ],
+  "登录 Google 账户后即可使用 AI，本地草稿会保留。": [
+    "Sign in with Google to use AI. Your local drafts will be kept.",
+    "AI を利用するには Google でログインしてください。ローカルの下書きは保持されます。"
+  ],
+  "前往登录": [
+    "Go to sign-in",
+    "ログインへ"
+  ],
+  "模型按任务自动分工，无需手动选择。": [
+    "Models are assigned automatically for each task.",
+    "タスクに応じてモデルを自動で使い分けます。"
+  ],
+  "登录后可读取 AI 服务状态。": [
+    "Sign in to view AI service status.",
+    "ログインすると AI サービスの状態を確認できます。"
+  ],
+  "已读取模型目录；实际可用性以任务调用结果为准。": [
+    "The model catalog has been read. Availability is confirmed when a task runs.",
+    "モデル一覧を取得しました。実際に利用できるかはタスク実行時に確認されます。"
+  ],
+  "已配置 AI，模型权限尚未确认。": [
+    "AI is configured. Model access has not yet been confirmed.",
+    "AI は設定済みです。モデルの利用権限はまだ確認できていません。"
+  ],
+  "当前项目无法访问：{p0}": [
+    "This project cannot access: {p0}",
+    "このプロジェクトでは利用できません：{p0}"
+  ],
+  "这里只读取服务状态和模型目录，不发送生成请求。": [
+    "This reads service status and the model catalog only. It does not request generation.",
+    "サービスの状態とモデル一覧のみ取得します。生成リクエストは送信しません。"
+  ],
+  "检查时间：{p0}": [
+    "Last checked: {p0}",
+    "確認日時：{p0}"
+  ],
+  "愿景与行动分析": [
+    "Vision and action analysis",
+    "ビジョン・行動の分析"
+  ],
+  "渲染规划": [
+    "Rendering plan",
+    "レンダリングの構成"
+  ],
+  "房屋图片渲染": [
+    "Home image rendering",
+    "住まいの画像生成"
+  ],
+  "图片质量": [
+    "Image quality",
+    "画像品質"
+  ],
+  "高质量": [
+    "High quality",
+    "高品質"
+  ],
+  "标准质量": [
+    "Standard quality",
+    "標準品質"
+  ],
+  "基础质量": [
+    "Basic quality",
+    "基本品質"
+  ],
+  "分析模型：{p0}": [
+    "Analysis model: {p0}",
+    "分析モデル：{p0}"
+  ],
+  "正在读取分析模型…": [
+    "Reading analysis model…",
+    "分析モデルを確認中…"
+  ],
+  "请先登录 Google 账户。": [
+    "Please sign in with Google first.",
+    "先に Google でログインしてください。"
+  ],
+  "Google 登录尚未配置。": [
+    "Google sign-in has not been configured.",
+    "Google ログインはまだ設定されていません。"
+  ],
+  "登录验证已失效，请重新登录后再试。": [
+    "Your sign-in verification has expired. Sign in again and retry.",
+    "ログイン認証が無効になりました。再度ログインしてお試しください。"
+  ],
+  "当前 AI 模型不可用，或此 API 项目尚无访问权限。请检查服务端模型配置。": [
+    "The AI model is unavailable or this API project does not have access. Check the server model configuration.",
+    "AI モデルが利用できないか、この API プロジェクトに利用権限がありません。サーバーのモデル設定を確認してください。"
+  ],
+  "AI 服务连接超时。文字已保留，请稍后手动重试。": [
+    "The AI connection timed out. Your text has been kept. Please retry later.",
+    "AI サービスへの接続がタイムアウトしました。入力した文章は保持されています。時間をおいて再試行してください。"
+  ],
+  "暂时无法连接 OpenAI 服务。请检查网络后手动重试。": [
+    "OpenAI is temporarily unreachable. Check your connection and retry.",
+    "OpenAI サービスに接続できません。ネットワークを確認して再試行してください。"
+  ],
+  "AI 模型未接受当前请求参数。请检查服务端模型与输出格式配置。": [
+    "The AI model did not accept the request parameters. Check the server model and output format configuration.",
+    "AI モデルがリクエストのパラメータを受け付けませんでした。サーバーのモデルと出力形式の設定を確認してください。"
+  ],
+  "AI 返回的结果无法读取，未保存。请手动重试。": [
+    "The AI result could not be read and was not saved. Please retry.",
+    "AI の結果を読み取れず、保存していません。再試行してください。"
+  ],
+  "AI 未能处理这段内容。文字已保留，请调整描述后重试。": [
+    "AI could not process this content. Your text has been kept. Adjust the description and retry.",
+    "AI がこの内容を処理できませんでした。入力した文章は保持されています。表現を調整して再試行してください。"
+  ],
+  "布局核对": [
+    "Layout verification",
+    "配置の照合"
+  ],
+  "分析模型由服务自动配置。": [
+    "The service configures the analysis model automatically.",
+    "分析モデルはサービス側で自動設定されます。"
+  ],
+  "房间理解": [
+    "Room understanding",
+    "部屋の理解"
+  ],
+  "材质与光线的变化": [
+    "Material and lighting changes",
+    "素材と光の変化"
+  ],
+  "保留照片中的家具位置与朝向，只调整材质和光线。": [
+    "Keep the furniture positions and orientations in the photo, changing only materials and lighting.",
+    "写真の家具の位置と向きを保ち、素材と光だけを調整します。"
+  ],
+  "照片的布局资料不完整，请重新拍摄。": [
+    "The photo is missing layout information. Please take a new photo.",
+    "写真の配置情報が不完全です。撮影し直してください。"
+  ],
+  "照片的家具资料不完整，请重新拍摄。": [
+    "The photo is missing furniture information. Please take a new photo.",
+    "写真の家具情報が不完全です。撮影し直してください。"
+  ],
+  "来源照片不是有效的 PNG 图片，请重新拍摄。": [
+    "The source photo is not a valid PNG image. Please take a new photo.",
+    "元の写真が有効な PNG 画像ではありません。撮影し直してください。"
+  ],
+  "来源照片比例过宽或过高，请换一个拍摄角度。": [
+    "The source photo is too wide or too tall. Please use a different camera angle.",
+    "元の写真の縦横比が大きすぎます。別の角度から撮影してください。"
+  ],
+  "房间布局资料过多，请减少当前画面中的物品后重新拍摄。": [
+    "The room layout contains too many items. Reduce the items in view and take a new photo.",
+    "部屋の配置情報が多すぎます。画面内の物を減らして撮影し直してください。"
+  ],
+  "生成图片格式或尺寸不符合要求，未保存。请手动重试。": [
+    "The generated image has an unsupported format or size and was not saved. Please retry.",
+    "生成画像の形式またはサイズが条件を満たさないため、保存していません。再試行してください。"
+  ],
+  "生成图片未通过布局核对，未保存。家具位置、朝向或房间结构可能发生变化。": [
+    "The generated image did not pass layout verification and was not saved. Furniture positions, orientations, or the room structure may have changed.",
+    "生成画像が配置の照合に合格しなかったため、保存していません。家具の位置や向き、部屋の構造が変わった可能性があります。"
+  ],
+  "无法确认生成图片是否保留原布局，未保存。请换一个更清晰的房间照片后手动重试。": [
+    "The original layout could not be verified in the generated image, so it was not saved. Use a clearer room photo and retry.",
+    "生成画像が元の配置を保っているか確認できないため、保存していません。より鮮明な部屋の写真で再試行してください。"
+  ],
+  "布局核对暂时未完成，图片未保存。请稍后手动重试。": [
+    "Layout verification could not be completed. The image was not saved. Please retry later.",
+    "配置の照合を完了できず、画像は保存していません。時間をおいて再試行してください。"
+  ],
+  "照片相机参数无效。": [
+    "The photo camera parameters are invalid.",
+    "写真のカメラ情報が無効です。"
+  ],
+  "布局核对未完成，图片未保存。": [
+    "Layout verification was not completed. The image was not saved.",
+    "配置の照合を完了できず、画像は保存していません。"
+  ],
+  "以这张照片的布置为准。": [
+    "Use the layout in this photo.",
+    "この写真の配置をそのまま使います。"
   ]
 }

@@ -8,6 +8,8 @@ import type { LifePlanInput } from "../src/domain/life-journal";
 import { validateLifePlanInput } from "../src/domain/life-schemas";
 import type { DailyInput, CorrectionRequest } from "./life-ai";
 import { PersistentOperationStore, type Operation, type OperationKind } from "./operation-store";
+import { safeAiFailure } from './ai-errors';
+import { uncheckedAiStatus, type AiStatus } from './ai-diagnostics';
 
 const MAX_OPERATIONS = 20;
 const isId = (value: unknown) =>
@@ -186,31 +188,12 @@ export function validateCorrectionRequest(body: unknown): CorrectionRequest & { 
   return { operationId: input.operationId, description: input.description.trim(), day: input.day, goal: input.goal ? { id: input.goal.id, title: input.goal.title, direction: input.goal.direction, importance: input.goal.importance } : null };
 }
 
-function safeFailure(cause: unknown) {
-  const status =
-    typeof cause === "object" && cause && "status" in cause
-      ? Number(cause.status)
-      : 0;
-  const code =
-    typeof cause === "object" && cause && "code" in cause
-      ? String(cause.code)
-      : "";
-  if (code === "credit_balance_exhausted" || code === "insufficient_quota")
-    return "OpenAI API 项目余额不足，请先检查项目额度。";
-  if (status === 401 || status === 403)
-    return "OpenAI 密钥或项目权限不可用，请检查本地配置。";
-  if (status === 429) return "OpenAI 请求速率已达上限，请稍后手动重试。";
-  if (status >= 500) return "OpenAI 服务暂时不可用，请稍后手动重试。";
-  return cause instanceof Error && !status
-    ? cause.message
-    : "AI 请求失败，请稍后手动重试。";
-}
-
 export function createApp(options: {
   service?: AiService;
   models: ModelRouting;
   operationDirectory?: string;
   account?: AccountConfig;
+  readAiStatus?: () => Promise<AiStatus>;
 }) {
   const app = express();
   const operations: Map<string, Operation> = options.operationDirectory ? new PersistentOperationStore(options.operationDirectory) : new Map<string, Operation>();
@@ -253,6 +236,14 @@ export function createApp(options: {
     }),
   );
   app.use("/api", accounts.protect);
+  app.get('/api/ai/status', async (_request, response) => {
+    response.set('Cache-Control', 'no-store');
+    try {
+      response.json(options.readAiStatus ? await options.readAiStatus() : uncheckedAiStatus(Boolean(options.service), options.models));
+    } catch (cause) {
+      response.json({ ...uncheckedAiStatus(Boolean(options.service), options.models), error: safeAiFailure(cause) });
+    }
+  });
   function publicOperation(operation: Operation) {
     return {
       id: operation.id,
@@ -298,7 +289,7 @@ export function createApp(options: {
       status: "running",
     };
     operations.set(operationId, operation);
-    void work()
+    void Promise.resolve().then(work)
       .then((result) => {
         operation.acknowledged = operations.get(operation.id)?.acknowledged;
         operation.result = operation.acknowledged ? undefined : result;
@@ -307,7 +298,7 @@ export function createApp(options: {
       })
       .catch((cause) => {
         operation.acknowledged = operations.get(operation.id)?.acknowledged;
-        operation.error = safeFailure(cause);
+        operation.error = safeAiFailure(cause);
         operation.status = "failed";
         operations.set(operation.id, operation);
       });

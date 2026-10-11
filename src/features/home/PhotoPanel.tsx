@@ -53,7 +53,7 @@ export function PhotoPanel({ chapterId, room, capture, activeFloor = 1, getCaptu
     finally {
         setBusy(false);
     } }
-    function takePhoto() { void run(async () => { const metadata = getCaptureMetadata?.(); await captureRoomPhoto({ chapterId, expectedRevision: room.revision, capture, floorLevel: metadata?.floorLevel ?? activeFloor, camera: metadata?.camera, resolvedEnvironment: metadata?.resolvedEnvironment }); setView('capture'); setMessage(''); }); }
+    function takePhoto() { void run(async () => { await captureRoomPhoto({ chapterId, expectedRevision: room.revision, capture, getCaptureMetadata, floorLevel: activeFloor }); setView('capture'); setMessage(''); }); }
     function rename(value: string) {
         setName(value);
         if (!draft)

@@ -1,15 +1,17 @@
 import { localizedInstructions } from './request-locale';
-import OpenAI from "openai";
+import OpenAI, { toFile } from "openai";
 import { createLifeAI, type DailyInput, type CorrectionRequest } from "./life-ai";
 import type { LifePlan, LifePlanInput } from "../src/domain/life-journal";
 import type { EvaluatedAction } from "../src/domain/economy";
+import { SafeAiError, safeAiFailure } from './ai-errors';
+import { assertLayoutValidation, futureEditPrompt, futureImageSize, layoutValidationInstructions, layoutValidationSchema, normalizeFutureLayout, readPng } from './future-render';
 
 export interface ModelRouting {
   goal: string;
   room: string;
   future: string;
   image: string;
-  imageQuality: "low" | "medium" | "high";
+  imageQuality: "low" | "medium" | "high" | "xhigh" | "max";
 }
 
 export interface GoalInput {
@@ -51,7 +53,7 @@ export interface AiService {
     roomAnalysis?: RoomAnalysis;
     style: string;
     futureDegree: string;
-  }): Promise<{ base64: string; mimeType: "image/png"; responseId: string }>;
+  }): Promise<{ base64: string; mimeType: "image/png"; responseId: string; layoutValidation?: 'passed' }>;
 }
 
 export function modelRouting(
@@ -62,8 +64,8 @@ export function modelRouting(
     goal: environment.OPENAI_GOAL_MODEL || "gpt-6-luna",
     room: environment.OPENAI_ROOM_MODEL || "gpt-6-luna",
     future: environment.OPENAI_FUTURE_MODEL || "gpt-6.1-sol",
-    image: environment.OPENAI_IMAGE_MODEL || "gpt-image-2.5-flare",
-    imageQuality: quality === "low" || quality === "high" ? quality : "medium",
+    image: environment.OPENAI_IMAGE_MODEL || "gpt-image-2.5-sunburst",
+    imageQuality: quality === "low" || quality === "medium" || quality === "xhigh" || quality === "max" ? quality : "high",
   };
 }
 
@@ -249,53 +251,58 @@ export function createAIService(
       return validateRoomAnalysis(JSON.parse(response.output_text) as unknown);
     },
     async generateFuture(input) {
-      const response = await client.responses.create({
-        model: models.future,
-        store: false,
-        instructions: localizedInstructions("根据用户的房间参考图和生活资料，通过图片生成工具创作一张真实感住宅室内图。理解其生活选择，不要机械复制参考图比例；保留明显的家具布局和生活线索。图片中不要文字、水印或人物肖像。"),
-        input: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "input_text",
-                text: JSON.stringify({
-                  task: "把参考房间转化为未来理想之家",
-                  style: input.style,
-                  futureDegree: input.futureDegree,
-                  profile: input.currentProfile ?? null,
-                  snapshot: input.snapshot,
-                  goals: input.goals,
-                  roomAnalysis: input.roomAnalysis,
-                }),
-              },
-              {
-                type: "input_image",
-                image_url: input.imageDataUrl,
-                detail: "auto",
-              },
-            ],
-          },
-        ],
-        tools: [
-          {
-            type: "image_generation",
-            model: models.image,
-            quality: models.imageQuality,
-            output_format: "png",
-          },
-        ],
-        tool_choice: { type: "image_generation" },
-      });
-      const image = response.output.find(
-        (entry) => entry.type === "image_generation_call",
-      );
-      if (!image || !image.result)
-        throw new Error("图片生成没有返回可保存的图片。");
+      // Validate before the paid edit. No text orchestrator may rewrite the scene constraints.
+      const layout = normalizeFutureLayout(input.snapshot);
+      const source = input.imageDataUrl.startsWith('data:image/png;base64,') ? readPng(input.imageDataUrl.slice(22)) : null;
+      if (!source) throw new SafeAiError('来源照片不是有效的 PNG 图片，请重新拍摄。');
+      if (layout.camera.aspect !== undefined && Math.abs(layout.camera.aspect / (source.width / source.height) - 1) > .02) {
+        throw new SafeAiError('照片的布局资料不完整，请重新拍摄。');
+      }
+      const size = futureImageSize(source.width, source.height);
+      const prompt = futureEditPrompt(layout, { style: input.style, futureDegree: input.futureDegree });
+      if (prompt.length > 32000) throw new SafeAiError('房间布局资料过多，请减少当前画面中的物品后重新拍摄。');
+      const response = await client.images.edit({
+        model: models.image, image: await toFile(source.bytes, 'source-room.png', { type: 'image/png' }),
+        prompt,
+        n: 1, quality: models.imageQuality, size, background: 'opaque', output_format: 'png',
+      }, { maxRetries: 0 });
+      const base64 = response.data?.length === 1 ? response.data[0].b64_json : undefined;
+      const generated = base64 ? readPng(base64) : null;
+      if (!base64 || !generated || generated.bytes.length < 1000 || `${generated.width}x${generated.height}` !== size) {
+        throw new SafeAiError('生成图片格式或尺寸不符合要求，未保存。请手动重试。');
+      }
+      let verification;
+      try {
+        verification = await client.responses.create({
+          model: models.future, store: false, reasoning: { effort: 'low' }, max_output_tokens: 12000,
+          instructions: layoutValidationInstructions,
+          input: [{ role: 'user', content: [
+            { type: 'input_text', text: `Compare image 1 (source) with image 2 (candidate). Frozen manifest: ${JSON.stringify(layout)}` },
+            { type: 'input_image', image_url: input.imageDataUrl, detail: 'high' },
+            { type: 'input_image', image_url: `data:image/png;base64,${base64}`, detail: 'high' },
+          ] }],
+          text: { format: { type: 'json_schema', name: 'future_layout_validation', strict: true, schema: {
+            ...layoutValidationSchema,
+            properties: { ...layoutValidationSchema.properties, items: { ...layoutValidationSchema.properties.items,
+              minItems: layout.reviewEntities.length, maxItems: layout.reviewEntities.length } },
+          } } },
+        }, { maxRetries: 0 });
+      } catch (cause) {
+        // The unverified image never enters the recoverable/savable operation result.
+        throw new SafeAiError(`布局核对未完成，图片未保存。${safeAiFailure(cause)}`);
+      }
+      if (verification.status !== 'completed' || !verification.output_text) {
+        throw new SafeAiError('无法确认生成图片是否保留原布局，未保存。请换一个更清晰的房间照片后手动重试。');
+      }
+      let assessment: unknown;
+      try { assessment = JSON.parse(verification.output_text); }
+      catch { throw new SafeAiError('无法确认生成图片是否保留原布局，未保存。请换一个更清晰的房间照片后手动重试。'); }
+      assertLayoutValidation(assessment, layout);
       return {
-        base64: image.result,
+        base64,
         mimeType: "image/png",
-        responseId: response.id,
+        responseId: verification.id,
+        layoutValidation: 'passed',
       };
     },
   };

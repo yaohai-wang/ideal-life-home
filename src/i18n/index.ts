@@ -34,6 +34,9 @@ export function t(source: string, params?: Record<string, string | number | null
   return params ? translated.replace(/\{(\w+)\}/g, (token, name: string) => Object.hasOwn(params, name) ? String(params[name] ?? '') : token) : translated;
 }
 const errorAliases: Record<string, string> = {
+  'Please sign in.': '请先登录 Google 账户。',
+  'Google sign-in is not configured.': 'Google 登录尚未配置。',
+  'This request could not be verified.': '登录验证已失效，请重新登录后再试。',
   'Request exceeds the size limit.': '请求超过大小限制。',
   'Invalid JSON.': 'JSON 格式无效。',
   'The server could not complete this request.': '服务器未能完成此次请求。',
@@ -45,6 +48,12 @@ for (const [source, translations] of Object.entries(dictionary)) {
 /** System errors may have been saved in another language. Never use this for user content. */
 export function translateError(message?: string | null): string {
   if (!message) return '';
+  const verificationPrefix = '布局核对未完成，图片未保存。';
+  const prefix = [verificationPrefix, ...(dictionary[verificationPrefix] ?? [])].find(value => message.startsWith(value));
+  if (prefix) {
+    const detail = message.slice(prefix.length).trim();
+    return t(verificationPrefix) + (detail ? (current === 'en' ? ' ' : '') + translateError(detail) : '');
+  }
   return t(errorAliases[message] ?? translatedSources.get(message) ?? message);
 }
 

@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { catalogById } from "../../config/catalog";
-import type { ItemRecord, RoomRecord, StationPlacement } from "../../storage/db";
+import type { ItemRecord, PhotoCamera, RoomRecord, StationPlacement } from "../../storage/db";
 import { createCottageTexture } from "./RoomTextures";
 import { createFurnitureModel as furniture } from "./FurnitureModels";
 import { placementAtPoint } from "./placement-preview";
@@ -27,6 +27,28 @@ import { nearestStation } from "../../room/station-proximity";
 
 export type Station =
   "vision" | "journal" | "shop" | "archive" | "future" | "gallery" | "wallet";
+/** Capture values rather than live Three.js vectors, including first-person orientation. */
+export function capturePhotoCamera(camera: THREE.PerspectiveCamera, orbitTarget: THREE.Vector3, mode: HouseCameraMode): PhotoCamera {
+  const position = camera.getWorldPosition(new THREE.Vector3());
+  const quaternion = camera.getWorldQuaternion(new THREE.Quaternion());
+  const target = mode === 'first-person'
+    ? position.clone().add(camera.getWorldDirection(new THREE.Vector3()))
+    : orbitTarget.clone();
+  return { position: position.toArray(), target: target.toArray(), mode, fov: camera.fov, aspect: camera.aspect, quaternion: quaternion.toArray() };
+}
+/** Both animation frames and the shutter restore visibility after cancelling previews. */
+export function updateRoomModelVisibility(furniture: THREE.Group, stations: THREE.Group, stationWalls: ReadonlyMap<string, THREE.Object3D>, state: {
+  mode: HouseCameraMode; floor: number; transitionFloor: number | null; hiddenItemId?: string; hiddenStationId?: string;
+}) {
+  const topFloor = Math.max(state.floor, state.transitionFloor ?? 1);
+  for (const model of furniture.children) model.visible = (state.mode === 'house' || Number(model.userData.floorLevel ?? state.floor) <= topFloor)
+    && !(state.hiddenItemId !== undefined && model.userData.itemId === state.hiddenItemId);
+  for (const model of stations.children) {
+    const wall = stationWalls.get(`${model.userData.floorLevel}:${model.userData.wallSide}`);
+    model.visible = !(state.hiddenStationId !== undefined && model.userData.station === state.hiddenStationId) && !model.userData.inInventory && Boolean(wall?.visible)
+      && (state.mode === 'house' || Number(model.userData.floorLevel) <= topFloor);
+  }
+}
 export interface RoomControls {
   reset: () => void;
   beginStationPlacement?: (stationId: Station, onCommit: (station: StationPlacement) => Promise<boolean>, onEnd: () => void) => boolean;
@@ -35,7 +57,7 @@ export interface RoomControls {
   setRegionSelectHandler?: (handler?: (id: string) => void) => void;
   setEditHandler?: (handler?: (id: string, x: number, y: number) => void) => void;
   setCameraMode?: (mode: HouseCameraMode) => void;
-  getCaptureMetadata?: () => { camera?: { position: number[]; target: number[]; mode?: string }; floorLevel: number; resolvedEnvironment?: { season: string; hour: number } };
+  getCaptureMetadata?: () => { camera?: PhotoCamera; floorLevel: number; resolvedEnvironment?: { season: string; hour: number } };
   zoom: (direction: number) => void;
   capture: () => Promise<Blob>;
   previewPlacement: (
@@ -663,6 +685,15 @@ export function RoomWorld({
       return { inside: true, valid: result.valid, reason: result.reason };
     }
     const cancel = () => { finishPlacement(false); finishStationPlacement(); };
+    function updateSceneVisibility() {
+      architecture.setView(api.current.activeFloor, viewMode, camera, player.transitionFloor, controls.target);
+      exterior.setView(viewMode, camera);
+      updateRoomModelVisibility(furnitureGroup, stations, stationWalls, {
+        mode: viewMode, floor: api.current.activeFloor, transitionFloor: player.transitionFloor,
+        hiddenItemId: placement?.inside ? placement.itemId : undefined,
+        hiddenStationId: wallPlacement?.ghost.visible ? wallPlacement.id : undefined,
+      });
+    }
     const lostCapture = (event: PointerEvent) => {
       if (!wallPlacement && event.pointerId === gesture?.pointerId) cancel();
     };
@@ -716,7 +747,7 @@ export function RoomWorld({
       setRegionSelectHandler: handler => { regionSelect.current = handler; },
       setEditHandler: (handler) => { editHandler.current = handler; },
       setCameraMode: (mode) => { changeMode(mode); setCameraMode(mode); },
-      getCaptureMetadata: () => ({ camera: { position: camera.position.toArray(), target: controls.target.toArray(), mode: viewMode }, floorLevel: api.current.activeFloor, resolvedEnvironment: resolveEnvironment(api.current.room) }),
+      getCaptureMetadata: () => ({ camera: capturePhotoCamera(camera, controls.target, viewMode), floorLevel: api.current.activeFloor, resolvedEnvironment: resolveEnvironment(api.current.room) }),
       walk: player.press,
       previewPlacement,
       finishPlacement,
@@ -736,6 +767,7 @@ export function RoomWorld({
       capture: () =>
         new Promise((resolve, reject) => {
           cancel();
+          updateSceneVisibility();
           const background = scene.background;
           scene.background = new THREE.Color("#ecdfbc");
           renderScene();
@@ -926,15 +958,9 @@ export function RoomWorld({
       }
       if (!changed && !dirty && !playerChanged && !cameraChanged) return;
       dirty = false;
-      architecture.setView(api.current.activeFloor, viewMode, camera, player.transitionFloor, controls.target);
-      exterior.setView(viewMode, camera);
+      updateSceneVisibility();
       element.dataset.nearbyStation = nearbyStation ?? "";
       if (viewMode === "house") { if (upSign.current) upSign.current.style.visibility = "hidden"; if (downSign.current) downSign.current.style.visibility = "hidden"; }
-      for (const model of furnitureGroup.children) model.visible = (viewMode === "house" || Number(model.userData.floorLevel ?? api.current.activeFloor) <= Math.max(api.current.activeFloor, player.transitionFloor ?? 1)) && !(placement?.inside && model.userData.itemId === placement.itemId);
-      for (const model of stations.children) {
-        const wall = stationWalls.get(`${model.userData.floorLevel}:${model.userData.wallSide}`);
-        model.visible = !(wallPlacement?.ghost.visible && model.userData.station === wallPlacement.id) && !model.userData.inInventory && Boolean(wall?.visible) && (viewMode === "house" || Number(model.userData.floorLevel) <= Math.max(api.current.activeFloor, player.transitionFloor ?? 1));
-      }
       if (wallPlacement?.client && changed) updateStationPreview(wallPlacement.client.x, wallPlacement.client.y);
       renderScene();
       if (!reportedReady) {

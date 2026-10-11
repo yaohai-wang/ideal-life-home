@@ -6,12 +6,14 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { createAIService, modelRouting } from './ai';
 import { createApp } from './app';
+import { createAiStatusReader } from './ai-diagnostics';
 
 loadEnvironment({ path: '.env.local', quiet: true });
 
 const models = modelRouting();
 const key = process.env.OPENAI_API_KEY?.trim();
-const service = key && process.env.LIFE_DISABLE_AI !== '1' ? createAIService(new OpenAI({ apiKey: key, maxRetries: 0, timeout: 120_000 }), models) : undefined;
+const client = key && process.env.LIFE_DISABLE_AI !== '1' ? new OpenAI({ apiKey: key, maxRetries: 0, timeout: 180_000 }) : undefined;
+const service = client ? createAIService(client, models) : undefined;
 const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
 if (Boolean(googleClientId) !== Boolean(googleClientSecret)) throw new Error('Set both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to enable Google sign-in.');
@@ -22,7 +24,7 @@ const account = {
   publicUrl: process.env.LIFE_PUBLIC_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim() || 'http://127.0.0.1:4173',
   directory: process.env.LIFE_ACCOUNT_DIR || join(homedir(), '.ideal-life', 'accounts'),
 };
-const app = createApp({ service, models, account, operationDirectory: process.env.LIFE_OPERATION_DIR || join(homedir(), '.ideal-life', 'operations') });
+const app = createApp({ service, models, account, readAiStatus: createAiStatusReader(client, models), operationDirectory: process.env.LIFE_OPERATION_DIR || join(homedir(), '.ideal-life', 'operations') });
 
 const staticMode = process.env.RUN_STATIC === '1';
 if (staticMode) {

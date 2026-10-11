@@ -1,6 +1,8 @@
 import { t, translateError } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useAccount } from '../../account/AccountProvider';
+import { VisionModelHint } from '../settings/AISettings';
 import { acknowledgeOperation } from '../../ai/client';
 import { beginAiOperation, updateAiOperation } from '../../domain/ai-operations';
 import { saveLifePlan } from '../../domain/life-journal';
@@ -21,6 +23,8 @@ interface VisionPanelProps {
 const unfinished = (operation?: AiOperationRecord) => Boolean(operation && ['pending', 'running', 'unknown'].includes(operation.status));
 export function VisionPanel({ datasetId, chapterId, onClose, onSaved }: VisionPanelProps) {
     const key = visionDraftKey(datasetId, chapterId);
+    const { configured: accountConfigured, user, signOut } = useAccount();
+    const needsLogin = accountConfigured && !user;
     const data = useLiveQuery(async () => {
         const [profile, goals, operations] = await Promise.all([
             db.profiles.where('chapterId').equals(chapterId).filter((row) => row.datasetId === datasetId).first(),
@@ -194,6 +198,7 @@ export function VisionPanel({ datasetId, chapterId, onClose, onSaved }: VisionPa
         }
     }
     async function generate() {
+        if (needsLogin) { setError(t("登录 Google 账户后即可使用 AI，本地草稿会保留。")); return; }
         if (unfinished(operation))
             return recover();
         await action(async () => {
@@ -337,7 +342,7 @@ export function VisionPanel({ datasetId, chapterId, onClose, onSaved }: VisionPa
     const currentSummaryPage = Math.min(summaryPage, summaryPageCount - 1);
     const finalPage = draft.page >= pageCount - 1;
     const currentPageGoals = draft.plan?.goals.slice(draft.page * 3, draft.page * 3 + 3) ?? [];
-    const errorText = error || (operation?.status === 'failed' && !draft.plan && !reading ? t("暂时没能整理好，文字已保留。") : '');
+    const errorText = error || (operation?.status === 'failed' && !draft.plan && !reading ? translateError(operation.error) || t("暂时没能整理好，文字已保留。") : '');
     function back() {
         if (draft!.step === 4 && draft!.page > 0)
             patch({ page: draft!.page - 1 });
@@ -419,6 +424,8 @@ export function VisionPanel({ datasetId, chapterId, onClose, onSaved }: VisionPa
           {draft.goalsText.length > 3200 && <p className="vision-character-count">{draft.goalsText.length} / 4000</p>}
         </>}
         {draft.step === 2 && <>
+          <VisionModelHint disabled={locked} />
+          {needsLogin && <div className="vision-ai-login"><p>{t('登录 Google 账户后即可使用 AI，本地草稿会保留。')}</p><button type="button" className="vision-text-button" disabled={busy} onClick={() => void action(async () => { await persistQueue.current; await signOut(); })}>{t('前往登录')}</button></div>}
           <p className="vision-description">{t("几句话就好，也可以留空。")}</p>
           <label className="vision-field"><span className="vision-sr-only">{t("期待怎样的日常")}</span><textarea value={draft.idealLife} onChange={(event) => patch({ idealLife: event.target.value, plan: undefined, operationId: undefined, manual: false }, true)} disabled={locked} placeholder={t("有喜欢的工作，也有时间做饭、散步。")} maxLength={4000} rows={4}/></label>
           <div className="vision-time" role="group" aria-label={t("想象多久以后的生活")}>{([1, 2] as const).map((year) => <button type="button" key={year} className="vision-time-button" aria-pressed={draft.horizon === year} disabled={locked} onClick={() => patch({ horizon: year, plan: undefined, operationId: undefined, manual: false }, true)}>{t("{p0} 年后", { p0: year })}</button>)}</div>
