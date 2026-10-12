@@ -7,7 +7,7 @@
 - 私有仓库：https://github.com/yaohai-wang/ideal-life-home 。首次快照 `bdc6b97`，保留原 Git 历史及已有功能。
 - 开发预览：https://ideal-life-home-preview.yaohai-personal-world.workers.dev 。Worker 版本 `1ae3e1ea-6601-4c98-ab77-8a6785dbd7bc`；真实静态资源上传、AI Binding 与 SQLite Durable Object 创建成功。
 - Cloudflare 控制台确认 Workers Free / Current plan；GitHub Free，Actions $0 预算并开启 Stop usage。没有升级或新增付费服务。
-- [GitHub Actions 云端检查](https://github.com/yaohai-wang/ideal-life-home/actions/runs/38187024918)通过：安装、400项单元测试、构建、dry-run、原生 Worker 测试、15项浏览器测试。deploy 步骤按开关跳过；CI 验证不等于自动部署已接通。
+- [GitHub Actions 云端检查](https://github.com/yaohai-wang/ideal-life-home/actions/runs/38187024918)通过：安装、400项单元测试、构建、dry-run、原生 Worker 测试、15项浏览器测试。该次运行由 workflow_dispatch 手动触发，deploy 步骤按开关跳过；Git 推送已成功，但尚未观察到 push 触发记录，自动触发和自动部署仍需继续核对，不能视为已经接通。
 - 健康检查与浏览器会话 API 均为200。线上入场动画、3D房间、8模块入口、中文切换、390×844手机布置工作台通过；手机页面宽390，无横向溢出。浏览器控制台未做完整日志审计。
 - 真实 `env.AI` Qwen 调用：合成“散步与阅读”目标返回中文 summary 和2个结构化 goals，服务端 Schema/业务校验通过，端到端约1.6秒。这只证明一个真实样例可用，不能代表长期质量和稳定性。
 - 视觉测试**未验证**：测试工具给出的是JPEG字节，测试请求错误标记为PNG，因此在服务端图片签名检查时失败，未进入 Llama 推理。不是产品拍照功能或模型故障的证据。没有自动重试。
