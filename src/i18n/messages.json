@@ -1,4 +1,60 @@
 {
+  "选择家具": [
+    "Select furniture",
+    "家具を選択"
+  ],
+  "北侧": [
+    "North",
+    "北側"
+  ],
+  "南侧": [
+    "South",
+    "南側"
+  ],
+  "原木电视柜组合": [
+    "Oak TV console set",
+    "オークのテレビボードセット"
+  ],
+  "低矮橡木柜搭配平板电视，可开合柜门收纳客厅物品。": [
+    "A low oak console with a flat-screen TV and cabinet doors that open for living-room storage.",
+    "薄型テレビと低いオーク材のキャビネット。扉を開閉してリビングの小物を収納できます。"
+  ],
+  "电视": [
+    "TV",
+    "テレビ"
+  ],
+  "电视柜": [
+    "TV console",
+    "テレビボード"
+  ],
+  "影音": [
+    "Entertainment",
+    "映像・音響"
+  ],
+  "通透玻璃淋浴房": [
+    "Glass shower enclosure",
+    "ガラスのシャワーブース"
+  ],
+  "双格玻璃淋浴房，含低底盘、花洒、玻璃移门和置物台。": [
+    "A two-by-two-cell glass shower enclosure with a low tray, shower fittings, sliding glass panels, and a shelf.",
+    "低いトレー、シャワー、ガラスの引き戸、棚を備えた2×2マスのシャワーブース。"
+  ],
+  "淋浴房": [
+    "Shower enclosure",
+    "シャワーブース"
+  ],
+  "玻璃隔断": [
+    "Glass partition",
+    "ガラスの間仕切り"
+  ],
+  "干湿分离": [
+    "Separate wet and dry areas",
+    "洗い場と脱衣所の分離"
+  ],
+  "花洒": [
+    "Shower head",
+    "シャワーヘッド"
+  ],
   "任务返回的身份不匹配。": [
     "The identity returned by the task does not match.",
     "タスクによって返された ID が一致しません。"
@@ -4815,6 +4871,18 @@
     "Backup generated and download started: {p0} chapters, {p1} images.",
     "バックアップが生成され、ダウンロードが開始されました: {p0} チャプター、{p1} 画像。"
   ],
+  "备份已生成：{p0} 个章节、{p1} 张图片。": [
+    "Backup created: {p0} chapters, {p1} images.",
+    "バックアップを作成しました: {p0} 章、{p1} 枚の画像。"
+  ],
+  "如果没有自动下载，请点击下方链接保存备份。": [
+    "If the download did not start automatically, use the link below to save your backup.",
+    "自動でダウンロードされなかった場合は、下のリンクからバックアップを保存してください。"
+  ],
+  "保存备份 ZIP": [
+    "Save backup ZIP",
+    "バックアップ ZIP を保存"
+  ],
   "导出失败。": [
     "Export failed.",
     "エクスポートに失敗しました。"
@@ -6590,5 +6658,65 @@
   "以这张照片的布置为准。": [
     "Use the layout in this photo.",
     "この写真の配置をそのまま使います。"
+  ],
+  "请先切换到本地体验账号，再配置房间。": [
+    "Switch to the local account before configuring this room.",
+    "部屋を設定する前にローカルアカウントに切り替えてください。"
+  ],
+  "此房间布置仅用于当前本地账户。": [
+    "This room configuration is for the current local account.",
+    "この部屋の設定は現在のローカルアカウント用です。"
+  ],
+  "房间恢复备份无效，原有房间未修改。": [
+    "The room recovery backup is invalid. The existing room has not been changed.",
+    "部屋の復元用バックアップが無効です。元の部屋は変更されていません。"
+  ],
+  "房屋图片生成正在迁移验收，暂未启用。原照片和已有作品仍可使用。": [
+    "Home image generation is awaiting migration checks and is not enabled yet. Your original photos and saved works remain available.",
+    "住まいの画像生成は移行の検証中のため、まだ利用できません。元の写真と保存済み作品は引き続き利用できます。"
+  ],
+  "AI 免费额度或服务容量暂时不足，请稍后再试。其他功能不受影响。": [
+    "The free AI quota or service capacity is temporarily unavailable. Please try later. Other features remain available.",
+    "AIの無料枠または処理容量が不足しています。時間をおいてお試しください。他の機能は利用できます。"
+  ],
+  "AI 服务暂时不可用，输入已保留，请稍后手动重试。": [
+    "AI is temporarily unavailable. Your input is preserved; please retry manually later.",
+    "AIは一時的に利用できません。入力は保持されています。後ほど手動で再試行してください。"
+  ],
+  "AI 没有返回有效 JSON，内容未保存。请手动重试。": [
+    "AI did not return valid JSON. The result was not saved. Please retry manually.",
+    "AIが有効なJSONを返しませんでした。結果は保存されていません。手動で再試行してください。"
+  ],
+  "AI 响应超时，未自动重试。输入已保留，请稍后查询或手动重试。": [
+    "AI timed out without an automatic retry. Your input is preserved; check the task or retry manually later.",
+    "AIの応答がタイムアウトしました。自動再試行はしていません。入力は保持されています。後ほど状態を確認するか手動で再試行してください。"
+  ],
+  "今天的 AI 试运行预算已用完，请明天再试。其他功能不受影响。": [
+    "Today’s AI trial budget is used up. Please try tomorrow. Other features remain available.",
+    "本日のAI試用枠を使い切りました。明日お試しください。他の機能は利用できます。"
+  ],
+  "AI 请求较频繁，请稍后再试。": [
+    "AI requests are too frequent. Please try again later.",
+    "AIへのリクエストが多すぎます。時間をおいてお試しください。"
+  ],
+  "相同内容刚刚提交过，请查看原任务结果。": [
+    "This content was just submitted. Please check the original task.",
+    "同じ内容が直前に送信されています。元のタスクの結果を確認してください。"
+  ],
+  "分析资料过长，请减少内容后重试。": [
+    "There is too much material to analyze. Please shorten it and retry.",
+    "分析する内容が長すぎます。内容を減らして再試行してください。"
+  ],
+  "AI 暂未启用，输入会保留。房间和记账仍可使用。": [
+    "AI is not enabled yet. Your input is preserved. Your room and wallet remain available.",
+    "AIはまだ有効になっていません。入力は保持されます。部屋や家計簿は引き続き利用できます。"
+  ],
+  "房间截图无效或过大，请缩小窗口后重新拍摄。": [
+    "The room screenshot is invalid or too large. Reduce the window size and take another photo.",
+    "部屋の画像が無効か大きすぎます。ウィンドウを小さくして撮り直してください。"
+  ],
+  "房间截图尺寸过大，请缩小窗口后重新拍摄。": [
+    "The room screenshot dimensions are too large. Reduce the window size and take another photo.",
+    "部屋の画像サイズが大きすぎます。ウィンドウを小さくして撮り直してください。"
   ]
 }

@@ -25,9 +25,10 @@ const bathroomDetails: Record<string, {
     'bath-mirror': { description: '黄铜圆框浴室镜，建议靠墙摆放。', searchKeywords: ['镜子', '洗漱镜', '壁挂'] },
     'bath-towel-rack': { description: '搭配浴巾的双层落地毛巾架。', searchKeywords: ['浴巾架'] },
     'bath-shower': { description: '包含顶喷和手持喷头的淋浴花洒，建议靠墙摆放。', searchKeywords: ['淋浴器', '淋浴喷头'] },
+    'bath-shower-enclosure': { description: '双格玻璃淋浴房，含低底盘、花洒、玻璃移门和置物台。', searchKeywords: ['淋浴房', '玻璃隔断', '干湿分离', '花洒'] },
     'bath-tub': { description: '带龙头的独立式浴缸。', searchKeywords: ['泡澡', '水龙头'] },
 };
-function bathroomPiece(id: string, name: string, model: BathroomFurnitureKind, price: number, color = '#e3e5dd', accent = '#708783', variant?: string, width = 1): CatalogItem {
+function bathroomPiece(id: string, name: string, model: BathroomFurnitureKind, price: number, color = '#e3e5dd', accent = '#708783', variant?: string, width = 1, height = 1): CatalogItem {
     return {
         id: `cottage-${id}`,
         name,
@@ -37,7 +38,7 @@ function bathroomPiece(id: string, name: string, model: BathroomFurnitureKind, p
         category: 'furniture',
         price,
         width,
-        height: 1,
+        height,
         color,
         accent,
         variant,
@@ -65,5 +66,6 @@ export const bathroomFurniture: CatalogItem[] = [
     bathroomPiece('bath-mirror', '黄铜圆框浴室镜', 'bath-mirror', 40, '#b89b65', '#6c867f'),
     bathroomPiece('bath-towel-rack', '双层浴室毛巾架', 'bath-towel-rack', 30, '#b79d70', '#688779'),
     bathroomPiece('bath-shower', '复古淋浴花洒', 'bath-shower', 80, '#bda777', '#7c6b4d'),
+    bathroomPiece('bath-shower-enclosure', '通透玻璃淋浴房', 'bath-shower', 160, '#e4e6dd', '#879b94', 'enclosed', 2, 2),
     bathroomPiece('bath-tub', '奶油独立浴缸', 'bath-tub', 140, '#e4e4d7', '#99b4aa', undefined, 2),
 ];

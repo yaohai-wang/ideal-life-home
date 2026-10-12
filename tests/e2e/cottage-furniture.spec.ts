@@ -90,7 +90,7 @@ const bathroomFurnitureIds = [
   'cottage-bath-tall-cabinet', 'cottage-bath-wall-cabinet', 'cottage-bath-shelves',
   'cottage-laundry-basket', 'cottage-washer-front', 'cottage-washer-top', 'cottage-dryer',
   'cottage-laundry-tower', 'cottage-bath-mirror', 'cottage-bath-towel-rack',
-  'cottage-bath-shower', 'cottage-bath-tub',
+  'cottage-bath-shower', 'cottage-bath-tub', 'cottage-bath-shower-enclosure',
 ];
 
 test('浴室与洗衣系列完整显示，洗衣机可购买、拖放并在刷新后保留', async ({ page }) => {

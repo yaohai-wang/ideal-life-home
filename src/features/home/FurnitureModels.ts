@@ -445,7 +445,7 @@ export function createFurnitureModel(id: string, width?: number, depth?: number)
             case 'cabinet':
             case 'drawers':
             case 'wardrobe': {
-                const fd = Math.min(d, .76), h = kind === 'wardrobe' ? 2.1 : variant === 'tall' ? 1.75 : variant === 'glass' ? 1.85 : .9;
+                const fd = Math.min(d, .76), h = kind === 'wardrobe' ? 2.1 : variant === 'tall' ? 1.75 : variant === 'glass' ? 1.85 : variant === 'tv' ? .52 : .9;
                 const open = variant === 'open' || variant === 'glass';
                 cabinet(w, fd, h, kind !== 'drawers' && !open);
                 if (open) {
@@ -481,6 +481,24 @@ export function createFurnitureModel(id: string, width?: number, depth?: number)
                             drawer((i - (cols - 1) / 2) * w * .94 / cols, .17 + (j + .5) * (h - .23) / rows, w * .9 / cols, (h - .27) / rows, fd / 2);
                     if (variant === 'plant')
                         plant(0, h + .06, 0, .5);
+                }
+                if (variant === 'tv') {
+                    const screenWidth = w * .73, screenHeight = screenWidth * 9 / 16;
+                    const screenBottom = h + .18, screenZ = -fd * .08;
+                    for (const side of [-1, 1]) {
+                        rod([side * screenWidth * .29, screenBottom + .04, screenZ], [side * screenWidth * .34, h + .08, screenZ + .12], .027, METAL, 'metal');
+                        box([.22, .026, .19], [side * screenWidth * .34, h + .077, screenZ + .035], METAL, 'metal');
+                    }
+                    box([screenWidth, screenHeight, .065], [0, screenBottom + screenHeight / 2, screenZ], '#283537', 'metal');
+                    box([screenWidth - .075, screenHeight - .075, .012], [0, screenBottom + screenHeight / 2, screenZ + .04], '#496468', 'metal');
+                    // Quiet geometric scenery makes the screen readable without an image texture.
+                    box([screenWidth - .09, screenHeight * .26, .006], [0, screenBottom + screenHeight * .19, screenZ + .049], '#63796b');
+                    box([screenWidth - .09, screenHeight * .10, .007], [0, screenBottom + screenHeight * .10, screenZ + .054], '#92a491');
+                    const sun = cyl(screenHeight * .075, .007, [screenWidth * .28, screenBottom + screenHeight * .75, screenZ + .051], '#d8c998');
+                    sun.rotation.x = Math.PI / 2;
+                    box([.009, .009, .004], [screenWidth * .43, screenBottom + .018, screenZ + .035], '#aad09f', 'glow');
+                    box([.09, .023, .22], [w * .39, h + .075, fd * .15], METAL, 'metal');
+                    plant(-w * .41, h + .06, fd * .03, .35);
                 }
                 break;
             }

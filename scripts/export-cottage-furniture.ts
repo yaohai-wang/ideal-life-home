@@ -32,7 +32,10 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   await page.route('**/furniture-preview-render', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body></body></html>' }));
   await page.goto(`${baseUrl}/furniture-preview-render`);
-  const previewIds = process.env.MODEL_EXPORT_STATIONS_ONLY === '1' ? STATION_DEFINITIONS.map(item => `station-${item.id}`) : undefined;
+  // Keep existing thumbnails untouched when only a few catalogue models changed.
+  const previewIds = process.env.MODEL_EXPORT_PREVIEW_IDS
+    ? process.env.MODEL_EXPORT_PREVIEW_IDS.split(',').map(id => id.trim()).filter(Boolean)
+    : process.env.MODEL_EXPORT_STATIONS_ONLY === '1' ? STATION_DEFINITIONS.map(item => `station-${item.id}`) : undefined;
   const previews = await page.evaluate(async (onlyIds) => {
     const { renderFurniturePreviews } = await import(new URL('/scripts/render-furniture-previews.ts', location.href).href);
     return renderFurniturePreviews(onlyIds);

@@ -5,7 +5,7 @@ import { pickWallStationSurface } from "./wall-station-scene";
 import { wallStationPlacement } from "../../room/wall-station-placement";
 import { createStationModels } from "./StationModels";
 import { nearbyFurnitureAction, cabinetOpeningBlocked, furniturePose } from "../../room/furniture-interactions";
-import { saveRoomEdit } from "../../domain/room-edit";
+import { saveRoomEdit, type EditSnapshot } from "../../domain/room-edit";
 import { getWindows } from "../../room/house-layout";
 import { applyRegionMaterials } from "./RegionMaterials";
 import { itemFootprint } from "../../room/placement-geometry";
@@ -19,7 +19,7 @@ import { createFurnitureModel as furniture } from "./FurnitureModels";
 import { placementAtPoint } from "./placement-preview";
 import { createRoomPlayer, type WalkDirection } from "./RoomPlayer";
 import { ControlIcon } from "../../components/ControlIcon";
-import { FLOOR_HEIGHT, getSeason, getStations, stationRect, resolveEnvironment, STATION_DEFINITIONS, STATION_MOUNT_HEIGHT, stationMountHeight } from "../../room/house-layout";
+import { FLOOR_HEIGHT, getSeason, getStations, resolveEnvironment, STATION_DEFINITIONS, STATION_MOUNT_HEIGHT, stationMountHeight } from "../../room/house-layout";
 import { createHouseArchitecture, type HouseArchitecture, type HouseCameraMode } from "./HouseArchitecture";
 import "./house-scene.css";
 import { createSeasonalExterior } from "./SeasonalExterior";
@@ -100,7 +100,7 @@ export function RoomWorld({
   onReady,
   movementEnabled,
   onFloorChange,
-  quality = "auto", reducedMotion = false,
+  quality = "auto", reducedMotion = false, planView = false, onEdit, initialPlayerPosition, onCameraModeChange,
 }: {
   room: RoomRecord;
   items: ItemRecord[];
@@ -115,6 +115,12 @@ export function RoomWorld({
   movementEnabled: boolean;
   onFloorChange: (floor: number) => void;
   quality?: "auto" | "high" | "standard"; reducedMotion?: boolean;
+  /** A fitted overhead view for furnished floor-plan showcases. */
+  planView?: boolean;
+  /** Preview scenes can handle interactions without writing to the active save. */
+  onEdit?: (candidate: EditSnapshot) => Promise<unknown>;
+  initialPlayerPosition?: { x: number; z: number };
+  onCameraModeChange?: (mode: HouseCameraMode) => void;
 }) {
   const geometrySignature = JSON.stringify({ walls: room.walls ?? [], stairs: room.stairs, windows: room.windows?.map(({ open: _open, ...window }) => window) });
   const cameraMemory = useRef<{ position: THREE.Vector3; target: THREE.Vector3; mode: HouseCameraMode; fov: number } | null>(null);
@@ -135,6 +141,7 @@ export function RoomWorld({
     onReady,
     movementEnabled,
     onFloorChange,
+    planView, onEdit, onCameraModeChange,
   });
   api.current = {
     room,
@@ -148,6 +155,7 @@ export function RoomWorld({
     onReady,
     movementEnabled,
     onFloorChange,
+    planView, onEdit, onCameraModeChange,
   };
   const sceneRef = useRef<{
     scene: THREE.Scene;
@@ -175,6 +183,7 @@ export function RoomWorld({
   }, [locale]);
   const [error, setError] = useState("");
   const [interactionHint, setInteractionHint] = useState("");
+  const [interactionShortcut, setInteractionShortcut] = useState("E");
   const actionRef = useRef<(() => void) | undefined>(undefined);
   const editHandler = useRef<((id: string, x: number, y: number) => void) | undefined>(undefined);
   const [cameraMode, setCameraMode] = useState<HouseCameraMode>("room");
@@ -195,7 +204,7 @@ export function RoomWorld({
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: quality !== "standard",
         alpha: true,
         preserveDrawingBuffer: true,
       });
@@ -296,7 +305,7 @@ export function RoomWorld({
     const anchors = new Map<Station, THREE.Vector3>();
     const player = createRoomPlayer({
       scene, camera, host: element, canvas: renderer.domElement,
-      initialPosition: playerMemory.current?.floor === api.current.activeFloor ? playerMemory.current : undefined,
+      initialPosition: playerMemory.current?.floor === api.current.activeFloor ? playerMemory.current : initialPlayerPosition,
       getContext: () => api.current,
       getSigns: () => ({ up: upSign.current, down: downSign.current }),
       onTransition: setChangingFloor,
@@ -306,16 +315,12 @@ export function RoomWorld({
     let interacting = false;
     function updateInteraction() {
       if (!api.current.movementEnabled || api.current.editing) { if (interactionKey) { interactionKey = ""; setInteractionHint(""); actionRef.current = undefined; } return; }
-      if (player.posture) { nearbyStation = null; if (interactionKey !== "stand") { interactionKey = "stand"; setInteractionHint("起身"); actionRef.current = () => { player.stand(); dirty = true; }; } return; }
-      let action = nearbyFurnitureAction(api.current.room, api.current.items, api.current.activeFloor, { x: player.group.position.x, z: player.group.position.z });
-      if (action && nearbyStation) {
-        const station = getStations(api.current.room, api.current.items).find(entry => entry.id === nearbyStation)!;
-        const rect = stationRect(station), x = player.group.position.x + api.current.room.width / 2, y = player.group.position.z + api.current.room.height / 2;
-        const distance = Math.hypot(Math.max(rect.x - x, 0, x - rect.x - rect.width), Math.max(rect.y - y, 0, y - rect.y - rect.depth));
-        if (action.distance < distance) nearbyStation = null; else action = null;
-      }
-      const key = action ? `${action.id}:${action.label}` : "";
-      if (key === interactionKey) return; interactionKey = key; setInteractionHint(action?.label ?? "");
+      if (player.posture) { nearbyStation = null; if (interactionKey !== "stand") { interactionKey = "stand"; setInteractionHint("起身"); setInteractionShortcut("E"); actionRef.current = () => { player.stand(); dirty = true; }; } return; }
+      const action = nearbyFurnitureAction(api.current.room, api.current.items, api.current.activeFloor, { x: player.group.position.x, z: player.group.position.z });
+      // Keep a wall feature accessible even when its plaque hangs above usable furniture.
+      const shortcut = nearbyStation ? "F" : "E";
+      const key = action ? `${action.id}:${action.label}:${shortcut}` : "";
+      if (key === interactionKey) return; interactionKey = key; setInteractionHint(action?.label ?? ""); setInteractionShortcut(shortcut);
       actionRef.current = action ? () => {
         if (interacting) return;
         const state = api.current, item = state.items.find(item => item.id === action.id);
@@ -328,7 +333,9 @@ export function RoomWorld({
         interacting = true;
         const candidateRoom = action.kind === "window" ? { ...state.room, windows: getWindows(state.room).map(window => window.id === action.id ? { ...window, open: !window.open } : window) } : state.room;
         const candidateItems = item ? state.items.map(entry => entry.id === item.id ? { ...entry, interaction: { ...entry.interaction, ...(action.kind === "door" ? { doorOpen: !entry.interaction?.doorOpen } : { lightOn: entry.interaction?.lightOn === false }) } } : entry) : state.items;
-        void saveRoomEdit({ chapterId: state.room.chapterId, expectedRevision: state.room.revision, candidate: { room: candidateRoom, items: candidateItems } }).catch(cause => setError(cause.message)).finally(() => { interacting = false; interactionKey = ""; dirty = true; });
+        const candidate = { room: candidateRoom, items: candidateItems };
+        const save = state.onEdit ? state.onEdit(candidate) : saveRoomEdit({ chapterId: state.room.chapterId, expectedRevision: state.room.revision, candidate });
+        void save.catch(cause => setError(cause.message)).finally(() => { interacting = false; interactionKey = ""; dirty = true; });
       } : undefined;
     }
     const furnitureGroup = new THREE.Group();
@@ -688,6 +695,7 @@ export function RoomWorld({
     function updateSceneVisibility() {
       architecture.setView(api.current.activeFloor, viewMode, camera, player.transitionFloor, controls.target);
       exterior.setView(viewMode, camera);
+      exterior.group.visible = viewMode !== "room" || !api.current.planView;
       updateRoomModelVisibility(furnitureGroup, stations, stationWalls, {
         mode: viewMode, floor: api.current.activeFloor, transitionFloor: player.transitionFloor,
         hiddenItemId: placement?.inside ? placement.itemId : undefined,
@@ -697,11 +705,20 @@ export function RoomWorld({
     const lostCapture = (event: PointerEvent) => {
       if (!wallPlacement && event.pointerId === gesture?.pointerId) cancel();
     };
+    function fitPlanView() {
+      controls.minPolarAngle = .001;
+      controls.target.set(0, viewHeight, 0);
+      const halfHeight = Math.max(H / 2 + 1, (W / 2 + 1) / camera.aspect);
+      const distance = halfHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.position.set(0, viewHeight + distance, distance * .035);
+      controls.update();
+    }
     function changeMode(mode: HouseCameraMode) {
       cancel();
       player.stop(); viewMode = mode;
       element.dataset.cameraMode = mode;
       controls.enabled = mode !== "first-person";
+      controls.minPolarAngle = .35;
       player.group.visible = mode !== "first-person";
       scene.background = mode === "first-person" ? exterior.sky : null;
       scene.fog = mode === "first-person" ? exteriorFog : null;
@@ -719,6 +736,7 @@ export function RoomWorld({
           camera.position.copy(controls.target).add(offset);
         }
         controls.update();
+        if (mode === "room" && api.current.planView) fitPlanView();
       }
       dirty = true;
     }
@@ -791,6 +809,7 @@ export function RoomWorld({
         camera.position.copy(initial).add(new THREE.Vector3(0, viewHeight, 0))
           .sub(controls.target).multiplyScalar(Math.max(1, 1.22 / camera.aspect)).add(controls.target);
         fitted.copy(camera.position).y -= viewHeight;
+        if (viewMode === "room" && api.current.planView) fitPlanView();
       }
       camera.updateProjectionMatrix();
       dirty = true;
@@ -914,7 +933,7 @@ export function RoomWorld({
       if (event.key === "Home") { event.preventDefault(); controlsRef.current?.reset(); }
     };
     const escape = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "e" && !event.repeat && actionRef.current && !nearbyStation && !event.ctrlKey && !event.metaKey && !event.altKey && !(event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable=true]"))) { event.preventDefault(); actionRef.current(); return; }
+      if (event.key.toLowerCase() === (nearbyStation ? "f" : "e") && !event.repeat && actionRef.current && api.current.movementEnabled && !api.current.editing && !event.ctrlKey && !event.metaKey && !event.altKey && !(event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable=true]"))) { event.preventDefault(); actionRef.current(); return; }
       if (event.key.toLowerCase() === "e" && !event.repeat && nearbyStation && api.current.movementEnabled && !api.current.editing && !event.ctrlKey && !event.metaKey && !event.altKey && !(event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable=true]"))) {
         event.preventDefault(); api.current.onStation(nearbyStation); return;
       }
@@ -944,8 +963,10 @@ export function RoomWorld({
       frame = requestAnimationFrame(tick);
       const changed = viewMode !== "first-person" && controls.update();
       const playerChanged = player.update(delta);
+      const previousStation = nearbyStation;
       nearbyStation = player.transitionFloor === null && !api.current.editing ? nearestStation(api.current.room, api.current.items, api.current.activeFloor, { x: player.group.position.x, z: player.group.position.z }) : null;
       updateInteraction();
+      if (nearbyStation !== previousStation) dirty = true;
       let cameraChanged = false;
       if (viewMode === "first-person" && !player.posture) {
         camera.position.copy(player.group.position).add(new THREE.Vector3(0, 1.55, 0));
@@ -1032,7 +1053,9 @@ export function RoomWorld({
       }
     };
     if (cameraMemory.current) { const memory = cameraMemory.current; changeMode(memory.mode); camera.position.copy(memory.position); camera.fov = memory.fov; camera.updateProjectionMatrix(); controls.target.copy(memory.target); controls.update(); }
-    tick();
+    // Render after the furniture effects have populated the scene. This also
+    // cancels StrictMode's temporary mount before it compiles GPU programs.
+    frame = requestAnimationFrame(tick);
     return () => {
       cameraMemory.current = { position: camera.position.clone(), target: controls.target.clone(), mode: viewMode, fov: camera.fov };
       cancel();
@@ -1083,7 +1106,8 @@ export function RoomWorld({
       controlsRef.current = null;
     };
   }, [room.width, room.height, room.floors, geometrySignature, controlsRef]);
-  useEffect(() => { sceneRef.current?.setMode(cameraMode); }, [cameraMode]);
+  useEffect(() => { sceneRef.current?.setMode(cameraMode); }, [cameraMode, planView]);
+  useEffect(() => { api.current.onCameraModeChange?.(cameraMode); }, [cameraMode]);
   useEffect(() => { sceneRef.current?.updateEnvironment(); }, [room.environment]);
   useEffect(() => { const current = sceneRef.current; if (!current) return; current.renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality === "standard" ? 1 : 2)); current.controls.enableDamping = !reducedMotion; current.scene.traverse(object => { if (object instanceof THREE.DirectionalLight) { const resolution = quality === "standard" ? 1024 : 2048; if (object.shadow.mapSize.x !== resolution) { object.shadow.mapSize.set(resolution, resolution); object.shadow.map?.dispose(); object.shadow.map = null; } } }); current.invalidate(); }, [quality, reducedMotion]);
   useEffect(() => { if (editing && cameraMode !== "room") setCameraMode("room"); }, [editing, cameraMode]);
@@ -1107,7 +1131,12 @@ export function RoomWorld({
       model.userData.floorLevel = station.floorLevel;
       current.anchors.set(station.id, model.position.clone().add(new THREE.Vector3(0, Number(model.userData.anchorHeight), 0)));
     }
+    const placed = new Map(items.filter(item => item.state === "placed").map(item => [item.id, item]));
+    // Retain unchanged models and GPU programs while selecting or moving furniture.
+    // Rebuilding the whole furnished apartment made every edit recompile its shaders.
     for (const child of [...group.children]) {
+      const item = placed.get(child.userData.itemId);
+      if (item && child.userData.catalogId === item.catalogId) continue;
       child.traverse((object) => {
         if (
           object instanceof THREE.Mesh ||
@@ -1132,7 +1161,8 @@ export function RoomWorld({
     )) {
       const def = catalogById.get(item.catalogId);
       if (!def) continue;
-      const model = furniture(
+      const existing = group.children.find(child => child.userData.itemId === item.id);
+      const model = existing ?? furniture(
         item.catalogId,
         def.width * 0.9,
         def.height * 0.9,
@@ -1152,7 +1182,7 @@ export function RoomWorld({
       model.userData.itemId = item.id;
       model.userData.floorLevel = item.floorLevel ?? 1;
       model.userData.footprint = { width: footprint.width, height: footprint.depth };
-      group.add(model);
+      if (!existing) group.add(model);
       if (item.id === selectedId && editing && (item.floorLevel ?? 1) === activeFloor) {
         const helper = new THREE.BoxHelper(model, "#d39b48");
         group.add(helper);
@@ -1180,7 +1210,7 @@ export function RoomWorld({
         {([['room', '室内'], ['house', '整栋'], ['first-person', '第一视角']] as const).map(([mode, label]) => <button key={mode} type="button" className={cameraMode === mode ? "is-active" : ""} aria-pressed={cameraMode === mode} disabled={editing && mode !== "room"} onClick={() => setCameraMode(mode)}>{t(label)}</button>)}
       </div>}
       {cameraMode === "first-person" && <div className="first-person-guide"><span className="first-person-guide__desktop">{t("拖动画面环顾 · WASD / 方向键行走 · Esc 返回")}</span><span className="first-person-guide__mobile">{t("手指拖动画面环顾 · 方向按钮行走")}</span></div>}
-      {movementEnabled && interactionHint && <button className="room-object-action" onClick={() => actionRef.current?.()}>{t(interactionHint)} <small>E</small></button>}
+      {movementEnabled && interactionHint && <button className="room-object-action" onClick={() => actionRef.current?.()}>{t(interactionHint)} <small>{interactionShortcut}</small></button>}
       {movementEnabled && !error && <>
         {activeFloor < (room.floors ?? 1) && <span className="stair-sign" ref={upSign}><ControlIcon name="up" /><span>{t("{p0} 层", { p0: activeFloor + 1 })}</span></span>}
         {activeFloor > 1 && <span className="stair-sign stair-sign--down" ref={downSign}><ControlIcon name="down" /><span>{t("{p0} 层", { p0: activeFloor - 1 })}</span></span>}

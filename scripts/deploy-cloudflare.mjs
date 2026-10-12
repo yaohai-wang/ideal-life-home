@@ -1,0 +1,10 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const target = process.argv[2];
+if (!['preview', 'production'].includes(target)) throw new Error('Choose preview or production.');
+if (process.env.CLOUDFLARE_FREE_PLAN_CONFIRMED !== 'true') throw new Error('Confirm Workers Free plan before deployment; paid services are not authorized.');
+if (target === 'production' && process.env.CLOUDFLARE_PRODUCTION_APPROVED !== 'true') throw new Error('Production publication requires explicit owner approval.');
+const branch = process.env.GITHUB_REF_NAME || execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim();
+if (branch !== (target === 'production' ? 'main' : 'dev')) throw new Error('Branch does not match the deployment environment.');
+if (target === 'preview' && readFileSync('wrangler.jsonc', 'utf8').includes('REPLACE_WITH_WORKERS_SUBDOMAIN')) throw new Error('Set the preview Workers subdomain before publishing.');
+execFileSync('pnpm', ['exec', 'wrangler', 'deploy', '--env', target], { stdio: 'inherit', env: { ...process.env, CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' } });

@@ -5,6 +5,8 @@ import type { LifePlan, LifePlanInput } from "../src/domain/life-journal";
 import type { EvaluatedAction } from "../src/domain/economy";
 import { SafeAiError, safeAiFailure } from './ai-errors';
 import { assertLayoutValidation, futureEditPrompt, futureImageSize, layoutValidationInstructions, layoutValidationSchema, normalizeFutureLayout, readPng } from './future-render';
+export const roomInstructions = "观察房间参考截图、物品布局和用户描述，写出可用于未来居住场景生成的空间线索。只描述空间与可能的生活方式，不打分，不作心理诊断，不对用户说话。";
+export const goalInstructions = "你是生活目标规划助手。只根据用户提供的背景和目标排序；不要作心理诊断。每个目标给一个可执行的小行动。priority 必须从 1 到目标数且不重复；reward 只能是 10、20 或 40。保持简洁。";
 
 export interface ModelRouting {
   goal: string;
@@ -69,7 +71,7 @@ export function modelRouting(
   };
 }
 
-const goalSchema = {
+export const goalSchema = {
   type: "object",
   additionalProperties: false,
   required: ["goals"],
@@ -99,7 +101,7 @@ const goalSchema = {
     },
   },
 } as const;
-const roomSchema = {
+export const roomSchema = {
   type: "object",
   additionalProperties: false,
   required: ["summary", "lifestyleSignals"],
@@ -197,7 +199,7 @@ export function createAIService(
       const response = await client.responses.create({
         model: models.goal,
         store: false,
-        instructions: localizedInstructions("你是生活目标规划助手。只根据用户提供的背景和目标排序；不要作心理诊断。每个目标给一个可执行的小行动。priority 必须从 1 到目标数且不重复；reward 只能是 10、20 或 40。保持简洁。"),
+        instructions: localizedInstructions(goalInstructions),
         input: JSON.stringify({ profile, goals }),
         text: {
           format: {
@@ -218,7 +220,7 @@ export function createAIService(
       const response = await client.responses.create({
         model: models.room,
         store: false,
-        instructions: localizedInstructions("观察房间参考截图、物品布局和用户描述，写出可用于未来居住场景生成的空间线索。只描述空间与可能的生活方式，不打分，不作心理诊断，不对用户说话。"),
+        instructions: localizedInstructions(roomInstructions),
         input: [
           {
             role: "user",

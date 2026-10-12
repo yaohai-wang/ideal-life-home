@@ -61,6 +61,7 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [configured, setConfigured] = useState<boolean>();
+    const [serviceNotice, setServiceNotice] = useState('');
     const resumed = useRef(false);
     const ordered = [...photos].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const currentPhoto = ordered.find(photo => photo.chapterId === chapterId);
@@ -72,7 +73,10 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
     const pending = operation && ['pending', 'running', 'unknown', 'received'].includes(operation.status);
     const effectiveView = view === 'result' && !selected && !pending ? 'source' : view;
     useModuleBack(effectiveView === 'style' ? () => go('source') : effectiveView === 'reflection' ? () => setView('result') : effectiveView === 'source' && selected ? () => setView('result') : undefined);
-    useEffect(() => { fetch('/api/health').then(response => response.json()).then(value => setConfigured(Boolean(value.aiConfigured))).catch(() => setConfigured(false)); }, []);
+    useEffect(() => { fetch('/api/health').then(response => response.json()).then(value => {
+        setConfigured(Boolean(value.capabilities?.image ?? value.aiConfigured));
+        setServiceNotice(value.capabilities?.imageNotice ?? '');
+    }).catch(() => setConfigured(false)); }, []);
     useEffect(() => { if (!resumed.current && draft.ready && futureRows) {
         resumed.current = true;
         if (!futureRows.length && !selectedPhotoId && draft.value.step === 'style')
@@ -145,7 +149,7 @@ function FutureContent({ datasetId, chapterId, onGenerated, onTakePhoto, selecte
       <fieldset className="future-choice"><legend>{t("喜欢什么感觉？")}</legend>{futureStyles.map(style => <button key={style} aria-pressed={style === canonicalPreset(draft.value.style, futureStyles)} onClick={() => draft.update({ ...draft.value, style })}>{t(style)}</button>)}</fieldset>
       <fieldset className="future-choice"><legend>{t("材质与光线的变化")}</legend>{futureDegrees.map(degree => <button key={degree} aria-pressed={degree === canonicalPreset(draft.value.degree, futureDegrees)} onClick={() => draft.update({ ...draft.value, degree })}>{t(degree)}</button>)}</fieldset>
       <p className="future-caption">{t("保留照片中的家具位置与朝向，只调整材质和光线。")}</p>
-      {configured === false && <p className="future-caption">{t("AI 暂时不可用，你的选择已经保留。")}</p>}
+      {configured === false && <p className="future-caption">{serviceNotice ? t(serviceNotice) : t("AI 暂时不可用，你的选择已经保留。")}</p>}
       <div className="module-actions"><button className="button button--primary" disabled={!configured || !source || busy || Boolean(pending)} onClick={() => void generate()}>{t("画出未来的家")}</button></div>
     </>}
     {effectiveView === 'result' && <>

@@ -14,6 +14,6 @@ export default defineConfig({
     command: 'pnpm run dev:qa',
     url: baseURL,
     reuseExistingServer: false,
-    timeout: 30_000,
+    timeout: 120_000,
   },
 });

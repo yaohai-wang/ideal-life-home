@@ -11,7 +11,8 @@ interface HistoryEntry { revision: number; updatedAt: string; changedTables: str
 export function AccountSettings() {
   useLocale();
   const character = useCharacter();
-  const { user, sync, controller, signOut, refreshApp } = useAccount();
+  const { user, configured, storage, sync, controller, signOut, refreshApp } = useAccount();
+  const cloud = Boolean(user && storage === 'cloud');
   const [error, setError] = useState(''), [busy, setBusy] = useState(false), [importing, setImporting] = useState(false), [pendingLogout, setPendingLogout] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>();
   async function save(characterValue: CharacterId = getCharacter()) {
@@ -34,21 +35,25 @@ export function AccountSettings() {
       await controller?.flush(); setImporting(false); refreshApp();
     } finally { legacy.close(); }
   }
-  return <section className="account-settings"><div className="account-settings-heading"><div><span className="account-section-eyebrow">{a('account')}</span><h3>{user?.name ?? a('localMode')}</h3>{user && <p>{user.email}</p>}</div><span className={`account-status account-status--${user ? sync.status : 'local'}`}><i />{user ? a(sync.status) : a('localStatus')}</span></div>
-    {user && sync.updatedAt && <p className="account-last-save">{new Date(sync.updatedAt).toLocaleString(localeTag())} · {a('revision')} {sync.revision}</p>}
+  return <section className="account-settings"><div className="account-settings-heading"><div><span className="account-section-eyebrow">{a(storage === 'local' ? 'localAccount' : 'account')}</span><h3>{user?.name ?? a(storage === 'local' ? 'localHome' : 'localMode')}</h3>{user && <p>{user.email}</p>}</div><span className={`account-status account-status--${cloud ? sync.status : 'local'}`}><i />{cloud ? a(sync.status) : a('localStatus')}</span></div>
+    {storage === 'local' && <p className="account-local-note">{a('localStorageNote')}</p>}
+    {cloud && sync.updatedAt && <p className="account-last-save">{new Date(sync.updatedAt).toLocaleString(localeTag())} · {a('revision')} {sync.revision}</p>}
     <div className="account-preference-row"><strong>{a('language')}</strong><LocaleButtons onChange={() => void save()} /></div>
     <div className="account-avatar-settings"><strong>{a('character')}</strong><CharacterPicker value={character} onChange={value => { setCharacter(value); void save(value); }} /></div>
-    {user && sync.status === 'conflict' && <div className="account-conflict" role="alert"><p>{a('conflictDetail')}</p><div className="module-actions"><button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { await controller?.resolveConflict('cloud'); refreshApp(); })}>{a('cloudChoice')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { await controller?.resolveConflict('local'); })}>{a('localChoice')}</button></div></div>}
-    <div className="account-settings-actions">{user && <><button className="button" disabled={busy || sync.status === 'conflict' || sync.status === 'expired'} onClick={() => void run(async () => { await controller?.flush(); })}>{a('syncNow')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { try { const result = await accountJSON<{ entries: HistoryEntry[] }>('/api/account/history'); setHistory(result.entries); } catch { throw new Error(a('historyError')); } })}>{a('history')}</button><button className="button" disabled={busy} onClick={() => setImporting(!importing)}>{a('importLocal')}</button></>}
-    <button className="button" disabled={busy} onClick={() => void run(async () => { if (!await signOut()) setPendingLogout(true); })}>{user ? a('signOut') : a('signIn')}</button></div>
+    {cloud && sync.status === 'conflict' && <div className="account-conflict" role="alert"><p>{a('conflictDetail')}</p><div className="module-actions"><button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { await controller?.resolveConflict('cloud'); refreshApp(); })}>{a('cloudChoice')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { await controller?.resolveConflict('local'); })}>{a('localChoice')}</button></div></div>}
+    <div className="account-settings-actions">{cloud && <><button className="button" disabled={busy || sync.status === 'conflict' || sync.status === 'expired'} onClick={() => void run(async () => { await controller?.flush(); })}>{a('syncNow')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { try { const result = await accountJSON<{ entries: HistoryEntry[] }>('/api/account/history'); setHistory(result.entries); } catch { throw new Error(a('historyError')); } })}>{a('history')}</button></>}
+    {storage === 'local' && <button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button>}
+    {user && <button className="button" disabled={busy} onClick={() => setImporting(!importing)}>{a('importLocal')}</button>}
+    {(user || configured || storage !== 'local') && <button className="button" disabled={busy} onClick={() => void run(async () => { if (!await signOut()) setPendingLogout(true); })}>{user ? a('signOut') : a('signIn')}</button>}</div>
     {pendingLogout && <div className="account-conflict"><p>{a('signOutPending')}</p><div className="module-actions"><button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button><button className="button" disabled={busy} onClick={() => void run(async () => { await signOut(true); })}>{a('leaveLocal')}</button><button className="button" onClick={() => setPendingLogout(false)}>{a('cancel')}</button></div></div>}
-    {importing && <div className="account-conflict"><p>{a('importQuestion')}</p><div className="module-actions"><button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button><button className="button button--primary" disabled={busy || sync.status === 'conflict'} onClick={() => void run(importRecords)}>{a('confirmImport')}</button><button className="button" disabled={busy} onClick={() => setImporting(false)}>{a('cancel')}</button></div></div>}
-    {history && <div className="account-history"><h4>{a('history')}</h4>{!history.length ? <p>{a('historyEmpty')}</p> : <ol>{history.slice(0, 10).map(entry => <li key={entry.revision}><span>{a('revision')} {entry.revision}</span><time dateTime={entry.updatedAt}>{new Date(entry.updatedAt).toLocaleString(localeTag())}</time></li>)}</ol>}</div>}
+    {importing && <div className="account-conflict"><p>{a(storage === 'local' ? 'localImportQuestion' : 'importQuestion')}</p><div className="module-actions"><button className="button" disabled={busy} onClick={() => void run(download)}>{a('download')}</button><button className="button button--primary" disabled={busy || (cloud && sync.status === 'conflict')} onClick={() => void run(importRecords)}>{a('confirmImport')}</button><button className="button" disabled={busy} onClick={() => setImporting(false)}>{a('cancel')}</button></div></div>}
+    {cloud && history && <div className="account-history"><h4>{a('history')}</h4>{!history.length ? <p>{a('historyEmpty')}</p> : <ol>{history.slice(0, 10).map(entry => <li key={entry.revision}><span>{a('revision')} {entry.revision}</span><time dateTime={entry.updatedAt}>{new Date(entry.updatedAt).toLocaleString(localeTag())}</time></li>)}</ol>}</div>}
     {error && <p className="account-error" role="alert">{error}</p>}
   </section>;
 }
 export function AccountIndicator() {
   useLocale();
-  const { user, sync } = useAccount();
-  return <button className={`account-indicator account-status--${user ? sync.status : 'local'}`} onClick={() => { location.hash = '#/settings'; }} title={a('account')}><i /><span>{user ? a(sync.status) : a('localMode')}</span></button>;
+  const { user, storage, sync } = useAccount();
+  const cloud = Boolean(user && storage === 'cloud');
+  return <button className={`account-indicator account-status--${cloud ? sync.status : 'local'}`} onClick={() => { location.hash = '#/settings'; }} title={a(storage === 'local' ? 'localAccount' : 'account')}><i /><span>{cloud ? a(sync.status) : a(storage === 'local' ? 'localStatus' : 'localMode')}</span></button>;
 }

@@ -8,15 +8,22 @@
     "dev": "concurrently \"vite --host 127.0.0.1 --port 4173 --strictPort\" \"tsx watch server/index.ts\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test tests/e2e/iteration-*.spec.ts tests/e2e/account-ui.spec.ts tests/e2e/i18n-ui.spec.ts tests/e2e/ai-service-ui.spec.ts tests/e2e/wall-station-placement.spec.ts",
+    "test:e2e": "playwright test tests/e2e/iteration-*.spec.ts tests/e2e/account-ui.spec.ts tests/e2e/account-local-ui.spec.ts tests/e2e/i18n-ui.spec.ts tests/e2e/ai-service-ui.spec.ts tests/e2e/wall-station-placement.spec.ts tests/e2e/furnished-apartment.spec.ts tests/e2e/furnished-apartment-revision.spec.ts tests/e2e/apartment-nearby-interactions.spec.ts",
     "build": "tsc --noEmit && vite build && node scripts/build-server.mjs",
     "start": "node server-dist/index.mjs",
     "test:e2e:room": "playwright test tests/e2e/iteration-space.spec.ts tests/e2e/iteration-ui.spec.ts",
     "test:e2e:legacy": "playwright test tests/e2e/room-home.spec.ts tests/e2e/vision-panel.spec.ts tests/e2e/entry-transition.spec.ts tests/e2e/room-floors-wallet.spec.ts tests/e2e/furniture-drag.spec.ts tests/e2e/player-controls.spec.ts tests/e2e/cottage-furniture.spec.ts tests/e2e/house-planner.spec.ts tests/e2e/house-architecture.spec.ts",
     "test:e2e:iteration": "playwright test tests/e2e/iteration-*.spec.ts",
-    "dev:qa": "cross-env LIFE_API_PORT=4282 concurrently \"vite --host 127.0.0.1 --port 4281 --strictPort\" \"cross-env PORT=4282 LIFE_DISABLE_AI=1 LIFE_OPERATION_DIR=artifacts/qa-operations tsx server/index.ts\"",
+    "dev:qa": "cross-env LIFE_API_PORT=4282 GOOGLE_CLIENT_ID= GOOGLE_CLIENT_SECRET= LIFE_LOCAL_ONLY=0 LIFE_PUBLIC_URL=http://127.0.0.1:4281 concurrently \"vite --host 127.0.0.1 --port 4281 --strictPort\" \"cross-env PORT=4282 LIFE_DISABLE_AI=1 LIFE_OPERATION_DIR=artifacts/qa-operations tsx server/index.ts\"",
     "build:server": "node scripts/build-server.mjs",
-    "test:production": "node scripts/check-production.mjs"
+    "test:production": "node scripts/check-production.mjs",
+    "typecheck:cloudflare": "tsc --noEmit -p tsconfig.cloudflare.json",
+    "build:cloudflare": "pnpm run typecheck && pnpm run typecheck:cloudflare && vite build",
+    "dev:cloudflare": "cross-env CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev",
+    "check:cloudflare": "cross-env CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler deploy --dry-run --env preview --outdir artifacts/cloudflare-migration/worker",
+    "deploy:preview": "node scripts/deploy-cloudflare.mjs preview",
+    "deploy:production": "node scripts/deploy-cloudflare.mjs production",
+    "test:cloudflare": "node scripts/check-cloudflare-local.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.6",
@@ -30,6 +37,7 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261010.1",
     "@playwright/test": "^1.63.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",
@@ -44,7 +52,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "wrangler": "4.149.0"
   },
   "engines": {
     "node": ">=24 <25"

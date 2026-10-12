@@ -22,19 +22,48 @@ export interface AccountConfig {
   clientSecret: string;
   publicUrl: string;
   directory: string;
+  store?: AccountStorage;
+  /** Keep game snapshots on the player's device; authentication is optional. */
+  localOnly?: boolean;
   /** Dependency injection for deterministic OAuth tests; never controlled by requests. */
   fetch?: typeof globalThis.fetch;
   now?: () => number;
 }
-interface Session { userId: string; csrfToken: string; expiresAt: number }
-interface PendingLogin { verifier: string; expiresAt: number }
+export interface Session { userId: string; csrfToken: string; expiresAt: number }
+export interface PendingLogin { verifier: string; expiresAt: number }
 export interface AccountData { revision: number; snapshot: unknown | null; updatedAt: string | null }
 export interface AccountHistoryEntry { revision: number; updatedAt: string; changedTables: string[]; recordCount: number }
-interface AccountDocument extends AccountData { history: AccountHistoryEntry[] }
-const emptyDocument = (): AccountDocument => ({ revision: 0, snapshot: null, updatedAt: null, history: [] });
+export interface AccountDocument extends AccountData { history: AccountHistoryEntry[] }
+export type Awaitable<T> = T | Promise<T>;
+export interface AccountStorage {
+  user(id: string): Awaitable<AccountUser | null>;
+  saveUser(user: AccountUser): Awaitable<void>;
+  session(rawToken: string): Awaitable<Session | null>;
+  saveSession(rawToken: string, session: Session): Awaitable<void>;
+  deleteSession(rawToken: string): Awaitable<void>;
+  beginLogin(state: string, pending: PendingLogin): Awaitable<void>;
+  consumeLogin(state: string): Awaitable<PendingLogin | null>;
+  document(userId: string): Awaitable<AccountDocument>;
+  saveDocument(userId: string, baseRevision: number, snapshot: unknown, now: number): Awaitable<AccountDocument | null>;
+}
+export const emptyAccountDocument = (): AccountDocument => ({ revision: 0, snapshot: null, updatedAt: null, history: [] });
+export const MAX_ACCOUNT_HISTORY = 1000;
+
+/** Keep the complete current snapshot; bound only the change-summary history. */
+export function nextAccountDocument(current: AccountDocument, snapshot: unknown, now: number): AccountDocument {
+  const tables = isRecord(snapshot) && isRecord(snapshot.tables) ? snapshot.tables : isRecord(snapshot) ? snapshot : {};
+  const previous = isRecord(current.snapshot) && isRecord(current.snapshot.tables) ? current.snapshot.tables : isRecord(current.snapshot) ? current.snapshot : {};
+  const changedTables = [...new Set([...Object.keys(tables), ...Object.keys(previous)])]
+    .filter((name) => JSON.stringify(tables[name]) !== JSON.stringify(previous[name]));
+  const entry: AccountHistoryEntry = {
+    revision: current.revision + 1, updatedAt: new Date(now).toISOString(), changedTables,
+    recordCount: Object.values(tables).reduce<number>((count, rows) => count + (Array.isArray(rows) ? rows.length : 0), 0),
+  };
+  return { revision: entry.revision, snapshot, updatedAt: entry.updatedAt, history: [...current.history.slice(-(MAX_ACCOUNT_HISTORY - 1)), entry] };
+}
 
 /** Atomic files, one server process, on a persistent filesystem. Session tokens are only stored as hashes. */
-export class AccountStore {
+export class AccountStore implements AccountStorage {
   constructor(readonly directory: string) { mkdirSync(directory, { recursive: true, mode: 0o700 }); }
   private path(kind: string, id: string) {
     if (!/^[a-f0-9]{64}$/.test(id)) throw new Error('Invalid account storage key.');
@@ -76,23 +105,41 @@ export class AccountStore {
     rmSync(this.path('oauth', hash(state)), { force: true });
     return pending;
   }
-  document(userId: string): AccountDocument { return this.read<AccountDocument>('data', userId) ?? emptyDocument(); }
+  document(userId: string): AccountDocument { return this.read<AccountDocument>('data', userId) ?? emptyAccountDocument(); }
   saveDocument(userId: string, baseRevision: number, snapshot: unknown, now: number): AccountDocument | null {
     const current = this.document(userId);
     if (current.revision !== baseRevision) return null;
-    // Snapshot serialization is opaque to authentication, but table summaries remain useful in the UI.
-    const tables = isRecord(snapshot) && isRecord(snapshot.tables) ? snapshot.tables : isRecord(snapshot) ? snapshot : {};
-    const previous = isRecord(current.snapshot) && isRecord(current.snapshot.tables) ? current.snapshot.tables : isRecord(current.snapshot) ? current.snapshot : {};
-    const changedTables = [...new Set([...Object.keys(tables), ...Object.keys(previous)])]
-      .filter((name) => JSON.stringify(tables[name]) !== JSON.stringify(previous[name]));
-    const entry: AccountHistoryEntry = {
-      revision: current.revision + 1, updatedAt: new Date(now).toISOString(), changedTables,
-      recordCount: Object.values(tables).reduce<number>((count, rows) => count + (Array.isArray(rows) ? rows.length : 0), 0),
-    };
-    const next = { revision: entry.revision, snapshot, updatedAt: entry.updatedAt, history: [...current.history, entry] };
+    const next = nextAccountDocument(current, snapshot, now);
     this.write('data', userId, next);
     return next;
   }
+}
+
+/** Local-save mode may authenticate a player without creating server save files. */
+class MemoryAccountAuthStore implements AccountStorage {
+  private readonly users = new Map<string, AccountUser>();
+  private readonly sessions = new Map<string, Session>();
+  private readonly pending = new Map<string, PendingLogin>();
+  constructor(private readonly now: () => number) {}
+  user(id: string): AccountUser | null { const user = this.users.get(id); return user ? { ...user } : null; }
+  saveUser(user: AccountUser): void { this.users.set(user.id, { ...user }); }
+  session(rawToken: string): Session | null { const session = this.sessions.get(hash(rawToken)); return session ? { ...session } : null; }
+  saveSession(rawToken: string, session: Session): void {
+    for (const [id, previous] of this.sessions) if (previous.expiresAt <= this.now()) this.sessions.delete(id);
+    this.sessions.set(hash(rawToken), { ...session });
+  }
+  deleteSession(rawToken: string): void { this.sessions.delete(hash(rawToken)); }
+  beginLogin(state: string, pending: PendingLogin): void {
+    for (const [id, previous] of this.pending) if (previous.expiresAt <= this.now()) this.pending.delete(id);
+    this.pending.set(hash(state), { ...pending });
+  }
+  consumeLogin(state: string): PendingLogin | null {
+    const pending = this.pending.get(hash(state));
+    this.pending.delete(hash(state));
+    return pending ? { ...pending } : null;
+  }
+  document(): never { throw new Error('Game data is stored only on the player device.'); }
+  saveDocument(): never { throw new Error('Game data is stored only on the player device.'); }
 }
 
 function cookies(request: express.Request) {
@@ -113,31 +160,32 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
   if (publicUrl.protocol !== 'https:' && !(publicUrl.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(publicUrl.hostname))) throw new Error('LIFE_PUBLIC_URL must use HTTPS outside localhost.');
   const publicOrigin = publicUrl.origin;
   const secure = publicUrl.protocol === 'https:';
-  const store = configured && config ? new AccountStore(config.directory) : undefined;
   const now = config?.now ?? Date.now;
+  const localOnly = config?.localOnly === true;
+  const store = configured && config ? config.store ?? (localOnly ? new MemoryAccountAuthStore(now) : new AccountStore(config.directory)) : undefined;
   const fetchGoogle = config?.fetch ?? globalThis.fetch;
   const cookieOptions = { httpOnly: true, secure, sameSite: 'lax' as const, path: '/' };
-  const context = (request: express.Request) => {
+  const context = async (request: express.Request) => {
     if (!configured || !store) return null;
     const rawToken = cookies(request)[SESSION_COOKIE];
     if (!rawToken || !/^[A-Za-z0-9_-]{43}$/.test(rawToken)) return null;
-    const session = store.session(rawToken);
+    const session = await store.session(rawToken);
     if (!session || session.expiresAt <= now()) {
-      if (session) store.deleteSession(rawToken);
+      if (session) await store.deleteSession(rawToken);
       return null;
     }
-    const user = store.user(session.userId);
+    const user = await store.user(session.userId);
     return user ? { user, session, rawToken } : null;
   };
-  const requireSession: express.RequestHandler = (request, response, next) => {
+  const requireSession: express.RequestHandler = async (request, response, next) => {
     if (!configured) { response.status(503).json({ error: 'Google sign-in is not configured.', code: 'account_not_configured' }); return; }
-    const account = context(request);
+    const account = await context(request);
     if (!account) { response.status(401).json({ error: 'Please sign in.', code: 'sign_in_required' }); return; }
     response.locals.account = account;
     next();
   };
   const requireCsrf: express.RequestHandler = (request, response, next) => {
-    const account = response.locals.account as NonNullable<ReturnType<typeof context>>;
+    const account = response.locals.account as NonNullable<Awaited<ReturnType<typeof context>>>;
     const csrfToken = request.get('x-csrf-token') ?? '';
     if (request.get('origin') !== publicOrigin || !equal(csrfToken, account.session.csrfToken)) {
       response.status(403).json({ error: 'This request could not be verified.', code: 'csrf_failed' }); return;
@@ -149,15 +197,20 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
     response.set('Referrer-Policy', 'no-referrer');
     next();
   });
-  router.get('/session', (request, response) => {
-    const account = context(request);
-    response.json({ configured, user: account?.user ?? null, ...(account ? { csrfToken: account.session.csrfToken } : {}) });
+  // Reject before authentication and body parsing: local mode never reads or
+  // accepts an account snapshot, even if an old client still tries to sync.
+  if (localOnly) router.use(['/data', '/history'], (_request, response) => {
+    response.status(409).json({ error: 'Game data is saved only on this device.', code: 'local_storage_only' });
   });
-  router.get('/google', (_request, response) => {
+  router.get('/session', async (request, response) => {
+    const account = await context(request);
+    response.json({ configured, storage: localOnly ? 'local' : 'cloud', user: account?.user ?? null, ...(account ? { csrfToken: account.session.csrfToken } : {}) });
+  });
+  router.get('/google', async (_request, response) => {
     if (!configured || !store || !config) { response.status(503).json({ error: 'Google sign-in is not configured.', code: 'account_not_configured' }); return; }
     const state = token();
     const verifier = token();
-    store.beginLogin(state, { verifier, expiresAt: now() + STATE_MS });
+    await store.beginLogin(state, { verifier, expiresAt: now() + STATE_MS });
     response.cookie(STATE_COOKIE, state, { ...cookieOptions, maxAge: STATE_MS });
     const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     url.search = new URLSearchParams({
@@ -173,7 +226,7 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
     const stateCookie = cookies(request)[STATE_COOKIE] ?? '';
     response.clearCookie(STATE_COOKIE, cookieOptions);
     if (!/^[A-Za-z0-9_-]{43}$/.test(state) || !equal(state, stateCookie)) { response.redirect('/?authError=invalid_state'); return; }
-    const pending = store.consumeLogin(state);
+    const pending = await store.consumeLogin(state);
     if (!pending || pending.expiresAt <= now()) { response.redirect('/?authError=expired'); return; }
     if (request.query.error) { response.redirect('/?authError=cancelled'); return; }
     const code = typeof request.query.code === 'string' ? request.query.code : '';
@@ -199,11 +252,11 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
       const picture = typeof profile.picture === 'string' && /^https:\/\//.test(profile.picture) ? profile.picture.slice(0, 2000) : '';
       const user: AccountUser = { id: hash(`google:${profile.sub}`), email: profile.email,
         name: typeof profile.name === 'string' ? profile.name.slice(0, 200) : profile.email.split('@')[0], picture };
-      store.saveUser(user);
+      await store.saveUser(user);
       const existingToken = cookies(request)[SESSION_COOKIE];
-      if (existingToken) store.deleteSession(existingToken);
+      if (existingToken) await store.deleteSession(existingToken);
       const rawToken = token();
-      store.saveSession(rawToken, { userId: user.id, csrfToken: token(), expiresAt: now() + SESSION_MS });
+      await store.saveSession(rawToken, { userId: user.id, csrfToken: token(), expiresAt: now() + SESSION_MS });
       response.cookie(SESSION_COOKIE, rawToken, { ...cookieOptions, maxAge: SESSION_MS });
       response.redirect('/');
     } catch {
@@ -211,31 +264,31 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
       response.redirect('/?authError=sign_in_failed');
     }
   });
-  router.post('/logout', requireSession, requireCsrf, (_request, response) => {
-    store!.deleteSession(response.locals.account.rawToken);
+  router.post('/logout', requireSession, requireCsrf, async (_request, response) => {
+    await store!.deleteSession(response.locals.account.rawToken);
     response.clearCookie(SESSION_COOKIE, cookieOptions);
     response.json({ ok: true });
   });
-  router.get('/data', requireSession, (_request, response) => {
-    response.json(publicDocument(store!.document(response.locals.account.user.id)));
+  router.get('/data', requireSession, async (_request, response) => {
+    response.json(publicDocument(await store!.document(response.locals.account.user.id)));
   });
-  router.put('/data', requireSession, requireCsrf, express.json({ limit: MAX_ACCOUNT_BYTES }), (request, response) => {
+  router.put('/data', requireSession, requireCsrf, express.json({ limit: MAX_ACCOUNT_BYTES }), async (request, response) => {
     const input = request.body as Record<string, unknown> | undefined;
     if (!input || !Number.isSafeInteger(input.baseRevision) || Number(input.baseRevision) < 0 || !isRecord(input.snapshot)) {
       response.status(400).json({ error: 'A non-negative baseRevision and snapshot object are required.', code: 'invalid_snapshot' }); return;
     }
     const userId = response.locals.account.user.id;
-    const next = store!.saveDocument(userId, Number(input.baseRevision), input.snapshot, now());
+    const next = await store!.saveDocument(userId, Number(input.baseRevision), input.snapshot, now());
     if (!next) {
-      const latest = store!.document(userId);
+      const latest = await store!.document(userId);
       response.status(409).json({ error: 'This account was changed in another session. Reload before saving.', code: 'revision_conflict', revision: latest.revision, updatedAt: latest.updatedAt }); return;
     }
     response.json(publicDocument(next));
   });
-  router.get('/history', requireSession, (request, response) => {
+  router.get('/history', requireSession, async (request, response) => {
     const before = request.query.beforeRevision === undefined ? Number.MAX_SAFE_INTEGER : Number(request.query.beforeRevision);
     if (!Number.isSafeInteger(before) || before < 1) { response.status(400).json({ error: 'Invalid history cursor.', code: 'invalid_cursor' }); return; }
-    const history = store!.document(response.locals.account.user.id).history.filter((entry) => entry.revision < before);
+    const history = (await store!.document(response.locals.account.user.id)).history.filter((entry) => entry.revision < before);
     const entries = history.slice(-100).reverse();
     response.json({ entries, nextBefore: history.length > 100 ? entries.at(-1)!.revision : null });
   });
@@ -247,10 +300,10 @@ export function configureAccounts(app: express.Express, config?: AccountConfig) 
   return {
     configured, publicOrigin,
     /** The caller must apply this before every account-scoped AI endpoint. */
-    protect: (request: express.Request, response: express.Response, next: express.NextFunction) => {
+    protect: async (request: express.Request, response: express.Response, next: express.NextFunction) => {
       if (!configured) { next(); return; }
       response.set('Cache-Control', 'no-store');
-      requireSession(request, response, (error?: unknown) => {
+      await requireSession(request, response, (error?: unknown) => {
         if (error) { next(error); return; }
         if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) next();
         else requireCsrf(request, response, next);

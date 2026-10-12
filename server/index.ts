@@ -18,13 +18,18 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
 if (Boolean(googleClientId) !== Boolean(googleClientSecret)) throw new Error('Set both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to enable Google sign-in.');
 if (process.env.LIFE_REQUIRE_GOOGLE_AUTH === '1' && (!googleClientId || !googleClientSecret)) throw new Error('Google sign-in is required for this deployment. Configure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET before starting.');
+const localOnly = process.env.LIFE_LOCAL_ONLY === '1';
 const account = {
   clientId: googleClientId ?? '',
   clientSecret: googleClientSecret ?? '',
   publicUrl: process.env.LIFE_PUBLIC_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim() || 'http://127.0.0.1:4173',
   directory: process.env.LIFE_ACCOUNT_DIR || join(homedir(), '.ideal-life', 'accounts'),
+  localOnly,
 };
-const app = createApp({ service, models, account, readAiStatus: createAiStatusReader(client, models), operationDirectory: process.env.LIFE_OPERATION_DIR || join(homedir(), '.ideal-life', 'operations') });
+const app = createApp({
+  service, models, account, localOnly, readAiStatus: createAiStatusReader(client, models),
+  operationDirectory: localOnly ? undefined : process.env.LIFE_OPERATION_DIR || join(homedir(), '.ideal-life', 'operations'),
+});
 
 const staticMode = process.env.RUN_STATIC === '1';
 if (staticMode) {

@@ -7,7 +7,7 @@ import type { AiService, GoalInput, ModelRouting } from "./ai";
 import type { LifePlanInput } from "../src/domain/life-journal";
 import { validateLifePlanInput } from "../src/domain/life-schemas";
 import type { DailyInput, CorrectionRequest } from "./life-ai";
-import { PersistentOperationStore, type Operation, type OperationKind } from "./operation-store";
+import { LocalOperationRepository, PersistentOperationStore, TransientOperationRepository, TransientResultBudget, type Operation, type OperationKind, type OperationOutcome, type OperationRepository } from "./operation-store";
 import { safeAiFailure } from './ai-errors';
 import { uncheckedAiStatus, type AiStatus } from './ai-diagnostics';
 
@@ -192,11 +192,21 @@ export function createApp(options: {
   service?: AiService;
   models: ModelRouting;
   operationDirectory?: string;
+  operationStore?: (scope: string) => OperationRepository;
+  localOnly?: boolean;
   account?: AccountConfig;
   readAiStatus?: () => Promise<AiStatus>;
+  /** Cloud adapters keep reservations durable even when game saves are device-only. */
+  requestOperations?: (request: express.Request, response: express.Response) => OperationRepository;
+  defer?: (work: Promise<void>) => void;
+  capabilities?: { text: boolean; room: boolean; image: boolean; imageNotice?: string };
+  jsonLimit?: string;
+  fingerprintInput?: (kind: OperationKind, body: unknown, locale: string) => string;
 }) {
   const app = express();
-  const operations: Map<string, Operation> = options.operationDirectory ? new PersistentOperationStore(options.operationDirectory) : new Map<string, Operation>();
+  const localOnly = options.localOnly ?? options.account?.localOnly ?? false;
+  const transientBudget = new TransientResultBudget();
+  const operations = localOnly ? new TransientOperationRepository({ budget: transientBudget }) : options.operationStore?.('anonymous') ?? new LocalOperationRepository(options.operationDirectory ? new PersistentOperationStore(options.operationDirectory) : undefined);
   app.disable("x-powered-by");
   app.use("/api", (request, response, next) => {
     const origin = request.get("origin");
@@ -214,27 +224,30 @@ export function createApp(options: {
     next();
   });
   const accounts = configureAccounts(app, options.account);
-  app.use(express.json({ limit: "12mb" }));
-  const accountOperations = new Map<string, Map<string, Operation>>();
+  app.use(express.json({ limit: options.jsonLimit ?? "12mb" }));
+  const accountOperations = new Map<string, OperationRepository>();
   function scopedOperations(response: express.Response) {
+    if (options.requestOperations) return options.requestOperations(response.req, response);
     const userId = accounts.userId(response);
     if (!userId) return operations;
     let scoped = accountOperations.get(userId);
     if (!scoped) {
-      scoped = options.operationDirectory
+      scoped = localOnly ? new TransientOperationRepository({ budget: transientBudget }) : options.operationStore?.(userId) ?? new LocalOperationRepository(options.operationDirectory
         ? new PersistentOperationStore(join(options.operationDirectory, "accounts", userId))
-        : new Map<string, Operation>();
+        : undefined);
       accountOperations.set(userId, scoped);
     }
     return scoped;
   }
-  app.get("/api/health", (_request, response) =>
+  app.get("/api/health", (_request, response) => {
     response.json({
       ok: true,
       aiConfigured: Boolean(options.service),
       models: options.models,
-    }),
-  );
+      storage: localOnly ? 'browser' : 'server',
+      ...(options.capabilities ? { capabilities: options.capabilities } : {}),
+    });
+  });
   app.use("/api", accounts.protect);
   app.get('/api/ai/status', async (_request, response) => {
     response.set('Cache-Control', 'no-store');
@@ -253,7 +266,7 @@ export function createApp(options: {
       error: operation.error,
     };
   }
-  function start(
+  async function start(
     kind: OperationKind,
     body: unknown,
     work: () => Promise<unknown>,
@@ -262,46 +275,51 @@ export function createApp(options: {
     const operations = scopedOperations(response);
     const operationId = (body as { operationId: string }).operationId;
     const fingerprint = createHash("sha256")
-      .update(JSON.stringify(body))
+      .update(options.fingerprintInput?.(kind, body, response.req.get('x-life-locale') ?? 'zh') ?? JSON.stringify(body))
       .digest("hex");
-    const previous = operations.get(operationId);
-    if (previous) {
-      if (previous.kind !== kind || previous.fingerprint !== fingerprint) {
-        response.status(409).json({ error: "同一操作编号的输入已经改变。" });
-        return;
-      }
+    const operation: Operation = {
+      id: operationId, kind, fingerprint, createdAt: Date.now(), status: "running",
+    };
+    const reservation = await operations.reserve(operation, MAX_OPERATIONS);
+    if (reservation.state === 'conflict') {
+      response.status(409).json({ error: "同一操作编号的输入已经改变。" });
+      return;
+    }
+    if (reservation.state === 'existing') {
+      const previous = reservation.operation;
       response
         .status(previous.status === "running" ? 202 : 200)
         .json(publicOperation(previous));
       return;
     }
-    if ([...operations.values()].filter((operation) => !operation.acknowledged && ["running", "unknown"].includes(operation.status)).length >= MAX_OPERATIONS) {
+    if (reservation.state === 'limit') {
       response
         .status(429)
-        .json({ error: "等待中的 AI 操作太多，请稍后再试。" });
+        .json({ error: reservation.error ?? "等待中的 AI 操作太多，请稍后再试。" });
       return;
     }
-    const operation: Operation = {
-      id: operationId,
-      kind,
-      fingerprint,
-      createdAt: Date.now(),
-      status: "running",
-    };
-    operations.set(operationId, operation);
-    void Promise.resolve().then(work)
-      .then((result) => {
-        operation.acknowledged = operations.get(operation.id)?.acknowledged;
-        operation.result = operation.acknowledged ? undefined : result;
-        operation.status = "completed";
-        operations.set(operation.id, operation);
-      })
-      .catch((cause) => {
-        operation.acknowledged = operations.get(operation.id)?.acknowledged;
-        operation.error = safeAiFailure(cause);
-        operation.status = "failed";
-        operations.set(operation.id, operation);
-      });
+    const workPromise = (async () => {
+      let outcome: OperationOutcome;
+      try {
+        outcome = { status: 'completed', result: await work() };
+      } catch (cause) {
+        outcome = { status: 'failed', error: safeAiFailure(cause) };
+      }
+      // Retry only persistence of the same outcome. A storage outage must not repeat paid AI
+      // or turn a successful generation into an invented model failure.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await operations.complete(operation.id, outcome);
+          return;
+        } catch {
+          if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 500 : 1500));
+        }
+      }
+      // Keep the original reservation. Never retry paid AI automatically after a storage failure.
+      console.error('AI operation persistence failed; the existing request was not retried.');
+    })();
+    if (options.defer) options.defer(workPromise);
+    else void workPromise;
     response.status(202).json(publicOperation(operation));
   }
   function route<T>(
@@ -310,14 +328,14 @@ export function createApp(options: {
     validate: (body: unknown) => T,
     run: (input: T, service: AiService) => Promise<unknown>,
   ) {
-    app.post(path, (request, response) => {
+    app.post(path, async (request, response, next) => {
       if (!options.service) {
         response.status(503).json({ error: "尚未配置 OpenAI API 密钥。" });
         return;
       }
+      let input: T;
       try {
-        const input = validate(request.body);
-        start(kind, input, () => withRequestLocale(request.get('x-life-locale'), () => run(input, options.service!)), response);
+        input = validate(request.body);
       } catch (cause) {
         response
           .status(
@@ -328,7 +346,11 @@ export function createApp(options: {
           .json({
             error: cause instanceof Error ? cause.message : "请求无效。",
           });
+        return;
       }
+      try {
+        await start(kind, input, () => withRequestLocale(request.get('x-life-locale'), () => run(input, options.service!)), response);
+      } catch (cause) { next(cause); }
     });
   }
   route("/api/life/plan", "life", validateLifeRequest, (input, service) => {
@@ -360,9 +382,9 @@ export function createApp(options: {
     validateFutureRequest,
     (input, service) => service.generateFuture(input),
   );
-  app.get("/api/operations/:id", (request, response) => {
+  app.get("/api/operations/:id", async (request, response) => {
     const operations = scopedOperations(response);
-    const operation = operations.get(request.params.id);
+    const operation = await operations.get(request.params.id);
     if (!operation) {
       response
         .status(404)
@@ -371,14 +393,12 @@ export function createApp(options: {
     }
     response.json(publicOperation(operation));
   });
-  app.post("/api/operations/:id/ack", (request, response) => {
+  app.post("/api/operations/:id/ack", async (request, response) => {
     const operations = scopedOperations(response);
-    const operation = operations.get(request.params.id);
-    if (!operation || (operation.status !== "completed" && request.body?.discard !== true)) {
+    if (!await operations.ack(request.params.id, request.body?.discard === true)) {
       response.status(404).json({ error: "没有可确认的已完成操作。" });
       return;
     }
-    operations.set(operation.id, { ...operation, result: undefined, acknowledged: true });
     response.json({ ok: true });
   });
   app.use((cause: unknown, _request: express.Request, response: express.Response, _next: express.NextFunction) => {

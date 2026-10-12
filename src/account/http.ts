@@ -12,11 +12,20 @@ export class AccountRequestError extends Error {
 }
 export async function accountJSON<T>(url: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
+  const callerSignal = init?.signal;
+  const abortFromCaller = () => controller.abort(callerSignal?.reason);
+  if (callerSignal?.aborted) abortFromCaller();
+  else callerSignal?.addEventListener('abort', abortFromCaller, { once: true });
+  // A sleeping free host can need about a minute to become ready. Wait for the
+  // original request; never retry a write whose outcome may already be committed.
+  const timer = setTimeout(() => controller.abort(), 90_000);
   try {
     const response = await accountFetch(url, { ...init, signal: controller.signal });
     const value = await response.json();
     if (!response.ok) throw new AccountRequestError(response.status, value.code ?? '', value.error ?? 'Account service unavailable');
     return value as T;
-  } finally { clearTimeout(timer); }
+  } finally {
+    clearTimeout(timer);
+    callerSignal?.removeEventListener('abort', abortFromCaller);
+  }
 }

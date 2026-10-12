@@ -1,11 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Server } from 'node:http';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createApp } from '../server/app';
-import { type AccountConfig } from '../server/account';
+import { AccountStore, type AccountConfig } from '../server/account';
 import { modelRouting, type AiService } from '../server/ai';
 
 const ORIGIN = 'http://127.0.0.1:4173';
@@ -14,6 +14,7 @@ const servers: Server[] = [];
 afterEach(async () => {
   await Promise.all(servers.splice(0).map((server) => new Promise<void>((resolve) => server.close(() => resolve()))));
   directories.splice(0).forEach((directory) => rmSync(directory, { force: true, recursive: true }));
+  vi.restoreAllMocks();
 });
 const directory = () => { const value = mkdtempSync(join(tmpdir(), 'life-account-test-')); directories.push(value); return value; };
 const snapshot = (title: string) => ({ format: 'ideal-life-account', version: 1, tables: { goals: [{ id: 'goal-1', title }], settings: [] } });
@@ -56,7 +57,7 @@ async function login(client: Awaited<ReturnType<typeof start>>) {
 describe('Google account authentication and durable data', () => {
   it('reports unconfigured sign-in without inventing an account', async () => {
     const client = await start();
-    expect(await (await client.request('/api/account/session')).json()).toEqual({ configured: false, user: null });
+    expect(await (await client.request('/api/account/session')).json()).toEqual({ configured: false, storage: 'cloud', user: null });
     expect((await client.request('/api/account/google')).status).toBe(503);
     expect((await client.request('/api/account/data')).status).toBe(503);
   });
@@ -146,7 +147,7 @@ describe('Google account authentication and durable data', () => {
     expect((await client.request('/api/account/logout', { method: 'POST', headers: { cookie: auth.cookie } })).status).toBe(403);
     expect((await client.request('/api/account/logout', { method: 'POST', headers: auth.headers })).status).toBe(200);
     expect((await client.request('/api/account/data', { headers: auth.headers })).status).toBe(401);
-    expect(await (await client.request('/api/account/session', { headers: auth.headers })).json()).toEqual({ configured: true, user: null });
+    expect(await (await client.request('/api/account/session', { headers: auth.headers })).json()).toEqual({ configured: true, storage: 'cloud', user: null });
   });
 
   it('requires authentication and scopes AI operation results and acknowledgements by account', async () => {
@@ -209,5 +210,63 @@ describe('Google account authentication and durable data', () => {
     expect(() => createApp({ models: modelRouting({}), account: { ...config(), publicUrl: 'http://example.com' } })).toThrow('HTTPS');
     const client = await start({ ...config(), publicUrl: 'https://life.example.com' });
     expect((await client.request('/api/account/google')).headers.get('set-cookie')).toContain('Secure');
+  });
+});
+
+describe('player-device storage mode', () => {
+  it('reports local storage without Google sign-in and rejects snapshot requests before parsing their bodies', async () => {
+    const account = { ...config(), clientId: '', clientSecret: '', localOnly: true };
+    const client = await start(account);
+    expect(await (await client.request('/api/account/session')).json()).toEqual({ configured: false, storage: 'local', user: null });
+    for (const path of ['/api/account/data', '/api/account/history']) {
+      const response = await client.request(path);
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ code: 'local_storage_only' });
+    }
+    const upload = await client.request('/api/account/data', {
+      method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{unparsed-private-snapshot',
+    });
+    expect(upload.status).toBe(409);
+    expect(await upload.json()).toMatchObject({ code: 'local_storage_only' });
+    expect(existsSync(account.directory)).toBe(false);
+  });
+
+  it('allows optional Google authentication using memory while never creating game save files', async () => {
+    const account = { ...config(), localOnly: true };
+    const client = await start(account);
+    const auth = await login(client);
+    expect(auth.session).toMatchObject({ configured: true, storage: 'local', user: { email: 'google-user-a@example.com' } });
+    for (const path of ['/api/account/data', '/api/account/history']) {
+      const response = await client.request(path, { headers: auth.headers });
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ code: 'local_storage_only' });
+    }
+    const save = await client.request('/api/account/data', { method: 'PUT', headers: auth.headers,
+      body: JSON.stringify({ baseRevision: 0, snapshot: snapshot('Must remain on the player device') }),
+    });
+    expect(save.status).toBe(409);
+    expect(await save.json()).toMatchObject({ code: 'local_storage_only' });
+    expect(existsSync(account.directory)).toBe(false);
+    expect((await client.request('/api/account/logout', { method: 'POST', headers: auth.headers })).status).toBe(200);
+    expect(await (await client.request('/api/account/session', { headers: auth.headers })).json()).toEqual({ configured: true, storage: 'local', user: null });
+    expect(existsSync(account.directory)).toBe(false);
+  });
+
+  it('never accesses a provided cloud document store when an older client attempts to sync', async () => {
+    const account = { ...config(), localOnly: true };
+    const store = new AccountStore(account.directory);
+    const read = vi.spyOn(store, 'document'), save = vi.spyOn(store, 'saveDocument');
+    const client = await start({ ...account, store });
+    const auth = await login(client);
+    const session = vi.spyOn(store, 'session');
+    await client.request('/api/account/data', { headers: auth.headers });
+    await client.request('/api/account/history', { headers: auth.headers });
+    await client.request('/api/account/data', { method: 'PUT', headers: auth.headers,
+      body: JSON.stringify({ baseRevision: 0, snapshot: snapshot('Private device data') }),
+    });
+    expect(read).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    expect(session).not.toHaveBeenCalled();
+    expect(existsSync(join(account.directory, 'data'))).toBe(false);
   });
 });

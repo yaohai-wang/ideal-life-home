@@ -327,6 +327,20 @@ export function createBathroomModel(kind: string, variant: string, width: number
       rod([w * .31, 1.12, -d * .29], [w * .28, 1.31, -d * .24], .028);
       box([w * .30, .025, d * .18], [-w * .23, 1.10, -d * .31], OAK);
       bottle(-w * .27, 1.1125, -d * .30, SAGE, .7); bottle(-w * .13, 1.1125, -d * .30, HONEY, .6);
+      if (variant === 'enclosed') {
+        // Sliding glass leaves keep the shower's usable footprint within its two-by-two cells.
+        box([.017, 1.83, d * .84], [w * .445, 1.0, -d * .015], AQUA, 'glass');
+        rod([w * .445, .06, d * .41], [w * .445, 1.94, d * .41], .019);
+        rod([w * .445, 1.94, -d * .44], [w * .445, 1.94, d * .41], .019);
+        for (const y of [.10, 1.94]) rod([-w * .445, y, d * .41], [w * .445, y, d * .41], .022);
+        for (const side of [-1, 1]) {
+          const z = d * .405 + side * .012;
+          box([w * .43, 1.79, .017], [side * w * .215, 1.02, z], AQUA, 'glass');
+          rod([side * .018, .14, z], [side * .018, 1.91, z], .012);
+          rod([side * .075, .91, z + .04], [side * .075, 1.13, z + .04], .017);
+          for (const y of [.91, 1.13]) rod([side * .075, y, z], [side * .075, y, z + .04], .012);
+        }
+      }
       break;
     }
     case 'bath-tub': {

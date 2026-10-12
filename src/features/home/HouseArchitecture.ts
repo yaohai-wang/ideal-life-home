@@ -157,37 +157,50 @@ export function createHouseArchitecture(room: RoomRecord, textures: { wood: THRE
       const full = new THREE.Group(), cutaway = new THREE.Group();
       full.userData = { wallId: wall.id, wallRepresentation: "full" };
       cutaway.userData = { wallId: wall.id, wallRepresentation: "cutaway" };
-      const horizontal = wall.y1 === wall.y2, cutHeight = 1.05;
-      for (const segment of wallSegments(wall)) {
+      const horizontal = wall.y1 === wall.y2, cutHeight = 1.05, capHeight = .055;
+      const frameWidth = .065, frameDepth = WALL_THICKNESS + .05, headerHeight = .08, openingHeight = 2.2;
+      const openingWidth = wall.doorWidth ?? DOOR_WIDTH, roughWidth = openingWidth + frameWidth * 2;
+      const plaster = (parent: THREE.Group, length: number, bottom: number, top: number, x: number, z: number) => {
+        const height = top - bottom, y = (bottom + top) / 2;
+        const size = horizontal ? [length, height, WALL_THICKNESS] : [WALL_THICKNESS, height, length];
+        const mesh = block(parent, size, [x, y, z], "#f0dfc8", textures.wall);
+        mesh.geometry.dispose(); mesh.geometry = new THREE.BoxGeometry(1, 1, 1, horizontal ? Math.max(1, Math.ceil(length * 2)) : 1, 1, horizontal ? 1 : Math.max(1, Math.ceil(length * 2)));
+        // Side walls and the lintel share world-scale UVs across their seams.
+        const positions = mesh.geometry.getAttribute("position"), normals = mesh.geometry.getAttribute("normal"), uv = mesh.geometry.getAttribute("uv");
+        for (let i = 0; i < positions.count; i++) {
+          // Bake from unit coordinates so adjacent blocks store exactly the
+          // same Float32 boundary, without hairline cracks above the frame.
+          positions.setXYZ(i, positions.getX(i) * size[0] + x, positions.getY(i) * height + y, positions.getZ(i) * size[2] + z);
+          if (Math.abs(horizontal ? normals.getZ(i) : normals.getX(i)) > .9)
+            uv.setXY(i, (horizontal ? positions.getX(i) : positions.getZ(i)) / 4, positions.getY(i) / FLOOR_HEIGHT);
+        }
+        mesh.position.set(0, 0, 0);
+        uv.needsUpdate = true; walls.push(mesh);
+      };
+      // Reserve the frame's volume in the plaster; overlapping door reveals
+      // otherwise put wood and plaster on the same depth plane and flicker.
+      // This is only the rough opening: the saved/collision width stays clear.
+      for (const segment of wallSegments(wall.door ? { ...wall, doorWidth: roughWidth } : wall)) {
         const length = Math.hypot(segment.x2 - segment.x1, segment.y2 - segment.y1);
         const x = (segment.x1 + segment.x2) / 2 - W / 2, z = (segment.y1 + segment.y2) / 2 - D / 2;
         for (const [parent, height] of [[full, FLOOR_HEIGHT], [cutaway, cutHeight]] as const) {
-          const size = horizontal ? [length, height, WALL_THICKNESS] : [WALL_THICKNESS, height, length];
-          const mesh = block(parent, size, [x, height / 2, z], "#f0dfc8", textures.wall);
-          mesh.geometry.dispose(); mesh.geometry = new THREE.BoxGeometry(size[0], size[1], size[2], horizontal ? Math.max(1, Math.ceil(length * 2)) : 1, 1, horizontal ? 1 : Math.max(1, Math.ceil(length * 2)));
-          // A single continuous plaster face avoids the old split wall's colour/UV seam.
-          const positions = mesh.geometry.getAttribute("position"), normals = mesh.geometry.getAttribute("normal"), uv = mesh.geometry.getAttribute("uv");
-          for (let i = 0; i < positions.count; i++) {
-            if (Math.abs(horizontal ? normals.getZ(i) : normals.getX(i)) > .9)
-              uv.setXY(i, (horizontal ? positions.getX(i) + x : positions.getZ(i) + z) / 4, (positions.getY(i) + height / 2) / FLOOR_HEIGHT);
-          }
-          uv.needsUpdate = true; walls.push(mesh);
+          plaster(parent, length, 0, height, x, z);
           const trim = horizontal ? [length, .1, WALL_THICKNESS + .025] : [WALL_THICKNESS + .025, .1, length];
           block(parent, trim, [x, .05, z], "#af875d", textures.wood);
         }
-        const cap = horizontal ? [length, .055, WALL_THICKNESS + .025] : [WALL_THICKNESS + .025, .055, length];
-        block(cutaway, cap, [x, cutHeight + .0275, z], "#bb9161", textures.wood);
+        const cap = horizontal ? [length, capHeight, WALL_THICKNESS + .025] : [WALL_THICKNESS + .025, capHeight, length];
+        block(cutaway, cap, [x, cutHeight + capHeight / 2, z], "#bb9161", textures.wood);
       }
       if (wall.door) {
-        const center = doorCenter(wall), openingHeight = 2.2;
-        for (const [parent, height] of [[full, openingHeight], [cutaway, cutHeight]] as const) {
+        const center = doorCenter(wall);
+        for (const [parent, height] of [[full, openingHeight], [cutaway, cutHeight + capHeight]] as const) {
           const frame = new THREE.Group(); frame.position.set(center.x - W / 2, 0, center.y - D / 2);
           frame.userData.doorWallId = wall.id;
           if (!horizontal) frame.rotation.y = Math.PI / 2;
-          for (const x of [-1, 1]) block(frame, [.065, height, .17], [x * ((wall.doorWidth ?? DOOR_WIDTH) / 2 + .0325), height / 2, 0], "#af875d", textures.wood);
+          for (const x of [-1, 1]) block(frame, [frameWidth, height, frameDepth], [x * (openingWidth / 2 + frameWidth / 2), height / 2, 0], "#af875d", textures.wood);
           if (parent === full) {
-            block(frame, [(wall.doorWidth ?? DOOR_WIDTH) + .13, .08, .17], [0, openingHeight, 0], "#af875d", textures.wood);
-            walls.push(block(frame, [(wall.doorWidth ?? DOOR_WIDTH), FLOOR_HEIGHT - openingHeight, WALL_THICKNESS], [0, (FLOOR_HEIGHT + openingHeight) / 2, 0], "#f0dfc8", textures.wall));
+            block(frame, [roughWidth, headerHeight, frameDepth], [0, openingHeight + headerHeight / 2, 0], "#af875d", textures.wood);
+            plaster(full, roughWidth, openingHeight + headerHeight, FLOOR_HEIGHT, center.x - W / 2, center.y - D / 2);
           }
           parent.add(frame);
         }

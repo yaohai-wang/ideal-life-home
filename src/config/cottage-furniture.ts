@@ -54,6 +54,7 @@ export const cottageFurniture: CatalogItem[] = [
     piece('sewing-table', '缝纫工作台', 'workbench', '桌台与工作台', 95, 2, 1, '#a47746', '#5b3b24', 'sewing'),
     piece('tool-bench', '木作工具台', 'workbench', '桌台与工作台', 90, 2, 1, '#987043', '#563b27', 'tools'),
     piece('cabinet', '双门橡木矮柜', 'cabinet', '收纳', 55, 2, 1),
+    { ...piece('tv-console', '原木电视柜组合', 'cabinet', '收纳', 135, 3, 1, '#b18a60', '#6c5037', 'tv'), description: '低矮橡木柜搭配平板电视，可开合柜门收纳客厅物品。', searchKeywords: ['电视', '电视柜', '客厅', '影音'] },
     piece('drawers', '九格抽屉柜', 'drawers', '收纳', 70, 2, 1, '#93603a', '#513520', 'nine'),
     piece('tall-drawers', '五斗高柜', 'drawers', '收纳', 60, 1, 1, '#9b6a41', '#563820', 'tall'),
     piece('wardrobe', '双门衣橱', 'wardrobe', '收纳', 110, 2, 1),

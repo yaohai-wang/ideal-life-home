@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import type { RoomRecord } from "../src/storage/db";
+import type { InteriorWall, RoomRecord } from "../src/storage/db";
 import { createHouseArchitecture } from "../src/features/home/HouseArchitecture";
+import { doorCenter } from "../src/room/house-layout";
 
 const room: RoomRecord = {
   id: "room", datasetId: "dataset", chapterId: "chapter", width: 12, height: 10,
@@ -78,6 +79,81 @@ describe("房屋开窗与采光几何", () => {
       }
     }
   });
+});
+
+describe("门框接缝与门洞净空", () => {
+  const cases: { name: string; wall: InteriorWall }[] = [
+    { name: "水平墙", wall: { id: "door", x1: 3, y1: 5, x2: 9, y2: 5, floorLevel: 1, door: true, doorWidth: 1, doorOffset: 1.4 } },
+    { name: "反向水平墙", wall: { id: "door", x1: 9, y1: 5, x2: 3, y2: 5, floorLevel: 1, door: true, doorWidth: 1.4, doorOffset: 2 } },
+    { name: "竖直墙", wall: { id: "door", x1: 6, y1: 2, x2: 6, y2: 8, floorLevel: 1, door: true, doorWidth: .8, doorOffset: 1.4 } },
+    { name: "反向竖直墙", wall: { id: "door", x1: 6, y1: 8, x2: 6, y2: 2, floorLevel: 1, door: true, doorWidth: 1.2, doorOffset: 2 } },
+  ];
+
+  for (const mode of ["first-person", "room"] as const) {
+    it.each(cases)(`${mode} 下 $name 的门框不与墙体争夺表面，保留净空和连续接缝`, ({ wall }) => {
+      const house = createHouseArchitecture({ ...room, windows: [], walls: [wall] }, textures);
+      const horizontal = wall.y1 === wall.y2, doorway = doorCenter(wall);
+      const center = new THREE.Vector3(doorway.x - room.width / 2, 0, doorway.y - room.height / 2);
+      const along = horizontal ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+      const normal = horizontal ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+      const camera = new THREE.PerspectiveCamera();
+      camera.position.copy(center).addScaledVector(normal, 3); camera.position.y = 5;
+      house.setView(1, mode, camera, undefined, center.clone().addScaledVector(normal, -2));
+      house.group.updateMatrixWorld(true);
+      let partition: THREE.Object3D | undefined;
+      house.group.traverseVisible((object) => {
+        if (object.userData.wallId === wall.id && object.userData.wallRepresentation === (mode === "room" ? "cutaway" : "full")) partition = object;
+      });
+      expect(partition).toBeDefined();
+      const meshes = visibleMeshes(partition!);
+      const point = (offset: number, height: number, depth = 0) => center.clone().addScaledVector(along, offset).addScaledVector(normal, depth).setY(height);
+      const hits = (origin: THREE.Vector3, direction: THREE.Vector3, distance = 2) => new THREE.Raycaster(origin, direction, 0, distance).intersectObjects(meshes, false);
+      const nearestSurface = (intersections: THREE.Intersection[]) => {
+        expect(intersections.length).toBeGreaterThan(0);
+        // A triangle edge may hit twice on one mesh; two meshes at the same
+        // depth instead mean competing visible surfaces and flickering.
+        const nearest = intersections.filter(hit => Math.abs(hit.distance - intersections[0].distance) < 1e-5);
+        expect(new Set(nearest.map(hit => hit.object.uuid)).size).toBe(1);
+        return intersections[0];
+      };
+      const halfWidth = wall.doorWidth! / 2;
+      for (const sign of [-1, 1]) {
+        const jamb = nearestSurface(hits(point(0, .75), along.clone().multiplyScalar(sign)));
+        expect(jamb.distance).toBeCloseTo(halfWidth, 6);
+        for (const side of [-1, 1]) {
+          const direction = normal.clone().multiplyScalar(-side);
+          for (const height of mode === "first-person" ? [.025, 2.18, 2.22, 2.3] : [.025, .75])
+            nearestSurface(hits(point(sign * (halfWidth + .03), height, side), direction));
+          expect(hits(point(sign * (halfWidth - .005), mode === "first-person" ? 2.19 : .75, side), direction)).toHaveLength(0);
+        }
+      }
+      if (mode === "first-person") {
+        const header = nearestSurface(hits(point(0, .75), new THREE.Vector3(0, 1, 0)));
+        expect(header.point.y).toBeCloseTo(2.2, 6);
+        nearestSurface(hits(point(0, 2.6, 1), normal.clone().negate()));
+      } else {
+        expect(hits(point(0, .75), new THREE.Vector3(0, 1, 0))).toHaveLength(0);
+      }
+
+      const frameMeshes = new Set<THREE.Mesh>();
+      partition!.traverseVisible(object => {
+        if (object.userData.doorWallId === wall.id) visibleMeshes(object).forEach(mesh => frameMeshes.add(mesh));
+      });
+      expect(frameMeshes.size).toBeGreaterThan(0);
+      // Timber may meet plaster, trim and other frame pieces at an edge, but
+      // none of the doorway pieces should occupy the same physical volume.
+      const bounds = meshes.map(mesh => new THREE.Box3().setFromObject(mesh));
+      for (let i = 0; i < meshes.length; i++) for (let j = i + 1; j < meshes.length; j++) {
+        if (!frameMeshes.has(meshes[i]) && !frameMeshes.has(meshes[j])) continue;
+        const overlap = bounds[i].clone().intersect(bounds[j]).getSize(new THREE.Vector3());
+        expect(overlap.x > 1e-6 && overlap.y > 1e-6 && overlap.z > 1e-6).toBe(false);
+      }
+      if (mode === "room") {
+        const top = new THREE.Box3().setFromObject(partition!).max.y;
+        for (const frame of frameMeshes) expect(new THREE.Box3().setFromObject(frame).max.y).toBeCloseTo(top, 6);
+      }
+    });
+  }
 });
 
 describe("内墙封顶与视角剖切", () => {

@@ -1,102 +1,90 @@
-# Google 登录与账户存储
+# Google 登录与浏览器本地保存
 
-应用已经包含 Google 登录入口、登录后自动创建账户、独立账户数据、版本冲突检测和修改历史。没有 Google OAuth 凭据时，登录页会显示未配置状态；访客预览数据仅保存在当前浏览器，不会冒充账户云同步。
+本次正式部署采用 **Google 登录 + Render 免费 Node 服务 + 玩家浏览器本地保存**，已上线至 [理想生活](https://ideal-life-local.onrender.com)。服务器设置 `LIFE_LOCAL_ONLY=1`、`LIFE_REQUIRE_GOOGLE_AUTH=1`；Google 凭据仅配置在服务端，不使用 Supabase、其他数据库或付费持久盘。Google 登录用于识别玩家，不提供云存档。
 
-## 当前本机预览的启动方式
+## 玩家的记录保存在哪里
 
-本机已配置并验证 `http://127.0.0.1:4183`，Google 客户端也只登记了该端口的回调。保留当前 `.env.local` 和账户存储目录，从项目根目录在两个终端分别运行：
+愿景、手记、房间、图片、零钱、草稿和偏好保存在当前浏览器的 IndexedDB 中，按 Google 账户区分。刷新网页或重新打开同一浏览器会读取原有记录，不向账户数据接口上传快照，界面显示“仅保存在当前浏览器”。不同设备、浏览器、浏览器配置文件和网站来源各自保存独立记录；即使登录同一个 Google 账户，也不会自动跨设备同步。
 
-```sh
-# 终端 1：开发网页
-LIFE_API_PORT=4184 pnpm exec vite --host 127.0.0.1 --port 4183 --strictPort
+浏览器数据不等于云端备份。**清除该网站的浏览器数据会删除本机记录**，Google 登录不能找回已删除的存档。换设备、使用无痕窗口或浏览器回收存储后，记录也不会自动恢复。玩家可在“设置 → 备份与恢复”下载完整 ZIP，在另一台设备选择“恢复备份”，检查内容后确认替换。备份包含章节、正式记录、房间、图片、零钱和未提交草稿。设置首页也提供“下载本机备份”。
 
-# 终端 2：账户 API
-PORT=4184 LIFE_PUBLIC_URL=http://127.0.0.1:4183 pnpm exec tsx watch server/index.ts
-```
+网站来源变化时，本地记录也不会自动迁移。例如本机 `http://127.0.0.1:4183` 与正式 HTTPS 网址的存储不同；迁移请使用 ZIP 备份。旧 Google 账户在当前浏览器中的独立记录不会自动覆盖免登录记录。
 
-如果使用构建后的单服务版本，先停止占用 4183 的开发网页，再执行 `pnpm build` 和 `PORT=4183 pnpm start`。默认 `pnpm dev` 和未指定 `PORT` 的 `pnpm start` 使用 4173，不能直接用来重启当前已配置的 4183 实例；`LIFE_PUBLIC_URL` 只决定来源与回调，不改变监听端口。
+AI 功能仍由服务器调用 OpenAI：点击分析或生成时，必要的输入会发给服务器和模型服务，API 密钥只保存在服务端。临时 AI 任务状态不构成玩家云存档；服务重启后未取回的结果可能无法恢复，客户端不会自动重新生成付费请求。托管免费与 AI 免费是两回事，OpenAI API 调用单独计费。
 
-## 新建环境的默认配置（4173）
+## 免费 Render 部署
 
-1. 在 [Google Auth Platform](https://console.cloud.google.com/auth/clients) 创建或选择项目，设置品牌与受众；测试状态下将自己的 Google 账户加入测试用户。
-2. 创建类型为 **Web application** 的 OAuth 客户端，添加以下授权重定向 URI（必须完全相同）：
+本地执行 `node scripts/prepare-account-release.mjs` 生成 `deployment/account-release.tar.gz` 和逐文件 SHA-256 清单。包只含部署源码与公开素材，排除本机环境文件、账户记录、生成元数据与测试截图。私有仓库的 `account-login-20261011` 分支将源码包放在**仓库根目录**；旧 `render-playtest/` 是邀请码试玩版本，不能代替当前根应用。
 
-   `http://127.0.0.1:4173/api/account/google/callback`
-
-3. 在项目的 `.env.local` 中设置：
-
-   ```dotenv
-   GOOGLE_CLIENT_ID=你的客户端ID
-   GOOGLE_CLIENT_SECRET=你的客户端密钥
-   LIFE_PUBLIC_URL=http://127.0.0.1:4173
-   ```
-
-4. 重启开发服务，使用同一个地址 `http://127.0.0.1:4173` 访问。若改用 `localhost`、其他端口或域名，必须同时修改 `LIFE_PUBLIC_URL` 和 Google 控制台的回调地址。QA 端口示例：`http://127.0.0.1:4281/api/account/google/callback`。
-5. 点击 Google 登录，授权基本身份信息。服务器根据 Google 的稳定 `sub` 标识创建或查找账户；邮箱变化不会创建另一份数据。
-
-上述 4173 步骤用于新建默认环境；本机现有 4183 配置已完成，直接使用前一节启动命令即可。
-
-Google 客户端密钥仅由服务器读取，不要使用 `VITE_` 前缀，不要放进浏览器代码。客户端不提供或指定账户 ID，服务器从登录会话中确定数据所属账户。
-
-## 部署配置
-
-- `pnpm run build` 同时生成前端 `dist/` 和服务端 `server-dist/index.mjs`，`pnpm start` 使用 Node 直接运行服务端，不再依赖生产机安装 TypeScript 执行器。服务端包位于静态目录之外。
-- `LIFE_REQUIRE_GOOGLE_AUTH=1`：生产账户版必须启用；缺少 Google 客户端 ID 或密钥时拒绝启动。
-- `LIFE_PUBLIC_URL`：网站的完整来源，例如 `https://life.example.com`，不带路径、查询或片段。远程部署必须使用 HTTPS。
-- 未设置 `LIFE_PUBLIC_URL` 时，Render 使用平台的 `RENDER_EXTERNAL_URL`。自定义域名仍须显式配置，并在 Google 控制台登记相同回调。
-- `HOST=0.0.0.0`：在容器或远程主机中允许反向代理连接；本地默认绑定 `127.0.0.1`。
-- `PORT`：服务端口。`pnpm start` 同时提供构建后的网页和 API。
-- `LIFE_ACCOUNT_DIR`：账户持久化目录，默认 `~/.ideal-life/accounts`。
-- `LIFE_OPERATION_DIR`：AI 任务持久化目录，默认 `~/.ideal-life/operations`。
-
-两个存储目录应放在持久卷上，并且位于静态网站目录之外。容器临时磁盘不保证重启或重新部署后保留数据。当前实现使用原子文件替换，适用于**单个 Node 服务进程**；部署多个副本之前应改用支持事务及版本检查的数据库和共享会话存储。备份这两个目录即可备份服务端账户数据和 AI 任务。
-
-应用数据保存在运行应用的服务器，Google 仅负责身份验证，不会把记录写入 Google Drive。
-
-## 当前部署准备（2026-10-11）
-
-当前根应用是账户版；`render-playtest/` 是旧版邀请码应用，不能仅补 Google 环境变量来代替账户版。
-
-账户版代码可用 `node scripts/prepare-account-release.mjs` 生成 `deployment/account-release.tar.gz` 和带逐文件 SHA-256 的清单。包只含部署源码与公开素材，排除本机环境文件、账户记录、生成元数据与测试截图。源码包用于私有仓库的独立 `account-login-20261011` 分支，避免影响旧版 `main`。
-
-Render 原生 Node 服务部署源码包时使用：
+Render 选择免费原生 Node 服务和该发布分支，使用以下命令：
 
 ```sh
-# Build command
+# Build command（源码包位于远程仓库根目录）
 mkdir -p account-app && tar -xzf account-release.tar.gz -C account-app && cd account-app && corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm run build
 
 # Start command
 cd account-app && node server-dist/index.mjs
 ```
 
-设置 `NODE_VERSION=24`、`NODE_ENV=production`、`HOST=0.0.0.0`、`RUN_STATIC=1`、`LIFE_REQUIRE_GOOGLE_AUTH=1`；`PORT` 由平台提供。将 1 GB 持久盘挂载在 `/var/data`，设置 `LIFE_ACCOUNT_DIR=/var/data/accounts` 和 `LIFE_OPERATION_DIR=/var/data/operations`，使用一个服务实例。健康检查路径为 `/api/health`。
+环境变量：
 
-当前所需最小付费计算实例与 1 GB 持久盘的公开基础价格合计约 7.25 美元/月，额外用量及 AI 费用另计。用户已确认使用 `My Workspace`，并明确选择暂不付费、保留部署准备；因此未创建账户版服务或持久盘。已存在的免费 `ideal-life-friends` 服务继续运行旧版邀请码应用。价格与持久盘限制以 [Render 价格](https://render.com/pricing)及[持久盘文档](https://render.com/docs/disks)为准。
+- `NODE_VERSION=24`
+- `NODE_ENV=production`
+- `HOST=0.0.0.0`
+- `RUN_STATIC=1`
+- `LIFE_LOCAL_ONLY=1`
+- `LIFE_REQUIRE_GOOGLE_AUTH=1`
+- `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`：填写在 Render 服务端环境变量中。
+- 按需填写 `OPENAI_API_KEY` 及模型环境变量，绝不使用 `VITE_` 前缀。
 
-Google Cloud 两步验证已完成。经用户明确确认政策与客户端创建，已在 `My First Project`（`august-terminus-462412-e5`）创建“理想生活 · Ideal Life”的品牌资料及 `Ideal Life Local · 127.0.0.1:4183` Web 客户端。应用保持外部测试模式，当前 Google 账户已加入测试用户名单；尚未发布为公开应用。
+当前部署已配置 Google 登录，不填写数据库连接，不挂载持久盘。`PORT` 和默认公开来源由 Render 提供。自定义域名时显式设置 `LIFE_PUBLIC_URL` 为 HTTPS 来源，不带路径、查询或片段。健康检查路径为 `/api/health`。
 
-本地客户端使用 `http://127.0.0.1:4183/api/account/google/callback`，仅请求 `openid email profile`，控制台登记的范围也是邮箱、基本资料与 OpenID。Google 负责基本身份验证，不读取 Gmail 邮件。客户端密钥仅存本机忽略版本控制的 `.env.local`，文件权限为 600；未写入代码包或聊天。未来部署时只填入 Render 服务端环境变量。生产回调须使用实际部署网站来源，加 `/api/account/google/callback`，不登记占位域名。
+截至 2026-10-11，Render 免费 Web 服务闲置 15 分钟后休眠，首次唤醒可能需要约一分钟；工作区共享每月 750 小时的免费计算时长。本应用账户请求与 AI 提交、查询和确认的等待上限为 90 秒，AI 结果轮询窗口为 240 秒；超时不会自动重发写入或新建 AI 请求。具体额度与规则以 [Render 免费服务说明](https://render.com/docs/free)为准。
 
-真实本地验证已完成：从页面 Google 登录按钮完成授权并自动创建账户；语言从中文切换英文产生版本 3，重启服务后仍保留登录和该版本；恢复中文产生版本 4，并出现在同步历史中；退出后返回登录页，重新登录同一账户仍保留中文与原记录。仅修改并恢复语言偏好，没有导入旧本地内容，也没有调用付费 AI。已有本地记录可在账户设置中主动选择“导入以前的本地记录”。这些结果证明本机服务中的账户保存正常，不代表云端已部署或跨设备同步已验证。
+## 实际上线与验证（2026-10-11）
 
-本地可执行 `node scripts/check-production.mjs` 验证生产包启动、Google 配置必需检查、HTTPS 回调、Secure Cookie、PKCE、匿名账户读取拒绝和服务端包不公开。检查使用临时数据和假客户端，不向 Google 或 AI 发请求。此检查通过不代表已完成真实 Google 登录。
+- 网址：[https://ideal-life-local.onrender.com](https://ideal-life-local.onrender.com)
+- Render 服务：`srv-db5mg44s728c738as030`，免费实例，新加坡区域。
+- 发布提交：`40820327a214a9641324aa017cfc021f8d4ed137`。
+- Google 配置更新后的部署：`dep-db5mhlvlk1mc73ah2ktg`，状态为 live。
+- 已通过真实线上 Google 登录，登录后的设置页显示玩家身份和“仅保存在当前浏览器”。
+- 已对线上每日行动判断进行合成输入试调用，耗时约 3.557 秒；目标行动归为 `goal`、重要度 3，午饭归为 `meal`、重要度 1。该试调用发生在本次 Google 鉴权配置更新前，不等同于通过当前 Google 会话再次完成 AI 全链路测试。
 
-## 接口与安全行为
+此前本地真实 AI 验证覆盖 Luna 文本愿景整理和每日行动判断；本次未实测图片生成。Render 重启可能使临时登录会话失效，需要再次登录；**玩家浏览器中的记录不受服务器重启影响**。
 
-- `GET /api/account/session`：返回 `{configured,user,csrfToken?}`，未登录时 `user=null`。
-- `GET /api/account/google`：开始 Google 授权；回调为 `/api/account/google/callback`。失败重定向到 `/?authError=...`。
-- `POST /api/account/logout`：撤销当前服务端会话并清除 Cookie。
-- `GET /api/account/data`：返回 `{revision,snapshot,updatedAt}`；新账户版本为 `0`，快照为 `null`。
-- `PUT /api/account/data`：提交 `{baseRevision,snapshot}`；同步成功增加版本号。快照为所有业务表的完整 JSON，图片 Blob 由前端转为 Base64。单次请求上限为 100 MiB，包含 Base64 膨胀后的大小。
-- 版本不匹配时返回 HTTP `409` 和 `{code:"revision_conflict",revision,updatedAt}`。客户端应提示冲突、保留本地修改，再明确选择重新加载或同步；服务器不会静默覆盖新版本。
-- `GET /api/account/history`：按时间倒序返回最近 100 个版本摘要以及 `nextBefore` 游标；通过 `?beforeRevision=<nextBefore>` 读取更早记录。服务端保留所有版本摘要，包含时间、变更表与记录数；完整快照只保留最新版本，并非可回滚的历史备份。
+## 当前本机预览
 
-所有账户写操作要求当前会话的 `X-CSRF-Token`，且 `Origin` 必须与 `LIFE_PUBLIC_URL` 完全一致。配置 Google 登录后，AI 请求、AI 结果查询和确认操作也要求登录，且按账户隔离；AI 写操作使用相同 CSRF 验证。未配置 Google 时保留原本的本地 AI 功能。
+本机现有 Google 客户端登记的来源是 `http://127.0.0.1:4183`。保留 `.env.local` 与旧账户目录；不要为本次免费部署删除本机记录。可在两个终端运行：
 
-登录使用授权码、一次性 `state`、10 分钟有效的状态 Cookie 和 PKCE。Google 身份信息由服务端使用授权码换取的访问令牌直接查询，要求已验证邮箱；不接受浏览器提供的身份声明。访问令牌不会持久化。会话为 30 天、随机不透明 Cookie，启用 `HttpOnly` 和 `SameSite=Lax`；HTTPS 下额外启用 `Secure`。磁盘仅保存会话令牌的哈希。退出登录撤销当前会话；账户数据继续保留。
+```sh
+# 网页
+LIFE_API_PORT=4184 pnpm exec vite --host 127.0.0.1 --port 4183 --strictPort
 
-## 验证范围
+# API：本地保存模式；现有 .env.local 中若有 Google 配置，登录仍可使用
+PORT=4184 LIFE_PUBLIC_URL=http://127.0.0.1:4183 LIFE_LOCAL_ONLY=1 pnpm exec tsx watch server/index.ts
+```
 
-自动测试模拟 Google 的令牌及用户信息响应，覆盖状态绑定与重放拒绝、过期状态、未验证身份、会话持久化、CSRF、账户隔离、版本冲突、修改历史、退出登录以及 AI 任务隔离。本机 4183 已完成真实 Google 登录及记录持久化验证；生产部署、线上回调与跨设备同步仍待部署后验证。
+本机使用构建版时，先执行 `pnpm build`，再使用 `PORT=4183 LIFE_LOCAL_ONLY=1 pnpm start`。默认 `pnpm dev` 和未指定 `PORT` 的 `pnpm start` 使用 4173；`LIFE_PUBLIC_URL` 决定来源与回调，不改变监听端口。
 
-实现依据：[Google OAuth 2.0 Web Server 文档](https://developers.google.com/identity/protocols/oauth2/web-server)及 [Google OpenID Connect 文档](https://developers.google.com/identity/openid-connect/openid-connect)。
+## 当前 Google 登录配置
+
+当前线上已启用 Google 登录，登录只区分当前浏览器内不同 Google 账户的记录，**不启用跨设备同步**。服务器登录会话是临时的，服务重启后可能需要重新登录；同一 Google 账户再次登录时，仍读取该浏览器中原有的独立记录。设置页提供导入以前访客记录的入口，导入前应下载当前备份。
+
+Google 客户端已登记以下两个回调：
+
+- `https://ideal-life-local.onrender.com/api/account/google/callback`
+- `http://127.0.0.1:4183/api/account/google/callback`
+
+应用仅请求基本身份范围 `openid email profile`。根据 [Google OAuth 生产准备说明](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview)，仅使用这些基本身份范围属于测试模式限制的例外，其他用户无需加入测试用户名单即可登录；本次无需为基本登录执行公开发布。之后如增加其他权限，应重新核对相应要求。客户端可在 [Google Auth Platform](https://console.cloud.google.com/auth/clients) 管理，生产回调必须与实际网址完全一致。
+
+只请求 `openid email profile`，不读取 Gmail 邮件，也不把记录保存到 Google Drive。客户端密钥不能写入浏览器代码或 Git。登录使用一次性 state、PKCE 和服务端身份校验；HTTPS 会话 Cookie 启用 HttpOnly、SameSite=Lax 和 Secure。配置登录后，AI 接口继续要求账户会话及写请求的 CSRF 验证。
+
+代码仍支持免登录本地模式：另行部署时不填 Google 凭据、设置 `LIFE_REQUIRE_GOOGLE_AUTH=0` 并保留 `LIFE_LOCAL_ONLY=1`，即可直接打开本地记录。同一浏览器中的免登录玩家共用访客记录。该配置不是当前正式服务采用的配置。
+
+## 接口模式与旧本机账户模式
+
+`GET /api/account/session` 返回 `{configured,storage,user,csrfToken?}`。`storage` 为 `local` 时，前端不创建 `AccountSync`，不调用 `/api/account/data` 或 `/api/account/history`；服务器也拒绝这两个存档接口。未配置 Google 时直接打开本地记录；已配置时按登录账户选择浏览器数据库。
+
+未设置 `LIFE_LOCAL_ONLY=1` 的旧本机账户模式仍保留服务器文件存储和账户同步，用于已有本地开发环境。`LIFE_ACCOUNT_DIR` 默认是 `~/.ideal-life/accounts`，`LIFE_OPERATION_DIR` 默认是 `~/.ideal-life/operations`；远程使用该模式必须有真正的持久存储，不能把免费 Render 临时磁盘当云存档。本次免费部署不使用该模式。
+
+验证应覆盖免登录直接进入、本地刷新保留、ZIP 导出与恢复、可选 Google 账户本地隔离、设置页无云同步提示，以及本地模式完全不请求账户快照或历史接口。`node scripts/check-production.mjs` 检查的是生产包行为，不向 Google 或 AI 发真实请求。

@@ -9,6 +9,119 @@ export interface Operation {
   result?: unknown; error?: string; acknowledged?: boolean;
 }
 
+type MaybePromise<T> = T | Promise<T>;
+export type OperationReservation =
+  | { state: 'created' | 'existing'; operation: Operation }
+  | { state: 'conflict' | 'limit'; error?: string };
+export type OperationOutcome = { status: 'completed'; result: unknown } | { status: 'failed'; error: string };
+export interface OperationRepository {
+  get(id: string): MaybePromise<Operation | undefined>;
+  reserve(operation: Operation, maxPending: number): MaybePromise<OperationReservation>;
+  complete(id: string, outcome: OperationOutcome): MaybePromise<void>;
+  ack(id: string, discard: boolean): MaybePromise<boolean>;
+}
+
+/** Synchronous reservations keep one local server from starting the same paid request twice. */
+export class LocalOperationRepository implements OperationRepository {
+  constructor(protected readonly records: Map<string, Operation> = new Map()) {}
+  get(id: string) { return this.records.get(id); }
+  reserve(operation: Operation, maxPending: number): OperationReservation {
+    const previous = this.records.get(operation.id);
+    if (previous) return previous.kind !== operation.kind || previous.fingerprint !== operation.fingerprint
+      ? { state: 'conflict' } : { state: 'existing', operation: previous };
+    const pending = [...this.records.values()].filter((entry) => !entry.acknowledged && ['running', 'unknown'].includes(entry.status)).length;
+    if (pending >= maxPending) return { state: 'limit' };
+    this.records.set(operation.id, { ...operation });
+    return { state: 'created', operation };
+  }
+  complete(id: string, outcome: OperationOutcome) {
+    const current = this.records.get(id);
+    if (!current || !['running', 'unknown'].includes(current.status)) return;
+    this.records.set(id, { ...current, ...outcome,
+      error: outcome.status === 'failed' ? outcome.error : undefined,
+      result: outcome.status === 'completed' && !current.acknowledged ? outcome.result : undefined });
+  }
+  ack(id: string, discard: boolean) {
+    const current = this.records.get(id);
+    if (!current || (current.status !== 'completed' && !discard)) return false;
+    this.records.set(id, { ...current, result: undefined, acknowledged: true });
+    return true;
+  }
+}
+
+/** One application-wide payload budget, shared by isolated account repositories. */
+export class TransientResultBudget {
+  private readonly retained = new Map<object, { expiresAt: number; bytes: number; timer: ReturnType<typeof setTimeout>; expire: () => void }>();
+  private resultBytes = 0;
+  constructor(private readonly maxBytes = 64 * 1024 * 1024, private readonly now: () => number = Date.now) {}
+  release(key: object) {
+    const retained = this.retained.get(key);
+    if (!retained) return;
+    clearTimeout(retained.timer);
+    this.resultBytes -= retained.bytes;
+    this.retained.delete(key);
+  }
+  prune() {
+    for (const retained of this.retained.values()) if (retained.expiresAt <= this.now()) retained.expire();
+  }
+  keep(key: object, bytes: number, ttlMs: number, expire: () => void) {
+    this.prune();
+    const timer = setTimeout(expire, ttlMs);
+    timer.unref?.();
+    this.retained.set(key, { expiresAt: this.now() + ttlMs, bytes, timer, expire });
+    this.resultBytes += bytes;
+    while (this.resultBytes > this.maxBytes && this.retained.size) this.retained.values().next().value!.expire();
+  }
+}
+
+/** Server memory holds only temporary AI results; player records remain in their browser. */
+export class TransientOperationRepository extends LocalOperationRepository {
+  private readonly retained = new Map<string, object>();
+  private readonly ttlMs: number;
+  private readonly budget: TransientResultBudget;
+  constructor(options: { ttlMs?: number; maxResultBytes?: number; now?: () => number; budget?: TransientResultBudget } = {}) {
+    super();
+    this.ttlMs = options.ttlMs ?? 60 * 60 * 1000;
+    this.budget = options.budget ?? new TransientResultBudget(options.maxResultBytes, options.now);
+  }
+  private release(id: string) {
+    const retained = this.retained.get(id);
+    if (!retained) return;
+    this.budget.release(retained);
+    this.retained.delete(id);
+  }
+  private expire(id: string) {
+    this.release(id);
+    const operation = this.records.get(id);
+    if (!operation || operation.result === undefined) return;
+    // Keep the operation ID/fingerprint for this process lifetime. Repeating that ID cannot bill again.
+    this.records.set(id, { ...operation, result: undefined, status: 'unknown', acknowledged: true,
+      error: 'AI 结果已离开临时缓存，无法确认原结果。没有自动再次生成。' });
+  }
+  override get(id: string) { this.budget.prune(); return super.get(id); }
+  override reserve(operation: Operation, maxPending: number) {
+    this.budget.prune();
+    return super.reserve(operation, maxPending);
+  }
+  override complete(id: string, outcome: OperationOutcome) {
+    const previous = this.records.get(id);
+    if (!previous || !['running', 'unknown'].includes(previous.status) || (previous.status === 'unknown' && previous.acknowledged)) return;
+    super.complete(id, outcome);
+    const operation = this.records.get(id)!;
+    if (operation.result === undefined) return;
+    const bytes = Buffer.byteLength(JSON.stringify(operation.result), 'utf8');
+    const key = {};
+    this.retained.set(id, key);
+    this.budget.keep(key, bytes, this.ttlMs, () => this.expire(id));
+  }
+  override ack(id: string, discard: boolean) {
+    this.budget.prune();
+    const acknowledged = super.ack(id, discard);
+    if (acknowledged) this.release(id);
+    return acknowledged;
+  }
+}
+
 /** Single local server writer. Atomic replacements keep completed results recoverable. */
 export class PersistentOperationStore extends Map<string, Operation> {
   constructor(private readonly directory: string) {

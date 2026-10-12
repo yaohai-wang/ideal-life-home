@@ -32,7 +32,8 @@ async function readOperation<T>(
 
 async function requestOperation<T>(url: string, init?: RequestInit): Promise<ServerOperation<T>> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15_000);
+  // Give a sleeping host time to wake, while retaining the original operation ID.
+  const timer = setTimeout(() => controller.abort(), 90_000);
   try { return await readOperation<T>(await accountFetch(url, { ...init, signal: controller.signal })); }
   catch (cause) {
     if (controller.signal.aborted) throw new Error(t('连接等待超时，原请求可能仍在处理。请查询原结果。'));
@@ -58,7 +59,7 @@ export async function getOperation<T>(id: string): Promise<ServerOperation<T>> {
 export async function awaitOperation<T>(
   id: string,
   initial?: ServerOperation<T>,
-  timeoutMs = 120_000,
+  timeoutMs = 240_000,
   isCurrent: () => boolean = () => true,
 ): Promise<ServerOperation<T>> {
   const started = Date.now();
@@ -79,7 +80,7 @@ export async function awaitOperation<T>(
 
 export async function acknowledgeOperation(id: string, discard = false) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10_000);
+  const timer = setTimeout(() => controller.abort(), 90_000);
   try { const response = await accountFetch(`/api/operations/${encodeURIComponent(id)}/ack`, {
     method: "POST",
     signal: controller.signal,
