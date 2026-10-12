@@ -35,16 +35,20 @@ pnpm run dev:cloudflare
 
 ## 账户初始化进度（2026-10-12）
 
-- 已创建私有仓库：https://github.com/yaohai-wang/ideal-life-home 。旧的 friends-playtest 与个人网站仓库未修改。
+- 已创建私有仓库：https://github.com/yaohai-wang/ideal-life-home ，main/dev 已推送，工作区切换到 dev 以供后续开发。旧的 friends-playtest 与个人网站仓库未修改。
 - 已核对现有账户 Workers 子域名 `yaohai-personal-world.workers.dev`，preview origin 已补齐为 `https://ideal-life-home-preview.yaohai-personal-world.workers.dev`。
 - 控制台显示 Workers **Free / Current plan**，没有升级。GitHub **Free**；Actions 账户预算 **$0 / Stop usage Yes**，保持原设置。
 - 已设置仓库变量 Account ID、免费计划确认；自动部署和正式发布开关初始均为 false。
 - GitHub Free 私有仓库不支持环境级 Secrets，因此使用仓库级的 `CLOUDFLARE_PREVIEW_API_TOKEN` 与 `CLOUDFLARE_PRODUCTION_API_TOKEN`。工作流按精确分支选择，main 还要求正式批准开关；没有生产凭据时不借用开发凭据。
 
+- 已用现有本机 Wrangler 登录发布独立的 preview Worker；production Worker 尚未创建，未绑定 home 域名。
+- GitHub 云端检查已通过：[运行记录](https://github.com/yaohai-wang/ideal-life-home/actions/runs/38187024918)。当前自动部署仍关闭，等待专用部署 Token 的单独授权；未把本机 OAuth Token 上传至 GitHub。
+- 专用 Token 表单已准备，名称 `ideal-life-preview-github-actions`，权限仅当前账户 Workers Scripts: Edit，截止 2027-01-10。该权限是账户级，无法精确限制单个 Worker；无 DNS 权限。尚未点击创建，尚未保存 Secret。
+
 ## 初始化与剩余操作
 
 1. **GitHub**：创建一个空仓库，建议先设为 private，不自动添加 README。保存仓库 HTTPS/SSH 地址。首次推送前审阅工作区（含本轮前已有修改），只提交项目所需文件；确认 `.env.local`、`.dev.vars*`、账户文件、操作缓存、截图测试产物均未入库。不要直接无差别 `git add .`。
-2. **分支**：把审阅后的版本提交至 `main`；从这份提交创建并推送 `dev`。已有 main 不重建，不使用 force push。今后开发提交到 dev；验收后 PR 合并 main。工作区目前保持原分支，未代替你提交现有未提交工作。
+2. **分支**：把审阅后的版本提交至 `main`；从这份提交创建并推送 `dev`。已有 main 不重建，不使用 force push。今后开发提交到 dev；验收后 PR 合并 main。首次初始化已将完整项目快照（含之前已有且通过验证的修改）提交并推送，当前开发分支为 dev。
 3. **Cloudflare**：注册/登录，在 Workers & Pages 选择 Workers Free，创建账户级 `你的名字.workers.dev` 子域名。确认账户没有本任务未授权的 Workers Paid 升级或付费模型/Gateway。记录公开的 Workers 子域名和 Account ID。无需购买 Workers 计划、D1、R2 或域名。
 4. **补齐配置**：把 `wrangler.jsonc` 中 preview 的 `REPLACE_WITH_WORKERS_SUBDOMAIN` 替换为实际子域名；保留 `LIFE_ENV=preview`。正式 `LIFE_PUBLIC_URL` 保持 `https://home.youkai-ou.com`。同源安全与 OAuth 回调均依赖这个 origin。
 5. **部署凭据**：创建仅限目标账户的 Cloudflare API Token，为 Workers 脚本/部署与所用绑定提供所需权限。不要给其他账户或全区 DNS 编辑权限。本方案无 DNS route 自动化，若控制台模板带 DNS 权限应审查并收窄。把 Token 填入 GitHub Secrets，不能写到代码、聊天、命令参数或公开日志。
@@ -54,7 +58,7 @@ pnpm run dev:cloudflare
 
 ## 首次发布顺序（等待你的发布确认）
 
-1. 配置完成后，开启仓库部署开关，先推送 dev，发布 `ideal-life-home-preview`。生产仍被单独锁住。对照本地验收矩阵做真实中文、JSON、速度、房间理解测试；只用合成资料，失败不自动重试。
+1. preview 已通过本机 Wrangler 首次发布。部署 Token 确认并保存后，再开启仓库部署开关，推送 dev 验证 GitHub 自动更新 `ideal-life-home-preview`。生产仍被单独锁住。对照本地验收矩阵做真实中文、JSON、速度、房间理解测试；只用合成资料，失败不自动重试。
 2. 查看 Cloudflare Workers AI 仪表板和 Workers/DO 用量，核对免费计划与模型实际可用性。如果质量或免费资源不足，停止并反馈，不升级或启用付费 fallback。
 3. 在确认首期浏览器存档及图像暂未启用的范围后，明确批准正式发布，再为 production 设置 `CLOUDFLARE_PRODUCTION_APPROVED=true`，合并至 main。
 4. 在 **ideal-life-home-production** 的 Settings → Domains & Routes → Custom Domain 绑定 **home.youkai-ou.com**。先检查该精确子域是否已有站点/记录；若有冲突，停止处理冲突，不覆盖。要求 `youkai-ou.com` zone 在有权限的 Cloudflare 账户中。如果尚未使用 Cloudflare DNS，迁移域名 NS 涉及个人站点，应先导出并核对全部现有记录，另行确认；本任务不会自动改 NS 或 apex 记录。

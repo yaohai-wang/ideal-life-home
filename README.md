@@ -2,7 +2,7 @@
 
 ## Cloudflare 部署准备（2026-10-12）
 
-正式地址已更正为 `https://home.youkai-ou.com`，个人站 `https://youkai-ou.com` 独立保留。本轮未发布、未修改 DNS。采用保留 React/Vite + Express 的 Workers 全栈部署，文本/视觉通过 `env.AI` 调用 Cloudflare 模型；图像编辑原实现保留待验收。Cloudflare 首期为浏览器存档，不自动迁移本机账户文件。
+正式地址已更正为 `https://home.youkai-ou.com`，个人站 `https://youkai-ou.com` 独立保留。开发预览已发布到 https://ideal-life-home-preview.yaohai-personal-world.workers.dev ，私有仓库为 https://github.com/yaohai-wang/ideal-life-home 。正式网站尚未发布，未修改 DNS。采用保留 React/Vite + Express 的 Workers 全栈部署，文本/视觉通过 `env.AI` 调用 Cloudflare 模型；图像编辑原实现保留待验收。Cloudflare 首期为浏览器存档，不自动迁移本机账户文件。
 
 完整[技术与 AI 审计](docs/cloudflare-migration.md)、[手动准备/发布/回滚步骤](docs/cloudflare-deployment.md)和[本轮验证结果](docs/cloudflare-validation.md)。GitHub/Cloudflare 账户准备完成并明确确认后才发布。下文原 Node/OpenAI 运行方式仍保留，Cloudflare 使用独立入口与配置。
 
