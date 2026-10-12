@@ -1,10 +1,10 @@
 # 理想之家部署与日常维护
 
-本次准备的正式地址是 **https://home.youkai-ou.com**；个人网站 **https://youkai-ou.com** 完全独立。用户已更正原域名，`yaohaiwang.com` 不参与本次部署。本文件是操作说明，不代表网站已经发布。
+已发布的正式地址是 **https://home.youkai-ou.com**；个人网站 **https://youkai-ou.com** 完全独立。用户已更正原域名，`yaohaiwang.com` 不参与本次部署。2026-10-12 已按用户明确确认完成首次正式发布。
 
 ## 已准备的交付物
 
-- `wrangler.jsonc`：原 Vite 静态资源 + Express/Workers 后端、AI Binding、SQLite Durable Object；无生效中的域名 route。
+- `wrangler.jsonc`：原 Vite 静态资源 + Express/Workers 后端、AI Binding、SQLite Durable Object；自定义域名由控制台管理，Wrangler 不修改 DNS route。
 - `cloudflare/index.ts`：服务器适配、同源检查、独立访客会话、原 API 协议、可选 Google 登录；不读取 OpenAI Key。
 - `cloudflare/ai.ts`：原生 Workers AI，固定 Qwen 文本 / Llama Scout 视觉，复用原 Prompt 与业务校验。
 - `cloudflare/state.ts`：操作幂等、临时结果、登录状态、每日限额、用量汇总。不是玩家游戏存档数据库。
@@ -38,14 +38,16 @@ pnpm run dev:cloudflare
 - 已创建私有仓库：https://github.com/yaohai-wang/ideal-life-home ，main/dev 已推送，工作区切换到 dev 以供后续开发。旧的 friends-playtest 与个人网站仓库未修改。
 - 已核对现有账户 Workers 子域名 `yaohai-personal-world.workers.dev`，preview origin 已补齐为 `https://ideal-life-home-preview.yaohai-personal-world.workers.dev`。
 - 控制台显示 Workers **Free / Current plan**，没有升级。GitHub **Free**；Actions 账户预算 **$0 / Stop usage Yes**，保持原设置。
-- 已设置仓库变量 Account ID、免费计划确认；自动部署和正式发布开关初始均为 false。
+- 已设置仓库变量 Account ID、免费计划确认；自动部署开关仍为 false；用户本轮明确批准后，正式发布开关已为 true。
 - GitHub Free 私有仓库不支持环境级 Secrets，因此使用仓库级的 `CLOUDFLARE_PREVIEW_API_TOKEN` 与 `CLOUDFLARE_PRODUCTION_API_TOKEN`。工作流按精确分支选择，main 还要求正式批准开关；没有生产凭据时不借用开发凭据。
 
-- 已用现有本机 Wrangler 登录发布独立的 preview Worker；production Worker 尚未创建，未绑定 home 域名。
+- 已用现有本机 Wrangler 登录分别发布 preview 与 production Worker；正式版源代码为 `46b19f5`，版本 `fb735693-0854-495f-be53-3f2accda905f`，已绑定 `home.youkai-ou.com`。没有创建新部署凭据。
+- 发布前核对 home 无旧记录；发布后只新增 home Worker 记录，apex/www 仍指向 `yaohai-portfolio.pages.dev`。个人主页 HTTPS 200，发布前后 HTML SHA-256 相同；其他三个 Worker 和 preview 的修改时间均未变。
+- 正式与预览的 Durable Object namespace 已核对不同，预算与临时结果隔离。正式真实中文目标分析成功，约2.9秒，JSON校验通过。详见验收记录。
 - GitHub 云端检查已通过：[运行记录](https://github.com/yaohai-wang/ideal-life-home/actions/runs/38187024918)。当前自动部署仍关闭，等待专用部署 Token 的单独授权；未把本机 OAuth Token 上传至 GitHub。
 - 专用 Token 表单已准备，名称 `ideal-life-preview-github-actions`，权限仅当前账户 Workers Scripts: Edit，截止 2027-01-10。该权限是账户级，无法精确限制单个 Worker；无 DNS 权限。尚未点击创建，尚未保存 Secret。
 
-## 初始化与剩余操作
+## 初始化参考与剩余操作（1–4已完成，5–6自动部署仍待配置）
 
 1. **GitHub**：创建一个空仓库，建议先设为 private，不自动添加 README。保存仓库 HTTPS/SSH 地址。首次推送前审阅工作区（含本轮前已有修改），只提交项目所需文件；确认 `.env.local`、`.dev.vars*`、账户文件、操作缓存、截图测试产物均未入库。不要直接无差别 `git add .`。
 2. **分支**：把审阅后的版本提交至 `main`；从这份提交创建并推送 `dev`。已有 main 不重建，不使用 force push。今后开发提交到 dev；验收后 PR 合并 main。首次初始化已将完整项目快照（含之前已有且通过验证的修改）提交并推送，当前开发分支为 dev。
@@ -56,9 +58,9 @@ pnpm run dev:cloudflare
 7. **可选 Google 登录**：在 Google Console 添加生产回调 `https://home.youkai-ou.com/api/account/google/callback` 与开发回调 `https://ideal-life-home-preview.<你的子域名>.workers.dev/api/account/google/callback`。生产/开发分别在 Worker Secrets 配置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。不要复制原本机 public URL。登录仅隔离浏览器记录，首期不提供云存档；不配置时可直接体验。
 8. **旧记录备份**：在每个旧站点 origin/原账号下载 ZIP，保留源文件与原服务；换到新域名后手动导入并核对目标、积分、布局、照片。浏览器同源隔离意味着新域名不会自动读到旧站 IndexedDB。任何迁移失败都回到原站/备份，不能清空原库。
 
-## 首次发布顺序（等待你的发布确认）
+## 发布流程参考（首次正式发布已获批准并完成）
 
-1. preview 已通过本机 Wrangler 首次发布。部署 Token 确认并保存后，再开启仓库部署开关，推送 dev 验证 GitHub 自动更新 `ideal-life-home-preview`。生产仍被单独锁住。对照本地验收矩阵做真实中文、JSON、速度、房间理解测试；只用合成资料，失败不自动重试。
+1. preview 与 production 已通过本机 Wrangler 发布。自动部署 Token 确认并保存后，再开启仓库部署开关，推送 dev 验证 GitHub 自动更新 `ideal-life-home-preview`。生产仍使用 main 和独立凭据。对照本地验收矩阵做真实中文、JSON、速度、房间理解测试；只用合成资料，失败不自动重试。
 2. 查看 Cloudflare Workers AI 仪表板和 Workers/DO 用量，核对免费计划与模型实际可用性。如果质量或免费资源不足，停止并反馈，不升级或启用付费 fallback。
 3. 在确认首期浏览器存档及图像暂未启用的范围后，明确批准正式发布，再为 production 设置 `CLOUDFLARE_PRODUCTION_APPROVED=true`，合并至 main。
 4. 在 **ideal-life-home-production** 的 Settings → Domains & Routes → Custom Domain 绑定 **home.youkai-ou.com**。先检查该精确子域是否已有站点/记录；若有冲突，停止处理冲突，不覆盖。要求 `youkai-ou.com` zone 在有权限的 Cloudflare 账户中。如果尚未使用 Cloudflare DNS，迁移域名 NS 涉及个人站点，应先导出并核对全部现有记录，另行确认；本任务不会自动改 NS 或 apex 记录。

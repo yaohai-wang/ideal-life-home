@@ -26,9 +26,9 @@
       "ai": { "binding": "AI" },
       "durable_objects": { "bindings": [{ "name": "LIFE_STATE", "class_name": "LifeState" }] },
       "vars": { "LIFE_ENV": "production", "LIFE_PUBLIC_URL": "https://home.youkai-ou.com", "LIFE_AI_ENABLED": "1" }
-      // After explicit publication approval and DNS conflict checks, bind ONLY
-      // home.youkai-ou.com in this Worker's Settings > Domains & Routes.
-      // No route is enabled here: do not change youkai-ou.com or other projects.
+      // home.youkai-ou.com was bound in the dashboard on 2026-10-12 after approval.
+      // Custom Domains remain dashboard-managed; do not add apex/wildcard routes
+      // or change youkai-ou.com and other projects.
     }
   }
 }

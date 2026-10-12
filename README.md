@@ -1,10 +1,10 @@
 # 理想生活
 
-## Cloudflare 部署准备（2026-10-12）
+## Cloudflare 正式发布（2026-10-12）
 
-正式地址已更正为 `https://home.youkai-ou.com`，个人站 `https://youkai-ou.com` 独立保留。开发预览已发布到 https://ideal-life-home-preview.yaohai-personal-world.workers.dev ，私有仓库为 https://github.com/yaohai-wang/ideal-life-home 。正式网站尚未发布，未修改 DNS。采用保留 React/Vite + Express 的 Workers 全栈部署，文本/视觉通过 `env.AI` 调用 Cloudflare 模型；图像编辑原实现保留待验收。Cloudflare 首期为浏览器存档，不自动迁移本机账户文件。
+正式地址已更正为 `https://home.youkai-ou.com`，个人站 `https://youkai-ou.com` 独立保留。开发预览已发布到 https://ideal-life-home-preview.yaohai-personal-world.workers.dev ，私有仓库为 https://github.com/yaohai-wang/ideal-life-home 。正式网站已按用户确认发布，并仅绑定 `home.youkai-ou.com`，个人站 DNS 保持不变。采用保留 React/Vite + Express 的 Workers 全栈部署，文本/视觉通过 `env.AI` 调用 Cloudflare 模型；图像编辑原实现保留待验收。Cloudflare 首期为浏览器存档，不自动迁移本机账户文件。
 
-完整[技术与 AI 审计](docs/cloudflare-migration.md)、[手动准备/发布/回滚步骤](docs/cloudflare-deployment.md)和[本轮验证结果](docs/cloudflare-validation.md)。GitHub/Cloudflare 账户准备完成并明确确认后才发布。下文原 Node/OpenAI 运行方式仍保留，Cloudflare 使用独立入口与配置。
+完整[技术与 AI 审计](docs/cloudflare-migration.md)、[手动准备/发布/回滚步骤](docs/cloudflare-deployment.md)和[本轮验证结果](docs/cloudflare-validation.md)。正式环境已验证 HTTPS、健康接口和真实中文目标分析。GitHub 自动部署尚待专用凭据授权及触发验收，目前使用本机 Wrangler 发布。下文原 Node/OpenAI 运行方式仍保留，Cloudflare 使用独立入口与配置。
 
 整体改版已定稿，具体模块、交互、数据迁移、开发顺序与验收见 [整体改版实施方案](/Users/youkaiou/Desktop/生活成长app/整体改版实施方案.md)。该方案合并截至 2026 年 10 月 11 日的全部确认，下文“当前可用范围”已更新为本轮实现。验证范围与结果见[验收记录](./验收记录.md)。
 
