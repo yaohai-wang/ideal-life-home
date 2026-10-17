@@ -20,7 +20,7 @@ for (const width of [1440, 1280, 390, 320]) test(`${width}px eight entries and s
   await page.setViewportSize({ width, height });
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await mkdir(screenshotDir, { recursive: true }); await boot(page);
-  await expect(page.getByRole('navigation', { name: '房间中的模块入口' }).getByRole('button')).toHaveCount(8);
+  await expect(page.getByRole('navigation', { name: '房间中的模块入口' }).getByRole('button')).toHaveCount(9);
   const accountBox = await page.locator('.account-indicator').boundingBox();
   const photoBox = await page.getByRole('button', { name: '拍照', exact: true }).boundingBox();
   expect(accountBox).not.toBeNull(); expect(photoBox).not.toBeNull();

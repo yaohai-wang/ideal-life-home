@@ -10,7 +10,7 @@ import { AccountIndicator } from './account/AccountSettings';
 import { useAccount } from './account/AccountProvider';
 import { applyFurnishedApartmentToCurrentRoom } from './domain/furnished-apartment';
 import { applyFurnishedApartmentRevision } from './domain/furnished-apartment-revision';
-const routes: HomeRoute[] = ['space','life','goals','future','gallery','archive','settings','shop','furnish','onboarding','wallet','photos'];
+const routes: HomeRoute[] = ['space','life','goals','future','gallery','archive','settings','shop','furnish','onboarding','wallet','photos','showroom'];
 function routeFromHash(): HomeRoute { const name = window.location.hash.replace(/^#\/?/, '').split('?')[0]; if (name === 'welcome') return 'welcome'; return routes.includes(name as HomeRoute) ? name as HomeRoute : 'space'; }
 export function App() {
   const locale = useLocale();

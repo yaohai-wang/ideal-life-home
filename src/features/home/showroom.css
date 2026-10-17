@@ -1,0 +1,28 @@
+.home-refined .showroom-entry { display:block; margin:10px 0 0 auto; pointer-events:auto; background:#edf2e4; }
+.home-game.home-refined.showroom { display:flex; flex-direction:column; }
+.showroom-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 32px 12px; }
+.showroom-eyebrow { font-size:12px; color:var(--muted); }
+.showroom-header h1 { margin:4px 0 0; font-size:24px; font-weight:500; }
+.showroom-header > button { flex-shrink:0; }
+.showroom-intro { display:flex; flex-wrap:wrap; gap:8px 20px; padding:0 32px 12px; font-size:12px; color:var(--muted); }
+.showroom-scene { position:relative; flex:1; min-height:0; }
+.home-refined.showroom .room-world { inset:0; }
+.home-refined.showroom .room-walk-pad { display:grid; left:24px; bottom:16px; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,44px); }
+.home-refined.showroom .room-walk-pad .icon-button { width:44px; height:44px; }
+.showroom-loading { position:absolute; top:35%; left:50%; transform:translateX(-50%); padding:12px 18px; border-radius:12px; background:var(--surface); }
+.showroom-footer { flex-shrink:0; padding:12px 20px max(16px,env(safe-area-inset-bottom)); text-align:center; border-top:1px solid var(--line); background:#fffef8e8; }
+.showroom-controls { display:flex; justify-content:center; gap:8px; }
+.showroom-controls .button[aria-pressed=true] { background:#647a59; border-color:#647a59; color:white; }
+.showroom-footer p { margin:10px 0 0; font-size:12px; color:var(--muted); }
+.showroom-notice { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); font-size:13px; }
+body:has(.showroom) .account-indicator { display:none; }
+@media(max-width:760px) {
+  .showroom-header { padding:16px 16px 10px; gap:10px; }
+  .showroom-header h1 { font-size:21px; }
+  .showroom-intro { padding:0 16px 8px; gap:4px 14px; font-size:11px; }
+  .home-refined.showroom .room-walk-pad { left:12px; bottom:12px; }
+  .showroom-footer { padding:10px 12px max(12px,env(safe-area-inset-bottom)); }
+  .showroom-controls .button { padding:9px 12px; font-size:12px; }
+  .showroom-footer p { font-size:11px; }
+  .home-refined .showroom-entry { padding:7px 12px; font-size:12px; }
+}

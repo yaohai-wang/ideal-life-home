@@ -29,7 +29,7 @@ async function boot(page: Page, locale: Locale) {
   await expect(page.locator('.welcome__skip')).toBeVisible();
   await page.locator('.welcome__skip').click();
   await expect(page.locator('.welcome')).toHaveCount(0);
-  await expect(page.locator('.game-toolbar button')).toHaveCount(8);
+  await expect(page.locator('.game-toolbar button')).toHaveCount(9);
 }
 async function navigate(page: Page, route: string) {
   await page.evaluate(next => { location.hash = `#/${next}`; }, route);
@@ -184,4 +184,39 @@ test('second-floor entry stays in view controls and opens the stairs tool withou
   await expectEnglishInterface(page);
   expect(await roomSnapshot(page)).toBe(before);
   expect(errors).toEqual([]);
+});
+
+test('welcome language changes immediately, persists preferences and labels the first showroom entry', async ({ page }) => {
+  await page.route('**/api/account/session', route => route.fulfill({ json: { configured: false, user: null } }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: '先体验本地小屋', exact: true }).click();
+  const picker = page.locator('.welcome__languages select');
+  for (const [locale, lang, entry] of [['ja', 'ja-JP', 'モデルルーム'], ['en', 'en-US', 'Showroom'], ['zh', 'zh-CN', '样板间']]) {
+    await picker.selectOption(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.welcome__enter span')).toHaveText(locale === 'zh' ? '进屋坐坐' : dictionary['进屋坐坐'][locale === 'en' ? 0 : 1]);
+    await expect.poll(() => page.evaluate(async () => {
+      const { db } = await import(new URL('/src/storage/db.ts', location.href).href);
+      const meta = await db.meta.get('singleton');
+      return (await db.preferences.get(meta.activeDatasetId)).locale;
+    })).toBe(locale);
+    await page.reload();
+    await expect(picker).toHaveValue(locale);
+    await page.locator('.welcome__skip').click();
+    const first = page.locator('.game-toolbar button').first();
+    await expect(first).toHaveText(entry);
+    await expect(first.locator('svg')).toHaveCount(1);
+    await first.click();
+    await expect(page).toHaveURL(/#\/showroom$/);
+    await expect(page.locator('.showroom')).toBeVisible();
+    await page.evaluate(() => { location.hash = '#/welcome'; });
+    await expect(picker).toBeVisible();
+  }
+  await page.setViewportSize({ width: 320, height: 844 });
+  await expect(picker).toBeInViewport();
+  const brand = await page.locator('.welcome__header').boundingBox();
+  const languages = await page.locator('.welcome__languages').boundingBox();
+  expect(brand!.x + brand!.width).toBeLessThanOrEqual(languages!.x);
+  await page.screenshot({ path: 'artifacts/welcome-language-mobile.png' });
 });

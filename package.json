@@ -8,7 +8,7 @@
     "dev": "concurrently \"vite --host 127.0.0.1 --port 4173 --strictPort\" \"tsx watch server/index.ts\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test tests/e2e/iteration-*.spec.ts tests/e2e/account-ui.spec.ts tests/e2e/account-local-ui.spec.ts tests/e2e/i18n-ui.spec.ts tests/e2e/ai-service-ui.spec.ts tests/e2e/wall-station-placement.spec.ts tests/e2e/furnished-apartment.spec.ts tests/e2e/furnished-apartment-revision.spec.ts tests/e2e/apartment-nearby-interactions.spec.ts",
+    "test:e2e": "playwright test tests/e2e/iteration-*.spec.ts tests/e2e/account-ui.spec.ts tests/e2e/account-local-ui.spec.ts tests/e2e/i18n-ui.spec.ts tests/e2e/ai-service-ui.spec.ts tests/e2e/wall-station-placement.spec.ts tests/e2e/furnished-apartment.spec.ts tests/e2e/furnished-apartment-revision.spec.ts tests/e2e/apartment-nearby-interactions.spec.ts tests/e2e/showroom.spec.ts",
     "build": "tsc --noEmit && vite build && node scripts/build-server.mjs",
     "start": "node server-dist/index.mjs",
     "test:e2e:room": "playwright test tests/e2e/iteration-space.spec.ts tests/e2e/iteration-ui.spec.ts",

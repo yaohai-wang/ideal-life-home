@@ -57,7 +57,7 @@ async function expectNormalRoom(page: Page) {
   await expect(page.locator('.room-pin')).toHaveCount(7);
   await expect(page.locator('.apartment-demo')).toHaveCount(0);
   await expect(page.getByRole('button', { name: '参考样板间', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: '房间中的模块入口' }).getByRole('button')).toHaveCount(8);
+  await expect(page.getByRole('navigation', { name: '房间中的模块入口' }).getByRole('button')).toHaveCount(9);
   await expect.poll(() => page.locator('.room-world canvas').evaluate(canvas => {
     const rendered = canvas as HTMLCanvasElement;
     return rendered.width > 0 && rendered.height > 0 && rendered.toDataURL('image/png').length > 20_000;

@@ -6718,5 +6718,57 @@
   "房间截图尺寸过大，请缩小窗口后重新拍摄。": [
     "The room screenshot dimensions are too large. Reduce the window size and take another photo.",
     "部屋の画像サイズが大きすぎます。ウィンドウを小さくして撮り直してください。"
+  ],
+  "参观样板间": [
+    "Visit showroom",
+    "モデルルームを見学"
+  ],
+  "理想公寓": [
+    "Ideal apartment",
+    "理想のマンション"
+  ],
+  "返回我的房间": [
+    "Back to my room",
+    "自分の部屋に戻る"
+  ],
+  "三室 · 两厅 · 双卫": [
+    "3 bedrooms · Living & dining · 2 bathrooms",
+    "3寝室 · リビング＆ダイニング · 2バスルーム"
+  ],
+  "自由参观，寻找布置灵感": [
+    "Explore and find inspiration for your room",
+    "自由に見学して、お部屋づくりのヒントを探そう"
+  ],
+  "样板间三维导览": [
+    "3D showroom tour",
+    "モデルルームの3Dツアー"
+  ],
+  "这里是样板展示，返回我的房间即可使用生活功能。": [
+    "This is a showroom. Return to your room to use the life features.",
+    "ここはモデルルームです。生活機能は自分の部屋でご利用ください。"
+  ],
+  "正在打开样板间…": [
+    "Opening the showroom…",
+    "モデルルームを開いています…"
+  ],
+  "样板间视角": [
+    "Showroom views",
+    "モデルルームの視点"
+  ],
+  "全景观看": [
+    "Overview",
+    "全体を見る"
+  ],
+  "拖动旋转 · 滚轮或双指缩放": [
+    "Drag to rotate · Scroll or pinch to zoom",
+    "ドラッグで回転 · スクロールまたはピンチで拡大縮小"
+  ],
+  "拖动环顾 · WASD / 方向按钮走动 · Esc 返回全景": [
+    "Drag to look around · WASD / direction buttons to walk · Esc for overview",
+    "ドラッグで見回す · WASD / 方向ボタンで移動 · Escで全体表示"
+  ],
+  "样板间": [
+    "Showroom",
+    "モデルルーム"
   ]
 }

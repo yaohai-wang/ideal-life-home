@@ -33,6 +33,16 @@
   box-shadow: inset 0 0 0 2px var(--entry-parchment), inset 0 0 0 3px color-mix(in srgb, var(--entry-honey) 40%, transparent), 0 3px 0 color-mix(in srgb, var(--entry-outline) 20%, transparent);
 }
 .welcome__brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: .04em; }
+.welcome__languages { position:absolute; z-index:5; top:28px; right:max(36px,calc((100vw - 1340px) / 2)); max-width:calc(100% - 36px); }
+.welcome__languages .language-switcher { display:flex; align-items:center; gap:8px; padding:4px 8px; border:1px solid #bbaa8d; border-radius:12px; background:#faf6eaf5; font-size:13px; }
+.welcome__languages select { min-height:44px; max-width:130px; padding:6px; border:0; background:transparent; color:inherit; font:inherit; }
+.welcome__languages > p { max-width:230px; padding:8px; border-radius:8px; background:#fff5ef; color:#944a38; font-size:12px; }
+@media(max-width:760px) {
+  .welcome__languages { top:16px; right:18px; }
+  .welcome__languages .language-switcher > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .welcome__languages select { max-width:100px; }
+  .welcome__header { max-width:calc(100% - 120px); }
+}
 .welcome__brand > svg { width: 32px; height: 32px; padding: 5px; background: var(--entry-gold); border: 2px solid var(--entry-wood); border-radius: 5px; }
 .welcome__content { grid-column: 1; grid-row: 2; align-self: center; margin-left: clamp(30px, 6vw, 100px); margin-top: -10px; padding-bottom: 56px; z-index: 3; }
 .welcome__intro { margin: 0; }

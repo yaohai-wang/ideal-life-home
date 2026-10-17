@@ -17,6 +17,7 @@ import { JournalPanel } from "../journal/JournalPanel";
 import { ShopPanel } from "../shop/ShopPanel";
 import { PocketWallet } from "./PocketWallet";
 import { PhotoPanel } from "./PhotoPanel";
+import { Showroom } from './Showroom';
 import { ControlIcon } from "../../components/ControlIcon";
 import { ModuleShell } from "../../components/ModuleShell";
 import "./home.css";
@@ -26,14 +27,14 @@ import "./quiet-ui.css";
 import "./house-planner.css";
 import "./refined-ui.css";
 const SettingsPage = lazy(() => import("../settings/SettingsPage").then(module => ({ default: module.SettingsPage })));
-export type HomeRoute = "space" | "life" | "goals" | "future" | "gallery" | "archive" | "settings" | "shop" | "furnish" | "wallet" | "photos" | "welcome" | "onboarding";
+export type HomeRoute = "space" | "life" | "goals" | "future" | "gallery" | "archive" | "settings" | "shop" | "furnish" | "wallet" | "photos" | "welcome" | "onboarding" | "showroom";
 const panelNames: Partial<Record<HomeRoute, string>> = localized({ life: '愿景板', goals: '今日手记', future: '未来的家', gallery: '灵感小屋', archive: '生活档案', settings: '设置', shop: '家具商店', furnish: '布置房间', wallet: '零钱包', photos: '房间照片', onboarding: '愿景板' });
 const stationRoutes: Record<Station, HomeRoute> = { vision: 'life', journal: 'goals', shop: 'shop', archive: 'archive', future: 'future', gallery: 'gallery', wallet: 'wallet' };
 const nav: [
     HomeRoute,
     string,
     string
-][] = localized([['life', 'vision', '愿景板'], ['goals', 'journal', '今日手记'], ['shop', 'shop', '家具商店'], ['furnish', 'furnish', '布置房间'], ['future', 'future', '未来的家'], ['archive', 'archive', '生活档案'], ['gallery', 'gallery', '灵感小屋'], ['wallet', 'wallet', '零钱包']]);
+][] = localized([['showroom', 'home', '样板间'], ['life', 'vision', '愿景板'], ['goals', 'journal', '今日手记'], ['shop', 'shop', '家具商店'], ['furnish', 'furnish', '布置房间'], ['future', 'future', '未来的家'], ['archive', 'archive', '生活档案'], ['gallery', 'gallery', '灵感小屋'], ['wallet', 'wallet', '零钱包']]);
 function Icon({ name }: {
     name: string;
 }) {
@@ -139,12 +140,13 @@ export function RoomHome({ context, route, onSceneReady, active = true }: {
         setError(cause instanceof Error ? cause.message : t("家具没有保存。"));
     } }
     function chooseMode(mode: typeof cameraMode) { controls.current?.setCameraMode?.(mode); setCameraMode(mode); setViewTools(false); }
+    if (panel === 'showroom') return <Showroom quality={preferences?.quality ?? 'auto'} reducedMotion={reducedMotion} onExit={() => navigate('space')}/>;
     return <div className="home-game home-refined" data-module-open={open} data-editing={editing} data-photographing={photographing} data-reduced-motion={reducedMotion}>
     {!photographing && <header className="game-hud"><a className="game-brand" href="#/space"><span className="game-brand__icon"><Icon name="home"/></span><span>{t("理想生活")}</span></a><div className="home-top-actions"><button className="home-points" onClick={() => navigate('shop')} aria-label={t("可用积分 {p0}，打开家具商店", { p0: wallet.spendable })}><Icon name="coin"/><span><small>{t("可用积分")}</small><strong>{wallet.spendable.toLocaleString()}</strong></span></button><button className="icon-button" aria-label={t("设置")} onClick={() => navigate('settings')}><Icon name="settings"/></button></div></header>}
     <main className="game-main" aria-label={t("我的三维房间")}>
       {!photographing && <button className="today-compact" onClick={() => navigate('goals')}><span>{new Date().toLocaleDateString(localeTag(), { month: 'long', day: 'numeric', weekday: 'short' })}</span><strong>{t("{p0} 件小事 ", { p0: todayEntries.length })}<i>·</i>{t(" +{p0} 点", { p0: todayPoints })}</strong></button>}
       {!profile?.idealSummary && !open && <button className="vision-continue" onClick={() => navigate('life')}>{t("写下愿景，让生活慢慢成形 →")}</button>}
-      {!photographing && <div className="room-scene-heading"><h1>{t("我的房间")}</h1><span>{chapter.title} · {floorName(room, activeFloor)}</span></div>}
+      {!photographing && <div className="room-scene-heading"><h1>{t("我的房间")}</h1><span>{chapter.title} · {floorName(room, activeFloor)}</span>{!open && <button className="button showroom-entry" onClick={() => navigate('showroom')}>{t('参观样板间')} <span aria-hidden="true">↗</span></button>}</div>}
       <RoomWorld room={previewRoom && editing ? previewRoom : room} items={editing && previewItems ? previewItems : items} activeFloor={activeFloor} editing={editing} selectedId={selectedId} onSelect={setSelectedId} onPlace={moveItem} onStation={station => navigate(stationRoutes[station])} controlsRef={controls} onReady={onSceneReady} movementEnabled={active && !open} onFloorChange={setActiveFloor} quality={preferences?.quality ?? 'auto'} reducedMotion={reducedMotion} onCameraModeChange={setCameraMode}/>
       {!open && <div className="room-walk-pad" role="group" aria-label={t("小人移动方向")}>{(['up', 'left', 'down', 'right'] as const).map(direction => <button key={direction} className={`icon-button walk-${direction}`} aria-label={t("向{p0}移动", { p0: ({ up: t("上"), left: t("左"), down: t("下"), right: t("右") })[direction] })} onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); controls.current?.walk(direction, true); }} onPointerUp={() => controls.current?.walk(direction, false)} onPointerCancel={() => controls.current?.walk(direction, false)} onLostPointerCapture={() => controls.current?.walk(direction, false)}><ControlIcon name={direction}/></button>)}</div>}
       {(!open || editing || photographing) && <div className="scene-quick-tools"><button className="button" onClick={() => setViewTools(!viewTools)} aria-expanded={viewTools}>{t("视角与楼层")}</button>{!photographing && <button className="button" onClick={() => navigate('photos')}>{t("拍照")}</button>}{viewTools && <div className="scene-view-popover"><span>{t("视角")}</span><div className="module-tabs">{([['room', t("室内")], ['house', t("整栋")], ['first-person', t("第一视角")]] as const).map(([mode, label]) => <button key={mode} aria-pressed={cameraMode === mode} disabled={editing && mode !== 'room'} onClick={() => chooseMode(mode)}>{label}</button>)}</div><span>{t("楼层")}</span><div className="module-tabs">{Array.from({ length: room.floors ?? 1 }, (_, i) => <button key={i} aria-pressed={activeFloor === i + 1} onClick={() => { setActiveFloor(i + 1); setViewTools(false); }}>{i + 1}F · {floorName(room, i + 1)}</button>)}{(room.floors ?? 1) === 1 && !editing && !photographing && <button onClick={() => { navigate('furnish'); furnishStart.current = 'stairs'; }}><ControlIcon name="plus"/>{t("开启二层")}</button>}</div><div className="module-actions"><button className="button" onClick={() => controls.current?.zoom(1)}>{t("放大")}</button><button className="button" onClick={() => controls.current?.zoom(-1)}>{t("缩小")}</button><button className="button" onClick={() => { controls.current?.reset(); setViewTools(false); }}>{t("重置视角")}</button></div></div>}</div>}

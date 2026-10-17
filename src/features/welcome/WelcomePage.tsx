@@ -1,4 +1,7 @@
-import { t } from '../../i18n';
+import { t, useLocale, type Locale } from '../../i18n';
+import { LanguageSwitcher } from '../../i18n/LanguageSwitcher';
+import { savePreferences } from '../../domain/preferences';
+import { a } from '../../account/copy';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { WelcomeScene } from './WelcomeScene';
 import { ENTRY_DURATION, getEntryFrame, UI_REVEAL_AT } from './entry-scene';
@@ -33,6 +36,16 @@ function WelcomeJourney({ roomReady, onReveal, onComplete }: {
     onReveal: (amount: number) => void;
     onComplete: () => void;
 }) {
+    useLocale();
+    const [languageError, setLanguageError] = useState(false);
+    async function saveLanguage(locale: Locale) {
+        try {
+            const meta = await db.meta.get('singleton');
+            if (!meta) throw new Error('Missing active dataset');
+            await savePreferences(meta.activeDatasetId, { locale });
+            setLanguageError(false);
+        } catch { setLanguageError(true); }
+    }
     const preference = useLiveQuery(async () => { const meta = await db.meta.get('singleton'); return meta ? db.preferences.get(meta.activeDatasetId) : undefined; });
     const room = useLiveQuery(async () => { const meta = await db.meta.get('singleton'); return meta ? db.rooms.where('chapterId').equals(meta.currentChapterId).first() : undefined; });
     const [playing, setPlaying] = useState(false);
@@ -113,6 +126,10 @@ function WelcomeJourney({ roomReady, onReveal, onComplete }: {
     return <div className={`welcome${playing ? ' welcome--playing' : ''}${frame.portalVisible ? ' welcome--inside' : ''}`} data-phase={playing ? assetsReady ? frame.phase : 'preparing' : 'ready'} data-assets-ready={assetsReady} data-room-ready={roomReady} data-reveal={frame.uiReveal} style={{ opacity: 1 - frame.uiReveal }}>
     <div className="welcome__world">
       <WelcomeScene frame={frame} playing={playing && !reducedMotion} environment={room?.environment} onReady={() => setAssetsReady(true)}/>
+    </div>
+    <div className="welcome__languages" style={{ opacity: frame.chromeOpacity, visibility: frame.chromeOpacity === 0 ? 'hidden' : 'visible' }} inert={playing}>
+      <LanguageSwitcher onChange={locale => { void saveLanguage(locale); }}/>
+      {languageError && <p role="alert">{a('preferenceError')}</p>}
     </div>
     <header className="welcome__header" style={{ opacity: frame.chromeOpacity }} aria-hidden={frame.chromeOpacity === 0}>
       <div className="welcome__brand">

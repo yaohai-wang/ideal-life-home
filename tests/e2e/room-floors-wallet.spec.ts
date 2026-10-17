@@ -102,7 +102,7 @@ test("用户开启和命名三层，二三层空白独立布置，模块页面�
     .getByRole("button", { name: "1 层 · 日常小屋", exact: true })
     .click();
   await expect(page.locator(".room-pin:visible")).toHaveCount(0);
-  await expect(page.getByRole("navigation").getByRole("button")).toHaveCount(8);
+  await expect(page.getByRole("navigation").getByRole("button")).toHaveCount(9);
 });
 
 test("已保存窗户时楼层可从三层减至单层，重新开启后保留楼上窗户设置", async ({ page }) => {
