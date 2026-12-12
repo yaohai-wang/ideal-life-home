@@ -1,5 +1,7 @@
 # 理想生活
 
+> 本项目的自有源代码采用 [MIT 许可证](./LICENSE)，允许修改、分发和商用，请保留版权声明和许可文本。照片、插画、3D 模型、音视频、设计稿、产品文档、PDF 和用户数据不在本许可范围内。第三方代码和素材沿用各自的许可，另有声明的内容以原声明为准。
+
 ## Cloudflare 正式发布（2026-10-12）
 
 正式地址已更正为 `https://home.youkai-ou.com`，个人站 `https://youkai-ou.com` 独立保留。开发预览已发布到 https://ideal-life-home-preview.yaohai-personal-world.workers.dev ，私有仓库为 https://github.com/yaohai-wang/ideal-life-home 。正式网站已按用户确认发布，并仅绑定 `home.youkai-ou.com`，个人站 DNS 保持不变。采用保留 React/Vite + Express 的 Workers 全栈部署，文本/视觉通过 `env.AI` 调用 Cloudflare 模型；图像编辑原实现保留待验收。Cloudflare 首期为浏览器存档，不自动迁移本机账户文件。
